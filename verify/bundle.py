@@ -274,7 +274,12 @@ def _span_years(doc: LoadedDocument) -> tuple[object, object]:
 
     Phase records and influence edges use their own earliest and latest.
     A tradition identity is not century-sliced; see _placements.
+    When a phase has latest_unknown, only the century of earliest is used;
+    the unknown end is not projected into later centuries and is not invented.
     """
+    if doc.kind == "phase" and doc.document.get("latest_unknown") is True:
+        earliest = doc.document.get("earliest")
+        return earliest, earliest
     return doc.document.get("earliest"), doc.document.get("latest")
 
 

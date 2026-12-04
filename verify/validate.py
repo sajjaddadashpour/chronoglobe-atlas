@@ -29,9 +29,16 @@ Rules enforced here, on top of JSON Schema:
   shared-root and parallel-only edges are stored with from/to in alphabetical
   order and carry no direction. counter_cases is required on every edge; an
   empty list is allowed only with a counter_cases_search note that says when
-  the search was done and where.
+  (an ISO date, YYYY-MM-DD) the search was done and where. counter_cases_search
+  is forbidden when counter_cases is not empty.
 - A phase's tradition field must resolve to a tradition identity. A phase
-  state_backing polity, and polity_id, must resolve to a polity.
+  state_backing polity, and polity_id, must resolve to a polity. Phase dates
+  must fall inside the tradition's first-attested bound and, when polity_id
+  is set, inside that polity's dates, unless date_exception_reason is given.
+  When latest_unknown is true, only earliest is checked against those bounds;
+  the unknown end is not treated as an infinite or invented year.
+- Optional polity parent and successors ids must resolve to a polity and must
+  not point at the polity itself.
 - An unquoted YAML scalar yes/no/on/off/y/n (any case) is rejected. YAML 1.1
   would silently turn those words into booleans. Quote them.
 - Border provenance historical-basemaps-gpl is allowed only under borders/gpl/.
@@ -49,6 +56,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -192,9 +200,28 @@ def cross_check(documents: list[LoadedDocument]) -> list[Issue]:
         for doc in documents
         if doc.kind == "source" and isinstance(doc.document.get("id"), str)
     }
+    tradition_by_id = {
+        doc.document["id"]: doc.document
+        for doc in documents
+        if doc.kind == "tradition" and isinstance(doc.document.get("id"), str)
+    }
+    polity_by_id = {
+        doc.document["id"]: doc.document
+        for doc in documents
+        if doc.kind == "polity" and isinstance(doc.document.get("id"), str)
+    }
     for doc in documents:
         issues.extend(
-            _document_rules(doc, source_ids, polity_ids, ruler_ids, tradition_ids, sources_by_id)
+            _document_rules(
+                doc,
+                source_ids,
+                polity_ids,
+                ruler_ids,
+                tradition_ids,
+                sources_by_id,
+                tradition_by_id,
+                polity_by_id,
+            )
         )
     issues.extend(_border_keys(documents))
     return issues
@@ -540,6 +567,8 @@ def _document_rules(
     ruler_ids: set[str],
     tradition_ids: set[str],
     sources_by_id: dict[str, dict],
+    tradition_by_id: dict[str, dict],
+    polity_by_id: dict[str, dict],
 ) -> list[Issue]:
     issues: list[Issue] = []
     data = doc.document
@@ -579,10 +608,12 @@ def _document_rules(
         issues.extend(_border_rules(doc, source_ids, sources_by_id))
     if doc.kind == "layer":
         issues.extend(_layer_rules(doc))
+    if doc.kind == "polity":
+        issues.extend(_polity_relation_rules(doc, polity_ids))
     if doc.kind == "tradition":
         issues.extend(_tradition_rules(doc, source_ids, polity_ids))
     if doc.kind == "phase":
-        issues.extend(_phase_rules(doc, source_ids, polity_ids, tradition_ids))
+        issues.extend(_phase_rules(doc, source_ids, polity_ids, tradition_ids, tradition_by_id, polity_by_id))
     if doc.kind == "influence":
         issues.extend(_influence_rules(doc, source_ids, tradition_ids))
     return issues
@@ -795,6 +826,8 @@ def _phase_rules(
     source_ids: set[str],
     polity_ids: set[str],
     tradition_ids: set[str],
+    tradition_by_id: dict[str, dict],
+    polity_by_id: dict[str, dict],
 ) -> list[Issue]:
     issues: list[Issue] = []
     data = doc.document
@@ -809,10 +842,99 @@ def _phase_rules(
             issues.append(
                 Issue(doc.path, "phase id must be distinct from the tradition id it belongs to")
             )
+    if data.get("latest_unknown") is True and "latest" in data:
+        issues.append(Issue(doc.path, "latest_unknown cannot be set together with latest"))
     issues.extend(_state_backing_rules(doc, source_ids, polity_ids))
     polity_id = data.get("polity_id")
     if isinstance(polity_id, str) and polity_id not in polity_ids:
         issues.append(Issue(doc.path, f"polity_id {polity_id!r} does not resolve to a polity"))
+    issues.extend(_phase_date_rules(doc, tradition_by_id, polity_by_id))
+    return issues
+
+
+def _phase_date_rules(
+    doc: LoadedDocument,
+    tradition_by_id: dict[str, dict],
+    polity_by_id: dict[str, dict],
+) -> list[Issue]:
+    """A phase's span must sit inside its tradition's first-attested bound and,
+    when polity_id is set, inside that polity's dates, unless a reason is given.
+
+    When latest_unknown is true, only earliest is checked. The unknown end is
+    not treated as an infinite year and is not checked against an end bound.
+    """
+    data = doc.document
+    earliest = data.get("earliest")
+    latest_unknown = data.get("latest_unknown") is True
+    latest = None if latest_unknown else data.get("latest")
+    if not _is_int(earliest):
+        return []
+    reason = data.get("date_exception_reason")
+    has_reason = _nonblank(reason)
+    issues: list[Issue] = []
+
+    tradition_id = data.get("tradition")
+    tradition = tradition_by_id.get(tradition_id) if isinstance(tradition_id, str) else None
+    if tradition is not None:
+        start = tradition.get("earliest_attested_low")
+        if not _is_int(start):
+            start = tradition.get("earliest_attested")
+        if _is_int(start):
+            if earliest < start or (_is_int(latest) and latest < start):
+                if not has_reason:
+                    issues.append(
+                        Issue(
+                            doc.path,
+                            (
+                                f"phase dates fall before tradition {tradition_id!r} "
+                                f"first attested {start} (set date_exception_reason to keep this)"
+                            ),
+                        )
+                    )
+
+    polity_id = data.get("polity_id")
+    polity = polity_by_id.get(polity_id) if isinstance(polity_id, str) else None
+    if polity is not None:
+        p_earliest = polity.get("earliest")
+        p_latest = polity.get("latest")
+        if _is_int(p_earliest) and _is_int(p_latest):
+            start_outside = earliest < p_earliest or earliest > p_latest
+            end_outside = _is_int(latest) and (latest < p_earliest or latest > p_latest)
+            if start_outside or end_outside:
+                if not has_reason:
+                    issues.append(
+                        Issue(
+                            doc.path,
+                            (
+                                f"phase dates fall outside polity {polity_id!r} "
+                                f"({p_earliest} to {p_latest}; set date_exception_reason to keep this)"
+                            ),
+                        )
+                    )
+    return issues
+
+
+def _polity_relation_rules(doc: LoadedDocument, polity_ids: set[str]) -> list[Issue]:
+    issues: list[Issue] = []
+    data = doc.document
+    own_id = data.get("id")
+    parent = data.get("parent")
+    if isinstance(parent, str):
+        if parent == own_id:
+            issues.append(Issue(doc.path, "parent must not point at the polity itself"))
+        elif parent not in polity_ids:
+            issues.append(Issue(doc.path, f"parent {parent!r} does not resolve to a polity"))
+    successors = data.get("successors")
+    if isinstance(successors, list):
+        for index, item in enumerate(successors):
+            if not isinstance(item, str):
+                continue
+            if item == own_id:
+                issues.append(Issue(doc.path, f"successors {index} must not point at the polity itself"))
+            elif item not in polity_ids:
+                issues.append(
+                    Issue(doc.path, f"successors {index} {item!r} does not resolve to a polity")
+                )
     return issues
 
 
@@ -926,10 +1048,20 @@ def _influence_rules(
 
 
 def _counter_cases_search_rules(doc: LoadedDocument, counter_cases: list) -> list[Issue]:
-    """An empty counter_cases list needs a search note: when, and where."""
-    if counter_cases:
-        return []
+    """An empty counter_cases list needs a search note: when (ISO date), and where.
+
+    counter_cases_search is forbidden when the list is not empty.
+    """
     search = doc.document.get("counter_cases_search")
+    if counter_cases:
+        if search is not None:
+            return [
+                Issue(
+                    doc.path,
+                    "counter_cases_search is only allowed when counter_cases is empty",
+                )
+            ]
+        return []
     if not isinstance(search, dict):
         return [
             Issue(
@@ -941,11 +1073,26 @@ def _counter_cases_search_rules(doc: LoadedDocument, counter_cases: list) -> lis
     issues: list[Issue] = []
     when = search.get("when")
     where = search.get("where")
-    if not _nonblank(when):
-        issues.append(Issue(doc.path, "counter_cases_search.when must say when the search was done"))
+    if not _is_iso_date(when):
+        issues.append(
+            Issue(
+                doc.path,
+                "counter_cases_search.when must be a real ISO date (YYYY-MM-DD), not free text",
+            )
+        )
     if not _nonblank(where):
         issues.append(Issue(doc.path, "counter_cases_search.where must say where the search was done"))
     return issues
+
+
+def _is_iso_date(value: object) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
 
 
 def _account_source_rules(path: str, field: str, account: object, source_ids: set[str]) -> list[Issue]:

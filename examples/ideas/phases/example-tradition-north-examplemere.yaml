@@ -4,13 +4,13 @@ place:
   region: Examplemere (illustration only)
   confidence: legendary
 earliest: 9000
-latest: 9100
+latest: 9000
 polity_id: examplemere
 evidence_type: later-account
 state_backing:
   - polity: examplemere
     earliest: 9000
-    latest: 9100
+    latest: 9000
     kind: official
     sources:
       - src-example-gazetteer

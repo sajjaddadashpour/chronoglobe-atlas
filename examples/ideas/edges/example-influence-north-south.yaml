@@ -9,14 +9,14 @@ sources:
 confidence: contested
 alternatives:
   - link_type: shared-root
-    text: "Illustration of a rival shared-root reading."
+    value: "Illustration of a rival shared-root reading."
     sources:
       - src-example-reading-b
 counter_cases:
   - text: "Illustration of a counter-case."
     sources:
       - src-example-gazetteer
-atlas_cards:
+external_atlas_cards:
   - x.example.not-a-real-card
 example: true
 note: "Illustration only. Not a historical claim."

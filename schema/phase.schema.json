@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://chronoglobe.si/schema/v0/phase.schema.json",
   "title": "Tradition phase",
-  "description": "One dated place-and-phase record of a tradition. Several phases may share one tradition id. Each phase has its own place, inclusive earliest/latest span, and an optional polity_id. The record is bundled across that span, not frozen in the century of the tradition's earliest_attested date.",
+  "description": "One dated place-and-phase record of a tradition. Several phases may share one tradition id. Each phase has its own place, an inclusive earliest year, and either a latest year or latest_unknown: true when the end is not known (do not invent an end date). Optional polity_id. The phase's dates must fall inside the tradition's first-attested bound and, when polity_id is set, inside that polity's dates, unless date_exception_reason is given.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -10,7 +10,6 @@
     "tradition",
     "place",
     "earliest",
-    "latest",
     "sources",
     "confidence"
   ],
@@ -69,7 +68,7 @@
       "type": "integer"
     },
     "latest": {
-      "description": "Inclusive end year of this place and phase. Negative years are BCE. Required; a later phase is a new record, not an open-ended span.",
+      "description": "Inclusive end year of this place and phase. Negative years are BCE. Omit this field and set latest_unknown: true when the end is not known; do not invent a year.",
       "type": "integer"
     },
     "polity_id": {
@@ -82,9 +81,9 @@
         "manuscript",
         "archaeology",
         "contemporary-account",
-        "later-account",
-        "unverified"
-      ]
+        "later-account"
+      ],
+      "description": "What this phase's dates rest on. May be omitted; there is no placeholder value."
     },
     "state_backing": {
       "type": "array",
@@ -159,18 +158,50 @@
     "alternatives": {
       "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/alternatives"
     },
-    "atlas_cards": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      }
-    },
     "example": {
       "type": "boolean"
     },
     "note": {
       "type": "string"
+    },
+    "latest_unknown": {
+      "description": "True when the end of this phase is not known. Forbidden together with latest. Do not invent a latest year.",
+      "const": true
+    },
+    "date_exception_reason": {
+      "description": "Required when this phase's dates fall before the tradition's first attested date, or outside its polity_id's date range. A non-empty reason, not a placeholder.",
+      "type": "string",
+      "minLength": 1
+    },
+    "external_atlas_cards": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Consequence-atlas card ids. These point outside this repository and are not resolved here."
     }
+  },
+  "if": {
+    "properties": {
+      "latest_unknown": {
+        "const": true
+      }
+    },
+    "required": [
+      "latest_unknown"
+    ]
+  },
+  "then": {
+    "not": {
+      "required": [
+        "latest"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "latest"
+    ]
   }
 }

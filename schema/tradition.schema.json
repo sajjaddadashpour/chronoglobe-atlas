@@ -89,9 +89,9 @@
         "manuscript",
         "archaeology",
         "contemporary-account",
-        "later-account",
-        "unverified"
-      ]
+        "later-account"
+      ],
+      "description": "What the earliest attested date rests on. Omit is not allowed on a tradition identity; there is no placeholder value."
     },
     "traditional_founding": {
       "description": "The date the tradition itself gives. Confidence must be traditional, and the year is never merged with earliest_attested.",
@@ -241,14 +241,6 @@
         }
       }
     },
-    "atlas_cards": {
-      "description": "Consequence-atlas card ids. These may contain dots and are not Chronoglobe slugs.",
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      }
-    },
     "sources": {
       "type": "array",
       "minItems": 1,
@@ -282,6 +274,14 @@
     },
     "note": {
       "type": "string"
+    },
+    "external_atlas_cards": {
+      "description": "Consequence-atlas card ids (for example x.relig.*). These point outside this repository and are not resolved here.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     }
   },
   "if": {

@@ -5,12 +5,16 @@ Schema and validation only. Nothing here changes the public site renderer. Examp
 ## Records
 
 - `ideas/<id>.yaml` — the **identity** of a tradition (a religion, school, text-tradition, or pattern). Shared fields such as `kind`, `name`, `own_origin_account`, `traditional_founding`, and `earliest_attested` live here.
-- `ideas/phases/<id>.yaml` — one **dated place-and-phase** of that tradition. Several phases may share one tradition id. Christianity in Rome in 300 CE is a different record from Christianity in Armenia. Each phase has its own `place`, `earliest` / `latest`, and an optional `polity_id`.
+- `ideas/phases/<id>.yaml` — one **dated place-and-phase** of that tradition. Several phases may share one tradition id. Christianity in Rome in 300 CE is a different record from Christianity in Armenia. Each phase has its own `place`, `earliest`, and either a `latest` year or `latest_unknown: true` when the end is not known (do not invent an end date). Optional `polity_id`.
 - `ideas/edges/<id>.yaml` — an `influence` edge between two tradition identities.
 
-Date fields follow the rest of the atlas: negative years are BCE. A tradition's `earliest_attested` is the earliest dated evidence of the tradition as a whole and is never merged with `traditional_founding` (the date the tradition itself gives). `traditional` is a confidence label only on `traditional_founding` and `own_origin_account`, never on the record as a whole.
+Date fields follow the rest of the atlas: negative years are BCE. A tradition's `earliest_attested` is the earliest dated evidence of the tradition as a whole and is never merged with `traditional_founding`. When `earliest_attested_confidence` is `estimate`, `earliest_attested_low` is the first-attested bound used in checks. `traditional` is a confidence label only on `traditional_founding` and `own_origin_account`, never on the record as a whole.
 
-A phase is bundled across its own `earliest`–`latest` span. It is not frozen in the century of the tradition's `earliest_attested`. A later or later-place phase is a new record, not an open-ended `latest` on the first one. Tradition identities themselves are listed once in `ideas/traditions.json` and are not century-sliced.
+`evidence_type` has no placeholder value; `unverified` is not allowed. On a tradition identity the field is required. On a phase it may be omitted.
+
+A phase's dates must fall on or after the tradition's first-attested bound and, when `polity_id` is set, inside that polity's `earliest`–`latest`. If they do not, the phase must carry a non-empty `date_exception_reason` (for example, a composition date earlier than the first surviving manuscript). When `latest_unknown` is true, only `earliest` is checked against those bounds; the unknown end is not treated as an infinite year and is not invented.
+
+A closed phase is bundled across its own `earliest`–`latest` span. An open-ended phase (`latest_unknown: true`) is placed only in the century of `earliest`; later centuries are not projected. Add another dated phase when a later bound is known. Tradition identities themselves are listed once in `ideas/traditions.json` and are not century-sliced.
 
 ## Influence types
 
@@ -25,14 +29,18 @@ Each edge must cite at least one source in `sources/`.
 
 `from` and `to` must resolve to tradition identity ids. Nested source slugs (accounts, concepts, state backing, counter-cases) must also resolve. A phase's `tradition` field must resolve to a tradition identity. `state_backing[].polity` and `polity_id` must resolve to a polity.
 
-`counter_cases` is required on every edge. An empty list is allowed only with `counter_cases_search`, which must say when the search was done and where, so "none found" is never confused with "never looked".
+`alternatives` on edges use `value`, the same field name as alternatives on traditions and on other atlas facts.
+
+`counter_cases` is required on every edge. An empty list is allowed only with `counter_cases_search`, which must give `when` as a real ISO date (`YYYY-MM-DD`) and `where` as where the search was done, so "none found" is never confused with "never looked". `counter_cases_search` is forbidden when the list is not empty.
+
+## External atlas cards
+
+`external_atlas_cards` holds consequence-atlas card ids (for example `x.relig.*`). These point outside this repository and are **not** resolved here. There is no in-repo card registry.
+
+## Polity relations
+
+A polity may optionally name a `parent` (umbrella or predecessor polity) and `successors` (a list of successor polity ids). Each id must resolve under `polities/` and must not point at the polity itself.
 
 ## What is not in this change
 
-Historian drafted five worked records in a local design note. They are **not** copied into this repository. Historian will send sourced dates for Justin and the Arda Viraf text, and the eleven bibliography entries, as files later. Unchecked material stays in drafts until it is sourced. No `null` or `unverified` placeholders go into the data.
-
-## Polity ids still needed for later phases
-
-Historian is writing sourced bounds for a single Roman Empire id; for Second Temple Judea as a run of Persian Yehud, the Hasmoneans, the Herodians and the Roman province; and for a Norse id starting with the Icelandic Commonwealth, about 930–1262/64. Those records are not in this PR.
-
-Already present in this atlas repo: `achaemenid`, `sasanian`, `abbasid` (among others). Live site only, not in this repo: `eu-roman-republic` (−509 to −27), `eu-western-roman-empire` (286–476), `eu-byzantine` (395–1453). No stub polities or geometry were added.
+Historian's worked examples, bibliography and new polity ids are not committed here. They will follow in a later change, after Historian adjusts them to these rules and reviews the head, and after Sajjad says yes. No `null` or `unverified` placeholders go into the data.

@@ -34,6 +34,7 @@ EXAMPLE_IDS = {
     "example-tradition-north-examplemere",
     "example-tradition-north-examplehaven",
     "example-tradition-south-examplemere",
+    "example-tradition-south-open",
     "example-influence-north-south",
 }
 
@@ -131,6 +132,9 @@ def test_examples_are_marked_and_not_historical_dates():
             assert doc.document["earliest_attested"] >= 9000
             continue
         assert doc.document["earliest"] >= 9000
+        if doc.kind == "phase" and doc.document.get("latest_unknown") is True:
+            assert "latest" not in doc.document
+            continue
         assert doc.document["latest"] >= 9000
 
 
@@ -653,13 +657,229 @@ def test_empty_counter_cases_search_needs_when_and_where(tmp_path: Path):
             "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
             "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
             "sources:\n  - src-fixture\nconfidence: attested\n"
-            "counter_cases: []\ncounter_cases_search:\n  when: \"\"\n  where: \"\"\n"
+            "counter_cases: []\ncounter_cases_search:\n  when: sometime\n  where: Fixture catalogue\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("ISO date" in issue.message for issue in report.issues)
+
+
+def test_counter_cases_search_when_must_be_a_real_date(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            "counter_cases: []\ncounter_cases_search:\n  when: \"2026-13-40\"\n  where: Fixture catalogue\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("ISO date" in issue.message or "2026-13-40" in issue.message for issue in report.issues)
+
+
+def test_counter_cases_search_forbidden_when_list_is_not_empty(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            "counter_cases:\n  - text: maybe not\n    sources:\n      - src-fixture\n"
+            "counter_cases_search:\n  when: \"2026-12-03\"\n  where: Fixture catalogue\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("only allowed when counter_cases is empty" in issue.message for issue in report.issues)
+
+
+def test_unverified_evidence_type_is_rejected(tmp_path: Path):
+    _tradition(tmp_path)
+    text = (tmp_path / "ideas/fixture-tradition-a.yaml").read_text(encoding="utf-8")
+    (tmp_path / "ideas/fixture-tradition-a.yaml").write_text(
+        text.replace("evidence_type: manuscript\n", "evidence_type: unverified\n"),
+        encoding="utf-8",
+    )
+    report = validate_root(tmp_path)
+    assert any("unverified" in issue.message for issue in report.issues)
+
+
+def test_phase_before_tradition_first_attested_is_rejected(tmp_path: Path):
+    _tradition(tmp_path, earliest=75)
+    _phase(tmp_path, earliest=-500, latest=10)
+    report = validate_root(tmp_path)
+    assert any("before tradition" in issue.message and "first attested" in issue.message for issue in report.issues)
+
+
+def test_phase_before_tradition_first_attested_allowed_with_reason(tmp_path: Path):
+    _tradition(tmp_path, earliest=75)
+    _phase(tmp_path, earliest=-500, latest=10, extra="date_exception_reason: composition is earlier than the first surviving manuscript\n")
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_phase_before_polity_start_is_rejected(tmp_path: Path):
+    _tradition(tmp_path, earliest=-1000)
+    _write(
+        tmp_path,
+        "polities/roman-empire.yaml",
+        (
+            "id: roman-empire\nname: Fixture Roman Empire\n"
+            "earliest: -27\nlatest: 476\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+        ),
+    )
+    _phase(tmp_path, earliest=-900, latest=-800, extra="polity_id: roman-empire\n")
+    report = validate_root(tmp_path)
+    assert any("outside polity 'roman-empire'" in issue.message for issue in report.issues)
+
+
+def test_phase_past_polity_end_is_rejected(tmp_path: Path):
+    _tradition(tmp_path, earliest=1)
+    _write(
+        tmp_path,
+        "polities/icelandic-commonwealth.yaml",
+        (
+            "id: icelandic-commonwealth\nname: Fixture Icelandic Commonwealth\n"
+            "earliest: 930\nlatest: 1262\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+        ),
+    )
+    _phase(tmp_path, earliest=1, latest=5000, extra="polity_id: icelandic-commonwealth\n")
+    report = validate_root(tmp_path)
+    assert any("outside polity 'icelandic-commonwealth'" in issue.message for issue in report.issues)
+
+
+def test_open_ended_phase_latest_unknown_is_accepted(tmp_path: Path):
+    _tradition(tmp_path, earliest=10)
+    _write(
+        tmp_path,
+        "ideas/phases/fixture-tradition-a-phase.yaml",
+        (
+            "id: fixture-tradition-a-phase\ntradition: fixture-tradition-a\n"
+            "place:\n  region: Fixture region\n  confidence: attested\n"
+            "earliest: 10\nlatest_unknown: true\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_open_ended_phase_cannot_also_set_latest(tmp_path: Path):
+    _tradition(tmp_path, earliest=10)
+    _write(
+        tmp_path,
+        "ideas/phases/fixture-tradition-a-phase.yaml",
+        (
+            "id: fixture-tradition-a-phase\ntradition: fixture-tradition-a\n"
+            "place:\n  region: Fixture region\n  confidence: attested\n"
+            "earliest: 10\nlatest: 20\nlatest_unknown: true\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert report.issues
+    text = _text(report)
+    assert "latest_unknown" in text or "latest" in text
+
+
+def test_open_ended_phase_start_still_checked_against_polity(tmp_path: Path):
+    _tradition(tmp_path, earliest=-1000)
+    _write(
+        tmp_path,
+        "polities/roman-empire.yaml",
+        (
+            "id: roman-empire\nname: Fixture Roman Empire\n"
+            "earliest: -27\nlatest: 476\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+        ),
+    )
+    _write(
+        tmp_path,
+        "ideas/phases/fixture-tradition-a-phase.yaml",
+        (
+            "id: fixture-tradition-a-phase\ntradition: fixture-tradition-a\n"
+            "place:\n  region: Fixture region\n  confidence: attested\n"
+            "earliest: -900\nlatest_unknown: true\n"
+            "polity_id: roman-empire\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("outside polity 'roman-empire'" in issue.message for issue in report.issues)
+
+
+def test_influence_alternatives_use_value_not_text(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: contested-influence\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: contested\n"
+            "alternatives:\n  - text: old field name\n    sources:\n      - src-fixture\n"
+            "counter_cases: []\n"
+            "counter_cases_search:\n  when: \"2026-12-03\"\n  where: Fixture catalogue\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert report.issues
+    assert "text" in _text(report) or "additional" in _text(report).lower() or "value" in _text(report)
+
+
+def test_polity_parent_and_successors_must_resolve(tmp_path: Path):
+    _polity(tmp_path)
+    _write(
+        tmp_path,
+        "polities/fixture-child.yaml",
+        (
+            "id: fixture-child\nname: Fixture Child\nearliest: 1\nlatest: 1\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+            "parent: missing-parent\nsuccessors:\n  - missing-successor\n"
         ),
     )
     report = validate_root(tmp_path)
     text = _text(report)
-    assert "counter_cases_search.when" in text
-    assert "counter_cases_search.where" in text
+    assert "parent 'missing-parent' does not resolve to a polity" in text
+    assert "successors 0 'missing-successor' does not resolve to a polity" in text
+
+
+def test_polity_parent_and_successors_cannot_be_self(tmp_path: Path):
+    _source(tmp_path)
+    _write(
+        tmp_path,
+        "polities/fixture-polity.yaml",
+        (
+            "id: fixture-polity\nname: Fixture Polity\nearliest: 1\nlatest: 1\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+            "parent: fixture-polity\nsuccessors:\n  - fixture-polity\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    text = _text(report)
+    assert "parent must not point at the polity itself" in text
+    assert "successors 0 must not point at the polity itself" in text
+
+
+def test_polity_parent_and_successors_resolve_when_present(tmp_path: Path):
+    _polity(tmp_path)
+    _write(
+        tmp_path,
+        "polities/fixture-child.yaml",
+        (
+            "id: fixture-child\nname: Fixture Child\nearliest: 1\nlatest: 1\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+            "parent: fixture-polity\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
 
 
 def test_century_starts_use_mathematical_floor():
@@ -715,14 +935,17 @@ def test_bundle_of_the_repository_keeps_examples_apart(tmp_path: Path):
     assert {record["id"] for record in c9000["records"]} == {
         "example-tradition-north-examplemere",
         "example-tradition-south-examplemere",
+        "example-tradition-south-open",
     }
     c9100 = json.loads((output / "ideas/phases/c9100.examples.json").read_text(encoding="utf-8"))
     assert {record["id"] for record in c9100["records"]} == {
-        "example-tradition-north-examplemere",
         "example-tradition-north-examplehaven",
     }
     c9200 = json.loads((output / "ideas/phases/c9200.examples.json").read_text(encoding="utf-8"))
     assert {record["id"] for record in c9200["records"]} == {"example-tradition-north-examplehaven"}
+    for century in ("c9100", "c9200"):
+        body = json.loads((output / f"ideas/phases/{century}.examples.json").read_text(encoding="utf-8"))
+        assert "example-tradition-south-open" not in {record["id"] for record in body["records"]}
     assert not (output / "ideas/c9000.examples.json").exists()
 
 

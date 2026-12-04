@@ -8,7 +8,7 @@ This is the v0 data layer: schemas, a few illustrations under `examples/`, and a
 
 - One fact, one permanent id, one confidence label, and at least one source. Do not invent a fact, a date, a border, or a citation. If a source is not already a record in `sources/` with a real author, title, year, and a publisher, DOI, or URL, it cannot be cited.
 - Ids are permanent lowercase slugs. The filename stem matches the id. Ids are never reused, including ids under `examples/`.
-- Every fact has `earliest` and `latest`, except a tradition identity uses `earliest_attested`. Each place-and-phase record under `ideas/phases/` has its own `earliest` and `latest`. Negative years are BCE. `-1` is 1 BCE. This layer does not rewrite year 0.
+- Every fact has `earliest` and `latest`, except a tradition identity uses `earliest_attested`. Each place-and-phase record under `ideas/phases/` has its own `earliest` and either a `latest` year or `latest_unknown: true`. Negative years are BCE. `-1` is 1 BCE. This layer does not rewrite year 0.
 - Confidence is exactly one of `attested`, `scholarly-consensus`, `estimate`, `reconstructed`, `contested`, `legendary`. The label `traditional` is only for a tradition's `traditional_founding` and `own_origin_account`.
 - An estimate has a low, a high, and a method, with low less than or equal to high. A layer estimate uses `value_low`, `value_high`, and `method`.
 - A contested fact may list `alternatives`. Each alternative has its own value and its own source ids. Disagreements stay in the file.
