@@ -7,9 +7,12 @@ Rules enforced here, on top of JSON Schema:
 - Every fact cites at least one source id that exists in sources/. Nested
   source slugs (accounts, concepts, state backing, counter-cases) must also
   resolve.
-- Every fact has an earliest year and a latest year, except a tradition uses
-  earliest_attested and an optional latest. Negative years are BCE. earliest
-  must be less than or equal to latest.
+- Every fact has an earliest year and a latest year. A tradition identity uses
+  earliest_attested for the tradition as a whole (kept separate from
+  traditional_founding). Each dated place-and-phase record under ideas/phases/
+  has its own earliest and latest and is not frozen in the century of
+  earliest_attested. Negative years are BCE. earliest must be less than or
+  equal to latest.
 - Exactly one confidence label: attested, scholarly-consensus, estimate,
   reconstructed, contested, legendary. The label traditional is allowed only
   on a tradition's traditional_founding and own_origin_account fields.
@@ -20,11 +23,15 @@ Rules enforced here, on top of JSON Schema:
   does not require those numeric fields.
 - Contested facts may carry alternatives. Each alternative has sources.
   Alternatives on any other label are rejected.
-- An influence from/to pair must resolve to tradition ids. contested-influence
-  needs at least one alternative or counter-case. documented-borrowing may
-  not have confidence below scholarly-consensus. shared-root and parallel-only
-  edges are stored with from/to in alphabetical order and carry no direction.
-- A tradition state_backing polity, and polity_id, must resolve to a polity.
+- An influence from/to pair must resolve to tradition identity ids.
+  contested-influence needs at least one alternative or counter-case.
+  documented-borrowing may not have confidence below scholarly-consensus.
+  shared-root and parallel-only edges are stored with from/to in alphabetical
+  order and carry no direction. counter_cases is required on every edge; an
+  empty list is allowed only with a counter_cases_search note that says when
+  the search was done and where.
+- A phase's tradition field must resolve to a tradition identity. A phase
+  state_backing polity, and polity_id, must resolve to a polity.
 - An unquoted YAML scalar yes/no/on/off/y/n (any case) is rejected. YAML 1.1
   would silently turn those words into booleans. Quote them.
 - Border provenance historical-basemaps-gpl is allowed only under borders/gpl/.
@@ -64,7 +71,7 @@ FRESH_PROVENANCE = "fresh-drawn"
 LAYER_NAMES = frozenset({"population", "gdp", "climate", "governance"})
 DATA_SUFFIXES = frozenset({".json", ".yaml", ".yml"})
 TREES = ("sources", "polities", "rulers", "capitals", "borders", "layers", "ideas", "examples")
-FACT_KINDS = frozenset({"polity", "ruler", "capital", "border", "layer", "tradition", "influence"})
+FACT_KINDS = frozenset({"polity", "ruler", "capital", "border", "layer", "tradition", "phase", "influence"})
 KIND_BY_DIR = {
     "sources": "source",
     "polities": "polity",
@@ -87,6 +94,7 @@ SCHEMA_FILES = {
     "border": "border.schema.json",
     "layer": "layer.schema.json",
     "tradition": "tradition.schema.json",
+    "phase": "phase.schema.json",
     "influence": "influence.schema.json",
 }
 
@@ -256,6 +264,8 @@ def kind_for(path: str) -> str | None:
     if parts[0] == "ideas":
         if len(parts) >= 2 and parts[1] == "edges":
             return "influence"
+        if len(parts) >= 2 and parts[1] == "phases":
+            return "phase"
         return "tradition"
     return KIND_BY_DIR.get(parts[0])
 
@@ -571,6 +581,8 @@ def _document_rules(
         issues.extend(_layer_rules(doc))
     if doc.kind == "tradition":
         issues.extend(_tradition_rules(doc, source_ids, polity_ids))
+    if doc.kind == "phase":
+        issues.extend(_phase_rules(doc, source_ids, polity_ids, tradition_ids))
     if doc.kind == "influence":
         issues.extend(_influence_rules(doc, source_ids, tradition_ids))
     return issues
@@ -605,13 +617,10 @@ def _source_dataset_rules(doc: LoadedDocument) -> list[Issue]:
 
 def _span_rules(doc: LoadedDocument) -> list[Issue]:
     if doc.kind == "tradition":
-        earliest = doc.document.get("earliest_attested")
-        latest = doc.document.get("latest")
-        label = "earliest_attested must be <= latest (negative years are BCE; -1 is 1 BCE)"
-    else:
-        earliest = doc.document.get("earliest")
-        latest = doc.document.get("latest")
-        label = "earliest must be <= latest (negative years are BCE; -1 is 1 BCE)"
+        return []
+    earliest = doc.document.get("earliest")
+    latest = doc.document.get("latest")
+    label = "earliest must be <= latest (negative years are BCE; -1 is 1 BCE)"
     if _is_int(earliest) and _is_int(latest) and earliest > latest:
         return [Issue(doc.path, label)]
     return []
@@ -646,7 +655,7 @@ def _unknown_sources(
 
 
 def _estimate_rules(doc: LoadedDocument) -> list[Issue]:
-    if doc.kind in {"tradition", "influence"}:
+    if doc.kind in {"tradition", "phase", "influence"}:
         return []
     if doc.document.get("confidence") != "estimate":
         return []
@@ -778,40 +787,71 @@ def _tradition_rules(
                 "afterlife_punishment must cite a source id that resolves in sources/",
             )
         )
-    backing = data.get("state_backing")
-    if isinstance(backing, list):
-        for index, item in enumerate(backing):
-            if not isinstance(item, dict):
-                continue
-            polity = item.get("polity")
-            if isinstance(polity, str) and polity not in polity_ids:
-                issues.append(
-                    Issue(
-                        doc.path,
-                        f"state_backing {index} polity {polity!r} does not resolve to a polity",
-                    )
-                )
-            issues.extend(
-                _unknown_sources(
-                    doc.path,
-                    item.get("sources"),
-                    source_ids,
-                    f"state_backing {index} must cite at least one source id that resolves in sources/",
-                    f"state_backing {index} cites source ids that are not in sources/",
-                )
+    return issues
+
+
+def _phase_rules(
+    doc: LoadedDocument,
+    source_ids: set[str],
+    polity_ids: set[str],
+    tradition_ids: set[str],
+) -> list[Issue]:
+    issues: list[Issue] = []
+    data = doc.document
+    tradition = data.get("tradition")
+    own_id = data.get("id")
+    if isinstance(tradition, str):
+        if tradition not in tradition_ids:
+            issues.append(
+                Issue(doc.path, f"tradition {tradition!r} does not resolve to a tradition")
             )
-            earliest = item.get("earliest")
-            latest = item.get("latest")
-            if _is_int(earliest) and _is_int(latest) and earliest > latest:
-                issues.append(
-                    Issue(
-                        doc.path,
-                        f"state_backing {index} earliest must be <= latest (negative years are BCE; -1 is 1 BCE)",
-                    )
-                )
+        if isinstance(own_id, str) and tradition == own_id:
+            issues.append(
+                Issue(doc.path, "phase id must be distinct from the tradition id it belongs to")
+            )
+    issues.extend(_state_backing_rules(doc, source_ids, polity_ids))
     polity_id = data.get("polity_id")
     if isinstance(polity_id, str) and polity_id not in polity_ids:
         issues.append(Issue(doc.path, f"polity_id {polity_id!r} does not resolve to a polity"))
+    return issues
+
+
+def _state_backing_rules(
+    doc: LoadedDocument, source_ids: set[str], polity_ids: set[str]
+) -> list[Issue]:
+    issues: list[Issue] = []
+    backing = doc.document.get("state_backing")
+    if not isinstance(backing, list):
+        return issues
+    for index, item in enumerate(backing):
+        if not isinstance(item, dict):
+            continue
+        polity = item.get("polity")
+        if isinstance(polity, str) and polity not in polity_ids:
+            issues.append(
+                Issue(
+                    doc.path,
+                    f"state_backing {index} polity {polity!r} does not resolve to a polity",
+                )
+            )
+        issues.extend(
+            _unknown_sources(
+                doc.path,
+                item.get("sources"),
+                source_ids,
+                f"state_backing {index} must cite at least one source id that resolves in sources/",
+                f"state_backing {index} cites source ids that are not in sources/",
+            )
+        )
+        earliest = item.get("earliest")
+        latest = item.get("latest")
+        if _is_int(earliest) and _is_int(latest) and earliest > latest:
+            issues.append(
+                Issue(
+                    doc.path,
+                    f"state_backing {index} earliest must be <= latest (negative years are BCE; -1 is 1 BCE)",
+                )
+            )
     return issues
 
 
@@ -862,6 +902,7 @@ def _influence_rules(
         )
     alternatives = data.get("alternatives") if isinstance(data.get("alternatives"), list) else []
     counter_cases = data.get("counter_cases") if isinstance(data.get("counter_cases"), list) else []
+    issues.extend(_counter_cases_search_rules(doc, counter_cases))
     if link_type == "contested-influence" and not alternatives and not counter_cases:
         issues.append(
             Issue(
@@ -881,6 +922,29 @@ def _influence_rules(
                 f"counter_cases {index} cites source ids that are not in sources/",
             )
         )
+    return issues
+
+
+def _counter_cases_search_rules(doc: LoadedDocument, counter_cases: list) -> list[Issue]:
+    """An empty counter_cases list needs a search note: when, and where."""
+    if counter_cases:
+        return []
+    search = doc.document.get("counter_cases_search")
+    if not isinstance(search, dict):
+        return [
+            Issue(
+                doc.path,
+                "empty counter_cases requires counter_cases_search with when and where "
+                "(so 'none found' is not confused with 'never looked')",
+            )
+        ]
+    issues: list[Issue] = []
+    when = search.get("when")
+    where = search.get("where")
+    if not _nonblank(when):
+        issues.append(Issue(doc.path, "counter_cases_search.when must say when the search was done"))
+    if not _nonblank(where):
+        issues.append(Issue(doc.path, "counter_cases_search.where must say where the search was done"))
     return issues
 
 

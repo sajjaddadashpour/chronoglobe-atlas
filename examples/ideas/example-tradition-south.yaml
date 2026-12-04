@@ -1,13 +1,9 @@
 id: example-tradition-south
 kind: pattern
 name: Example South Pattern
-place:
-  region: Examplemere (illustration only)
-  coordinates: [0, 0]
-  confidence: legendary
 earliest_attested: 9000
 earliest_attested_confidence: attested
-evidence_type: unverified
+evidence_type: later-account
 own_origin_account:
   text: "Illustration of a pattern node that is not a community."
   sources:

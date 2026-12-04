@@ -1,0 +1,13 @@
+id: example-tradition-north-examplehaven
+tradition: example-tradition-north
+place:
+  region: Examplehaven (illustration only)
+  confidence: legendary
+earliest: 9100
+latest: 9200
+evidence_type: later-account
+sources:
+  - src-example-gazetteer
+confidence: legendary
+example: true
+note: "Illustration only. Not a historical claim. A later place-and-phase of the same tradition."

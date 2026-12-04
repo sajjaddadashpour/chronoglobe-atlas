@@ -31,6 +31,9 @@ EXAMPLE_IDS = {
     "examplemere-governance",
     "example-tradition-north",
     "example-tradition-south",
+    "example-tradition-north-examplemere",
+    "example-tradition-north-examplehaven",
+    "example-tradition-south-examplemere",
     "example-influence-north-south",
 }
 
@@ -126,8 +129,6 @@ def test_examples_are_marked_and_not_historical_dates():
             continue
         if doc.kind == "tradition":
             assert doc.document["earliest_attested"] >= 9000
-            latest = doc.document.get("latest", doc.document["earliest_attested"])
-            assert latest >= 9000
             continue
         assert doc.document["earliest"] >= 9000
         assert doc.document["latest"] >= 9000
@@ -159,10 +160,15 @@ def test_good_fixtures_pass():
     ccby = next(doc for doc in report.documents if doc.document["id"] == "fixture-border-ccby")
     assert ccby.resolved_geometry["type"] == "Polygon"
     assert kinds["ideas/fixture-tradition-a.yaml"] == "tradition"
+    assert kinds["ideas/phases/fixture-tradition-a-phase.yaml"] == "phase"
     assert kinds["ideas/edges/fixture-influence-shared.yaml"] == "influence"
     shared = next(doc for doc in report.documents if doc.document["id"] == "fixture-influence-shared")
     assert shared.document["link_type"] == "shared-root"
     assert shared.document["from"] < shared.document["to"]
+    phase = next(doc for doc in report.documents if doc.document["id"] == "fixture-tradition-a-phase")
+    assert phase.document["tradition"] == "fixture-tradition-a"
+    assert phase.document["earliest"] == -50
+    assert phase.document["latest"] == 50
 
 
 @pytest.mark.parametrize("name", sorted(BAD))
@@ -402,22 +408,18 @@ def _tradition(
     *,
     kind: str = "religion",
     earliest: int = 10,
-    latest: int | None = 20,
     confidence: str = "attested",
     extra: str = "",
 ) -> None:
     _source(root)
-    latest_line = f"latest: {latest}\n" if latest is not None else ""
     _write(
         root,
         f"ideas/{stem}.yaml",
         (
             f"id: {stem}\nkind: {kind}\nname: Fixture {stem}\n"
-            "place:\n  region: Fixture region\n  confidence: attested\n"
             f"earliest_attested: {earliest}\n"
             "earliest_attested_confidence: attested\n"
             "evidence_type: manuscript\n"
-            f"{latest_line}"
             "own_origin_account:\n  text: Fixture origin.\n  sources:\n    - src-fixture\n"
             "outside_account:\n  text: Fixture outside.\n  sources:\n    - src-fixture\n"
             "  confidence: attested\n"
@@ -429,15 +431,46 @@ def _tradition(
     )
 
 
+def _phase(
+    root: Path,
+    stem: str = "fixture-tradition-a-phase",
+    *,
+    tradition: str = "fixture-tradition-a",
+    earliest: int = 10,
+    latest: int = 20,
+    extra: str = "",
+) -> None:
+    _write(
+        root,
+        f"ideas/phases/{stem}.yaml",
+        (
+            f"id: {stem}\ntradition: {tradition}\n"
+            "place:\n  region: Fixture region\n  confidence: attested\n"
+            f"earliest: {earliest}\nlatest: {latest}\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            f"{extra}"
+        ),
+    )
+
+
 def _two_traditions(root: Path) -> None:
     _tradition(root, "fixture-tradition-a")
     _tradition(root, "fixture-tradition-b")
 
 
-def test_tradition_span_reversed_fails(tmp_path: Path):
-    _tradition(tmp_path, earliest=20, latest=10)
+EMPTY_COUNTER_CASES = (
+    "counter_cases: []\n"
+    "counter_cases_search:\n"
+    '  when: "2026-12-03"\n'
+    '  where: "Fixture search, not a real catalogue"\n'
+)
+
+
+def test_phase_span_reversed_fails(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, earliest=20, latest=10)
     report = validate_root(tmp_path)
-    assert any("earliest_attested must be <= latest" in issue.message for issue in report.issues)
+    assert any("earliest must be <= latest" in issue.message for issue in report.issues)
 
 
 def test_tradition_estimate_range_required(tmp_path: Path):
@@ -451,14 +484,29 @@ def test_tradition_estimate_range_required(tmp_path: Path):
     assert any("earliest_attested_low and earliest_attested_high" in issue.message for issue in report.issues)
 
 
-def test_tradition_state_backing_must_resolve(tmp_path: Path):
-    _tradition(
+def test_phase_state_backing_must_resolve(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(
         tmp_path,
         extra=(
             "state_backing:\n  - polity: missing-polity\n    earliest: 10\n    latest: 20\n"
             "    kind: official\n    sources:\n      - src-fixture\n    confidence: attested\n"
         ),
     )
+    report = validate_root(tmp_path)
+    assert any("missing-polity" in issue.message and "does not resolve to a polity" in issue.message for issue in report.issues)
+
+
+def test_phase_tradition_must_resolve(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, tradition="missing-tradition")
+    report = validate_root(tmp_path)
+    assert any("missing-tradition" in issue.message and "does not resolve to a tradition" in issue.message for issue in report.issues)
+
+
+def test_phase_polity_id_must_resolve(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, extra="polity_id: missing-polity\n")
     report = validate_root(tmp_path)
     assert any("missing-polity" in issue.message and "does not resolve to a polity" in issue.message for issue in report.issues)
 
@@ -493,7 +541,8 @@ def test_influence_from_must_resolve(tmp_path: Path):
         (
             "id: fixture-edge\nfrom: missing-tradition\nto: fixture-tradition-b\n"
             "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
-            "sources:\n  - src-fixture\nconfidence: attested\ncounter_cases: []\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            + EMPTY_COUNTER_CASES
         ),
     )
     report = validate_root(tmp_path)
@@ -524,7 +573,8 @@ def test_contested_influence_needs_a_rival(tmp_path: Path):
         (
             "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
             "link_type: contested-influence\nearliest: 10\nlatest: 20\n"
-            "sources:\n  - src-fixture\nconfidence: contested\ncounter_cases: []\n"
+            "sources:\n  - src-fixture\nconfidence: contested\n"
+            + EMPTY_COUNTER_CASES
         ),
     )
     report = validate_root(tmp_path)
@@ -539,7 +589,8 @@ def test_undirected_influence_must_be_alphabetical(tmp_path: Path):
         (
             "id: fixture-edge\nfrom: fixture-tradition-b\nto: fixture-tradition-a\n"
             "link_type: shared-root\nearliest: 10\nlatest: 20\n"
-            "sources:\n  - src-fixture\nconfidence: reconstructed\ncounter_cases: []\n"
+            "sources:\n  - src-fixture\nconfidence: reconstructed\n"
+            + EMPTY_COUNTER_CASES
         ),
     )
     report = validate_root(tmp_path)
@@ -560,6 +611,55 @@ def test_counter_case_source_must_resolve(tmp_path: Path):
     )
     report = validate_root(tmp_path)
     assert any("src-missing" in issue.message and "counter_cases 0" in issue.message for issue in report.issues)
+
+
+def test_empty_counter_cases_need_a_search_note(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\ncounter_cases: []\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("counter_cases_search" in issue.message and "when and where" in issue.message for issue in report.issues)
+
+
+def test_empty_counter_cases_with_search_note_pass(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            + EMPTY_COUNTER_CASES
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_empty_counter_cases_search_needs_when_and_where(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            "counter_cases: []\ncounter_cases_search:\n  when: \"\"\n  where: \"\"\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    text = _text(report)
+    assert "counter_cases_search.when" in text
+    assert "counter_cases_search.where" in text
 
 
 def test_century_starts_use_mathematical_floor():
@@ -606,6 +706,24 @@ def test_bundle_of_the_repository_keeps_examples_apart(tmp_path: Path):
     border = json.loads((output / "borders/ccby/c9000.examples.json").read_text(encoding="utf-8"))
     assert border["license"] == "CC-BY-4.0"
     assert border["records"][0]["document"]["geometry"]["type"] == "Polygon"
+    identities = json.loads((output / "ideas/traditions.examples.json").read_text(encoding="utf-8"))
+    assert {record["id"] for record in identities["records"]} == {
+        "example-tradition-north",
+        "example-tradition-south",
+    }
+    c9000 = json.loads((output / "ideas/phases/c9000.examples.json").read_text(encoding="utf-8"))
+    assert {record["id"] for record in c9000["records"]} == {
+        "example-tradition-north-examplemere",
+        "example-tradition-south-examplemere",
+    }
+    c9100 = json.loads((output / "ideas/phases/c9100.examples.json").read_text(encoding="utf-8"))
+    assert {record["id"] for record in c9100["records"]} == {
+        "example-tradition-north-examplemere",
+        "example-tradition-north-examplehaven",
+    }
+    c9200 = json.loads((output / "ideas/phases/c9200.examples.json").read_text(encoding="utf-8"))
+    assert {record["id"] for record in c9200["records"]} == {"example-tradition-north-examplehaven"}
+    assert not (output / "ideas/c9000.examples.json").exists()
 
 
 def test_good_fixture_bundle_splits_centuries_and_licenses(tmp_path: Path):
@@ -624,6 +742,13 @@ def test_good_fixture_bundle_splits_centuries_and_licenses(tmp_path: Path):
     assert ccby["license"] == "CC-BY-4.0"
     assert gpl["path"].startswith("borders/gpl/")
     assert ccby["path"].startswith("borders/ccby/")
+    phase_bundles = [item for item in manifest["bundles"] if item["layer"] == "ideas/phases"]
+    assert {item["century_start"] for item in phase_bundles} == {-100, 0}
+    identities = json.loads(bundle.files["ideas/traditions.json"])
+    assert {record["id"] for record in identities["records"]} == {
+        "fixture-tradition-a",
+        "fixture-tradition-b",
+    }
     ccby_body = json.loads(bundle.files[ccby["path"]])
     assert ccby_body["records"][0]["document"]["geometry"]["type"] == "Polygon"
     assert "examplemere" not in {item["id"] for item in manifest["facts"]}

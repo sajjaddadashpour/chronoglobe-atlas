@@ -5,9 +5,6 @@ self_name:
   text: North example name
   lang: zxx
   source: src-example-gazetteer
-place:
-  region: Examplemere (illustration only)
-  confidence: legendary
 earliest_attested: 9000
 earliest_attested_confidence: estimate
 earliest_attested_low: 9000
@@ -18,7 +15,6 @@ traditional_founding:
   confidence: traditional
   sources:
     - src-example-gazetteer
-latest: 9001
 own_origin_account:
   text: "Illustration of a tradition's own origin account."
   cite: "Example gazetteer (not a real work)"
@@ -39,14 +35,6 @@ afterlife_punishment:
   value: both
   text: "Illustration of a mixed afterlife punishment code."
   source: src-example-gazetteer
-state_backing:
-  - polity: examplemere
-    earliest: 9000
-    latest: 9001
-    kind: official
-    sources:
-      - src-example-gazetteer
-    confidence: legendary
 atlas_cards:
   - x.example.not-a-real-card
 sources:

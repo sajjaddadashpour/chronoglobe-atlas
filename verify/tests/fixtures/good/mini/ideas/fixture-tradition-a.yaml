@@ -1,9 +1,6 @@
 id: fixture-tradition-a
 kind: religion
 name: Fixture Tradition A
-place:
-  region: Fixture region
-  confidence: scholarly-consensus
 earliest_attested: -50
 earliest_attested_confidence: estimate
 earliest_attested_low: -80
@@ -22,14 +19,6 @@ afterlife_punishment:
   value: hot
   text: Fixture afterlife text.
   source: src-fixture-book
-state_backing:
-  - polity: fixture-polity
-    earliest: -50
-    latest: 50
-    kind: tolerated
-    sources:
-      - src-fixture-book
-    confidence: scholarly-consensus
 sources:
   - src-fixture-book
 confidence: contested

@@ -6,7 +6,7 @@ The open, sourced data behind [chronoglobe.si](https://chronoglobe.si): polities
 
 ## The rules
 - Every fact cites at least one entry in `sources/`.
-- Every date has an earliest and a latest bound. Negative years are BCE. A tradition uses `earliest_attested` (kept separate from any `traditional_founding`) and an optional `latest`.
+- Every date has an earliest and a latest bound. Negative years are BCE. A tradition identity uses `earliest_attested` (kept separate from any `traditional_founding`). Each place-and-phase record under `ideas/phases/` has its own `earliest` and `latest` and is bundled across that span.
 - Every fact carries one label: `attested`, `scholarly-consensus`, `estimate`, `reconstructed`, `contested`, or `legendary`.
 - Estimates come with a low value, a high value and a method. Disagreements are kept and shown, not hidden.
 - Every fact has a permanent ID and a versioned link (`docs/CITING.md`), and every release gets a DOI.
@@ -21,7 +21,7 @@ rulers/      rulers and successions
 capitals/    capitals by date
 borders/     gpl/ = inherited historical-basemaps shapes (GPL-3.0); ccby/ = freshly drawn (CC-BY-4.0)
 layers/      population, GDP, climate, governance values with ranges and methods
-ideas/       traditions (religions, schools, text traditions, patterns) and ideas/edges/ (typed influence)
+ideas/       tradition identities; ideas/phases/ (dated place-and-phase records); ideas/edges/ (typed influence)
 examples/    illustrations of the schemas, marked example: true, not historical claims
 schema/      JSON Schemas (draft 2020-12)
 verify/      validator, tests, and the bundle builder

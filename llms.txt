@@ -6,9 +6,9 @@ Outside submissions are not open yet. Do not add polities, rulers, capitals, bor
 
 ## How to read the repo
 
-- `schema/` is the contract. JSON Schema, draft 2020-12: source, polity, ruler, capital, border, layer, tradition, influence. Shared fragments are in `schema/common.schema.json`.
+- `schema/` is the contract. JSON Schema, draft 2020-12: source, polity, ruler, capital, border, layer, tradition, phase, influence. Shared fragments are in `schema/common.schema.json`.
 - `examples/` holds the only checked-in records. Each one sets `example: true` and includes the words `not a historical claim` in `note`. Do not treat them as data and do not cite their ids as history.
-- `sources/`, `polities/`, `rulers/`, `capitals/`, `borders/`, `layers/`, and `ideas/` (with `ideas/edges/` for influence records) are the real collections. v0 leaves them empty on purpose. Human-edited files may be YAML or JSON, one object per file. The filename stem is the id.
+- `sources/`, `polities/`, `rulers/`, `capitals/`, `borders/`, `layers/`, and `ideas/` (with `ideas/phases/` for dated place-and-phase records and `ideas/edges/` for influence records) are the real collections. v0 leaves them empty on purpose. Human-edited files may be YAML or JSON, one object per file. The filename stem is the id.
 - `verify/` is the validator. `python3 -m verify` checks the tree. `python3 -m verify.bundle` writes `dist/` after a clean check. Do not commit `dist/`.
 - `docs/CITING.md` is the citation form. A fact URL is `https://chronoglobe.si/f/<id>@<version>`. `<version>` is the dataset release in `CITATION.cff`. Each release is archived on Zenodo for a DOI. v0.1.0 has no DOI yet. Do not invent one.
 
@@ -16,7 +16,7 @@ Confidence, exactly one: `attested`, `scholarly-consensus`, `estimate`, `reconst
 
 An estimate requires a low, a high, and a method, with low <= high. Layer estimates use `value_low`, `value_high`, and `method`. A contested fact may carry `alternatives`. Each alternative has its own sources. Other labels must not carry alternatives.
 
-Every fact cites at least one source id that exists under `sources/`. A source has an id, authors, title, year, and a publisher, DOI, or URL. License is recorded where it matters. Negative years are BCE. `-1` is 1 BCE. Year 0 is not rewritten. `earliest` must be <= `latest`. A tradition uses `earliest_attested` and an optional `latest`; those two must not be merged with `traditional_founding`.
+Every fact cites at least one source id that exists under `sources/`. A source has an id, authors, title, year, and a publisher, DOI, or URL. License is recorded where it matters. Negative years are BCE. `-1` is 1 BCE. Year 0 is not rewritten. `earliest` must be <= `latest`. A tradition identity uses `earliest_attested` for the tradition as a whole, never merged with `traditional_founding`. Each phase record has its own `earliest` and `latest` and is bundled across that span, not frozen in the century of `earliest_attested`.
 
 Ids are permanent lowercase slugs (`letters`, digits, single hyphens), unique in the tree, and equal to the filename stem.
 
@@ -26,7 +26,7 @@ Layers are `population`, `gdp`, `climate`, and `governance`. The `layer` field m
 
 In YAML, quote `yes`, `no`, `on`, `off`, `y`, and `n`. Unquoted, YAML 1.1 turns them into booleans. `true` and `false` are real booleans and may stay unquoted.
 
-Ideas live under `ideas/<id>.yaml` and `ideas/edges/<id>.yaml`. A tradition is a religion, school, text-tradition, or pattern. An influence edge has a `link_type` of `documented-borrowing`, `shared-root`, `contested-influence`, or `parallel-only`, and must cite at least one source. `from` and `to` must resolve to tradition ids. `contested-influence` needs at least one alternative or counter-case. `documented-borrowing` may not have confidence below `scholarly-consensus`. `shared-root` and `parallel-only` are stored with `from`/`to` in alphabetical order and carry no direction. A `state_backing` polity or `polity_id` must resolve to a polity. Nested source slugs must resolve too. See `docs/ideas/README.md`.
+Ideas live under `ideas/<id>.yaml` (the tradition identity), `ideas/phases/<id>.yaml` (one dated place and phase of that tradition), and `ideas/edges/<id>.yaml`. Several phases may share one tradition id, so Christianity in Rome in 300 CE is a different record from Christianity in Armenia. An influence edge has a `link_type` of `documented-borrowing`, `shared-root`, `contested-influence`, or `parallel-only`, and must cite at least one source. `from` and `to` must resolve to tradition identity ids. `contested-influence` needs at least one alternative or counter-case. `documented-borrowing` may not have confidence below `scholarly-consensus`. `shared-root` and `parallel-only` are stored with `from`/`to` in alphabetical order and carry no direction. `counter_cases` is required on every edge; an empty list is allowed only with `counter_cases_search` saying when the search was done and where. A phase's `tradition` field must resolve to a tradition identity. A `state_backing` polity or `polity_id` must resolve to a polity. Nested source slugs must resolve too. See `docs/ideas/README.md`.
 
 ## Bundles
 

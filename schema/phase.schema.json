@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronoglobe.si/schema/v0/phase.schema.json",
+  "title": "Tradition phase",
+  "description": "One dated place-and-phase record of a tradition. Several phases may share one tradition id. Each phase has its own place, inclusive earliest/latest span, and an optional polity_id. The record is bundled across that span, not frozen in the century of the tradition's earliest_attested date.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "tradition",
+    "place",
+    "earliest",
+    "latest",
+    "sources",
+    "confidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "tradition": {
+      "description": "The shared tradition id. Must resolve to a tradition identity under ideas/.",
+      "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+    },
+    "place": {
+      "description": "A region label, a [lon, lat] position, or both, plus a confidence label.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "confidence"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "region"
+          ]
+        },
+        {
+          "required": [
+            "coordinates"
+          ]
+        }
+      ],
+      "properties": {
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coordinates": {
+          "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/position"
+        },
+        "confidence": {
+          "enum": [
+            "attested",
+            "scholarly-consensus",
+            "estimate",
+            "reconstructed",
+            "contested",
+            "legendary"
+          ]
+        }
+      }
+    },
+    "earliest": {
+      "description": "Inclusive start year of this place and phase. Negative years are BCE.",
+      "type": "integer"
+    },
+    "latest": {
+      "description": "Inclusive end year of this place and phase. Negative years are BCE. Required; a later phase is a new record, not an open-ended span.",
+      "type": "integer"
+    },
+    "polity_id": {
+      "description": "Polity id for this place and phase, when the tradition is situated in a polity. Must resolve under polities/.",
+      "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+    },
+    "evidence_type": {
+      "enum": [
+        "inscription",
+        "manuscript",
+        "archaeology",
+        "contemporary-account",
+        "later-account",
+        "unverified"
+      ]
+    },
+    "state_backing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "polity",
+          "earliest",
+          "latest",
+          "kind",
+          "sources",
+          "confidence"
+        ],
+        "properties": {
+          "polity": {
+            "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+          },
+          "earliest": {
+            "type": "integer"
+          },
+          "latest": {
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "official",
+              "tolerated",
+              "persecuted"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+            }
+          },
+          "confidence": {
+            "enum": [
+              "attested",
+              "scholarly-consensus",
+              "estimate",
+              "reconstructed",
+              "contested",
+              "legendary"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+      }
+    },
+    "confidence": {
+      "enum": [
+        "attested",
+        "scholarly-consensus",
+        "estimate",
+        "reconstructed",
+        "contested",
+        "legendary"
+      ]
+    },
+    "alternatives": {
+      "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/alternatives"
+    },
+    "atlas_cards": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "example": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

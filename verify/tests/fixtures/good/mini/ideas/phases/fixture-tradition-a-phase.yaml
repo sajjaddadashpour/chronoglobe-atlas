@@ -1,0 +1,20 @@
+id: fixture-tradition-a-phase
+tradition: fixture-tradition-a
+place:
+  region: Fixture region
+  confidence: scholarly-consensus
+earliest: -50
+latest: 50
+polity_id: fixture-polity
+evidence_type: inscription
+state_backing:
+  - polity: fixture-polity
+    earliest: -50
+    latest: 50
+    kind: tolerated
+    sources:
+      - src-fixture-book
+    confidence: scholarly-consensus
+sources:
+  - src-fixture-book
+confidence: scholarly-consensus

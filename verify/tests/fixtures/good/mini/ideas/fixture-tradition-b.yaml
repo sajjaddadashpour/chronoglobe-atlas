@@ -1,9 +1,6 @@
 id: fixture-tradition-b
 kind: school
 name: Fixture Tradition B
-place:
-  coordinates: [10, 20]
-  confidence: attested
 earliest_attested: 10
 earliest_attested_confidence: attested
 evidence_type: manuscript

@@ -101,7 +101,7 @@
       }
     },
     "counter_cases": {
-      "description": "What argues against this edge, each with sources. The array may be empty except that contested-influence needs at least one alternative or one counter-case.",
+      "description": "What argues against this edge, each with sources. Required on every edge. An empty list is allowed only with counter_cases_search (when the search was done, and where), so 'none found' is never confused with 'never looked'.",
       "type": "array",
       "items": {
         "type": "object",
@@ -138,6 +138,30 @@
     },
     "note": {
       "type": "string"
+    },
+    "counter_cases_search": {
+      "description": "Required when counter_cases is empty. Records when the search was done and where, so an empty list means none found.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "when",
+        "where"
+      ],
+      "properties": {
+        "when": {
+          "type": "string",
+          "minLength": 1,
+          "description": "When the search was done, preferably an ISO date (YYYY-MM-DD)."
+        },
+        "where": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where or what was searched."
+        },
+        "note": {
+          "type": "string"
+        }
+      }
     }
   }
 }

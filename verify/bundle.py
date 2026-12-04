@@ -226,6 +226,17 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
         relative = f"sources{suffix}"
         return [(relative, _record(doc, version, example, license_name, None, "source", "sources", example))]
 
+    # Tradition identities are not map pins. They are listed once, not sliced
+    # by the century of earliest_attested. Phases carry the date ranges.
+    if doc.kind == "tradition":
+        relative = f"ideas/traditions{suffix}"
+        return [
+            (
+                relative,
+                _record(doc, version, example, license_name, None, "tradition", "ideas", example),
+            )
+        ]
+
     starts = century_starts(*_span_years(doc))
     placements: list[tuple[str, dict]] = []
     for start in starts:
@@ -245,7 +256,7 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
                 "polity": "polities",
                 "ruler": "rulers",
                 "capital": "capitals",
-                "tradition": "ideas",
+                "phase": "ideas/phases",
                 "influence": "ideas/edges",
             }[doc.kind]
             relative = f"{folder}/{filename}"
@@ -261,14 +272,9 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
 def _span_years(doc: LoadedDocument) -> tuple[object, object]:
     """Return the inclusive year bounds used to place a record in century files.
 
-    A tradition uses earliest_attested. If it has no latest year (still living,
-    or not yet dated as ended), it is placed only in the century of
-    earliest_attested. Influence edges use earliest and latest as usual.
+    Phase records and influence edges use their own earliest and latest.
+    A tradition identity is not century-sliced; see _placements.
     """
-    if doc.kind == "tradition":
-        earliest = doc.document.get("earliest_attested")
-        latest = doc.document.get("latest", earliest)
-        return earliest, latest
     return doc.document.get("earliest"), doc.document.get("latest")
 
 
