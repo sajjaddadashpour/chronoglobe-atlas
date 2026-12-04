@@ -226,7 +226,7 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
         relative = f"sources{suffix}"
         return [(relative, _record(doc, version, example, license_name, None, "source", "sources", example))]
 
-    starts = century_starts(doc.document.get("earliest"), doc.document.get("latest"))
+    starts = century_starts(*_span_years(doc))
     placements: list[tuple[str, dict]] = []
     for start in starts:
         filename = f"c{start}{suffix}"
@@ -241,7 +241,13 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
             relative = f"layers/{layer}/{filename}"
             kind = "layer"
         else:
-            folder = {"polity": "polities", "ruler": "rulers", "capital": "capitals"}[doc.kind]
+            folder = {
+                "polity": "polities",
+                "ruler": "rulers",
+                "capital": "capitals",
+                "tradition": "ideas",
+                "influence": "ideas/edges",
+            }[doc.kind]
             relative = f"{folder}/{filename}"
             layer = folder
             kind = doc.kind
@@ -249,6 +255,21 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
             (relative, _record(doc, version, example, license_name, start, kind, layer, example))
         )
     return placements
+
+
+
+def _span_years(doc: LoadedDocument) -> tuple[object, object]:
+    """Return the inclusive year bounds used to place a record in century files.
+
+    A tradition uses earliest_attested. If it has no latest year (still living,
+    or not yet dated as ended), it is placed only in the century of
+    earliest_attested. Influence edges use earliest and latest as usual.
+    """
+    if doc.kind == "tradition":
+        earliest = doc.document.get("earliest_attested")
+        latest = doc.document.get("latest", earliest)
+        return earliest, latest
+    return doc.document.get("earliest"), doc.document.get("latest")
 
 
 def _record(

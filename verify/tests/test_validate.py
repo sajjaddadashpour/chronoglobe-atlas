@@ -29,6 +29,9 @@ EXAMPLE_IDS = {
     "examplemere-gdp",
     "examplemere-climate",
     "examplemere-governance",
+    "example-tradition-north",
+    "example-tradition-south",
+    "example-influence-north-south",
 }
 
 BAD = {
@@ -121,6 +124,11 @@ def test_examples_are_marked_and_not_historical_dates():
         assert "not a historical claim" in doc.document["note"].casefold()
         if doc.kind == "source":
             continue
+        if doc.kind == "tradition":
+            assert doc.document["earliest_attested"] >= 9000
+            latest = doc.document.get("latest", doc.document["earliest_attested"])
+            assert latest >= 9000
+            continue
         assert doc.document["earliest"] >= 9000
         assert doc.document["latest"] >= 9000
 
@@ -150,6 +158,11 @@ def test_good_fixtures_pass():
     assert polity.document["earliest"] < 0
     ccby = next(doc for doc in report.documents if doc.document["id"] == "fixture-border-ccby")
     assert ccby.resolved_geometry["type"] == "Polygon"
+    assert kinds["ideas/fixture-tradition-a.yaml"] == "tradition"
+    assert kinds["ideas/edges/fixture-influence-shared.yaml"] == "influence"
+    shared = next(doc for doc in report.documents if doc.document["id"] == "fixture-influence-shared")
+    assert shared.document["link_type"] == "shared-root"
+    assert shared.document["from"] < shared.document["to"]
 
 
 @pytest.mark.parametrize("name", sorted(BAD))
@@ -380,6 +393,173 @@ def test_cli_rejects_the_no_trap(capsys: pytest.CaptureFixture[str]):
     captured = capsys.readouterr()
     assert "unquoted YAML scalar 'no'" in captured.err
     assert captured.out == ""
+
+
+
+def _tradition(
+    root: Path,
+    stem: str = "fixture-tradition-a",
+    *,
+    kind: str = "religion",
+    earliest: int = 10,
+    latest: int | None = 20,
+    confidence: str = "attested",
+    extra: str = "",
+) -> None:
+    _source(root)
+    latest_line = f"latest: {latest}\n" if latest is not None else ""
+    _write(
+        root,
+        f"ideas/{stem}.yaml",
+        (
+            f"id: {stem}\nkind: {kind}\nname: Fixture {stem}\n"
+            "place:\n  region: Fixture region\n  confidence: attested\n"
+            f"earliest_attested: {earliest}\n"
+            "earliest_attested_confidence: attested\n"
+            "evidence_type: manuscript\n"
+            f"{latest_line}"
+            "own_origin_account:\n  text: Fixture origin.\n  sources:\n    - src-fixture\n"
+            "outside_account:\n  text: Fixture outside.\n  sources:\n    - src-fixture\n"
+            "  confidence: attested\n"
+            "afterlife_punishment:\n  value: not-coded\n"
+            "sources:\n  - src-fixture\n"
+            f"confidence: {confidence}\n"
+            f"{extra}"
+        ),
+    )
+
+
+def _two_traditions(root: Path) -> None:
+    _tradition(root, "fixture-tradition-a")
+    _tradition(root, "fixture-tradition-b")
+
+
+def test_tradition_span_reversed_fails(tmp_path: Path):
+    _tradition(tmp_path, earliest=20, latest=10)
+    report = validate_root(tmp_path)
+    assert any("earliest_attested must be <= latest" in issue.message for issue in report.issues)
+
+
+def test_tradition_estimate_range_required(tmp_path: Path):
+    _tradition(tmp_path)
+    text = (tmp_path / "ideas/fixture-tradition-a.yaml").read_text(encoding="utf-8")
+    (tmp_path / "ideas/fixture-tradition-a.yaml").write_text(
+        text.replace("earliest_attested_confidence: attested\n", "earliest_attested_confidence: estimate\n"),
+        encoding="utf-8",
+    )
+    report = validate_root(tmp_path)
+    assert any("earliest_attested_low and earliest_attested_high" in issue.message for issue in report.issues)
+
+
+def test_tradition_state_backing_must_resolve(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        extra=(
+            "state_backing:\n  - polity: missing-polity\n    earliest: 10\n    latest: 20\n"
+            "    kind: official\n    sources:\n      - src-fixture\n    confidence: attested\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("missing-polity" in issue.message and "does not resolve to a polity" in issue.message for issue in report.issues)
+
+
+def test_tradition_nested_source_must_resolve(tmp_path: Path):
+    _tradition(tmp_path)
+    text = (tmp_path / "ideas/fixture-tradition-a.yaml").read_text(encoding="utf-8")
+    (tmp_path / "ideas/fixture-tradition-a.yaml").write_text(
+        text.replace(
+            "afterlife_punishment:\n  value: not-coded\n",
+            "afterlife_punishment:\n  value: hot\n  text: fire\n  source: src-missing\n",
+        ),
+        encoding="utf-8",
+    )
+    report = validate_root(tmp_path)
+    assert any("src-missing" in issue.message and "afterlife_punishment" in issue.message for issue in report.issues)
+
+
+def test_traditional_is_rejected_as_record_confidence(tmp_path: Path):
+    _tradition(tmp_path, confidence="traditional")
+    report = validate_root(tmp_path)
+    text = _text(report)
+    assert report.issues
+    assert "traditional" in text
+
+
+def test_influence_from_must_resolve(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: missing-tradition\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\ncounter_cases: []\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("missing-tradition" in issue.message and "does not resolve to a tradition" in issue.message for issue in report.issues)
+
+
+def test_documented_borrowing_rejects_low_confidence(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: contested\n"
+            "counter_cases:\n  - text: maybe not\n    sources:\n      - src-fixture\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("documented-borrowing requires confidence attested or scholarly-consensus" in issue.message for issue in report.issues)
+
+
+def test_contested_influence_needs_a_rival(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: contested-influence\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: contested\ncounter_cases: []\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("at least one alternative or counter-case" in issue.message for issue in report.issues)
+
+
+def test_undirected_influence_must_be_alphabetical(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-b\nto: fixture-tradition-a\n"
+            "link_type: shared-root\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: reconstructed\ncounter_cases: []\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("alphabetical order" in issue.message for issue in report.issues)
+
+
+def test_counter_case_source_must_resolve(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: shared-root\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: reconstructed\n"
+            "counter_cases:\n  - text: maybe not\n    sources:\n      - src-missing\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("src-missing" in issue.message and "counter_cases 0" in issue.message for issue in report.issues)
 
 
 def test_century_starts_use_mathematical_floor():

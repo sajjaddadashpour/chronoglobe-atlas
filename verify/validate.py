@@ -4,15 +4,27 @@ Rules enforced here, on top of JSON Schema:
 
 - Every fact has a permanent id: a lowercase slug, unique in the tree, and
   equal to the filename stem.
-- Every fact cites at least one source id that exists in sources/.
-- Every fact has an earliest year and a latest year. Negative years are BCE.
-  earliest must be less than or equal to latest.
+- Every fact cites at least one source id that exists in sources/. Nested
+  source slugs (accounts, concepts, state backing, counter-cases) must also
+  resolve.
+- Every fact has an earliest year and a latest year, except a tradition uses
+  earliest_attested and an optional latest. Negative years are BCE. earliest
+  must be less than or equal to latest.
 - Exactly one confidence label: attested, scholarly-consensus, estimate,
-  reconstructed, contested, legendary.
+  reconstructed, contested, legendary. The label traditional is allowed only
+  on a tradition's traditional_founding and own_origin_account fields.
 - An estimate requires a low, a high, and a method, with low <= high.
-  Layer estimates use value_low, value_high, and method.
+  Layer estimates use value_low, value_high, and method. A tradition with
+  earliest_attested_confidence estimate requires earliest_attested_low and
+  earliest_attested_high. Top-level estimate on a tradition or influence
+  does not require those numeric fields.
 - Contested facts may carry alternatives. Each alternative has sources.
   Alternatives on any other label are rejected.
+- An influence from/to pair must resolve to tradition ids. contested-influence
+  needs at least one alternative or counter-case. documented-borrowing may
+  not have confidence below scholarly-consensus. shared-root and parallel-only
+  edges are stored with from/to in alphabetical order and carry no direction.
+- A tradition state_backing polity, and polity_id, must resolve to a polity.
 - An unquoted YAML scalar yes/no/on/off/y/n (any case) is rejected. YAML 1.1
   would silently turn those words into booleans. Quote them.
 - Border provenance historical-basemaps-gpl is allowed only under borders/gpl/.
@@ -51,8 +63,8 @@ GPL_PROVENANCE = "historical-basemaps-gpl"
 FRESH_PROVENANCE = "fresh-drawn"
 LAYER_NAMES = frozenset({"population", "gdp", "climate", "governance"})
 DATA_SUFFIXES = frozenset({".json", ".yaml", ".yml"})
-TREES = ("sources", "polities", "rulers", "capitals", "borders", "layers", "examples")
-FACT_KINDS = frozenset({"polity", "ruler", "capital", "border", "layer"})
+TREES = ("sources", "polities", "rulers", "capitals", "borders", "layers", "ideas", "examples")
+FACT_KINDS = frozenset({"polity", "ruler", "capital", "border", "layer", "tradition", "influence"})
 KIND_BY_DIR = {
     "sources": "source",
     "polities": "polity",
@@ -60,7 +72,12 @@ KIND_BY_DIR = {
     "capitals": "capital",
     "borders": "border",
     "layers": "layer",
+    "ideas": "tradition",
 }
+INFLUENCE_LINK_TYPES = frozenset(
+    {"documented-borrowing", "shared-root", "contested-influence", "parallel-only"}
+)
+UNDIRECTED_INFLUENCE = frozenset({"shared-root", "parallel-only"})
 
 SCHEMA_FILES = {
     "source": "source.schema.json",
@@ -69,6 +86,8 @@ SCHEMA_FILES = {
     "capital": "capital.schema.json",
     "border": "border.schema.json",
     "layer": "layer.schema.json",
+    "tradition": "tradition.schema.json",
+    "influence": "influence.schema.json",
 }
 
 
@@ -159,13 +178,16 @@ def cross_check(documents: list[LoadedDocument]) -> list[Issue]:
     source_ids = _ids_of(documents, "source")
     polity_ids = _ids_of(documents, "polity")
     ruler_ids = _ids_of(documents, "ruler")
+    tradition_ids = _ids_of(documents, "tradition")
     sources_by_id = {
         doc.document["id"]: doc.document
         for doc in documents
         if doc.kind == "source" and isinstance(doc.document.get("id"), str)
     }
     for doc in documents:
-        issues.extend(_document_rules(doc, source_ids, polity_ids, ruler_ids, sources_by_id))
+        issues.extend(
+            _document_rules(doc, source_ids, polity_ids, ruler_ids, tradition_ids, sources_by_id)
+        )
     issues.extend(_border_keys(documents))
     return issues
 
@@ -231,6 +253,10 @@ def kind_for(path: str) -> str | None:
         parts = parts[1:]
     if not parts:
         return None
+    if parts[0] == "ideas":
+        if len(parts) >= 2 and parts[1] == "edges":
+            return "influence"
+        return "tradition"
     return KIND_BY_DIR.get(parts[0])
 
 
@@ -291,7 +317,7 @@ def _validate_file(
         report.issues.append(
             Issue(
                 rel,
-                "data files must live under sources/, polities/, rulers/, capitals/, borders/, layers/, or examples/ of those",
+                "data files must live under sources/, polities/, rulers/, capitals/, borders/, layers/, ideas/, or examples/ of those",
             )
         )
         return
@@ -502,6 +528,7 @@ def _document_rules(
     source_ids: set[str],
     polity_ids: set[str],
     ruler_ids: set[str],
+    tradition_ids: set[str],
     sources_by_id: dict[str, dict],
 ) -> list[Issue]:
     issues: list[Issue] = []
@@ -542,6 +569,10 @@ def _document_rules(
         issues.extend(_border_rules(doc, source_ids, sources_by_id))
     if doc.kind == "layer":
         issues.extend(_layer_rules(doc))
+    if doc.kind == "tradition":
+        issues.extend(_tradition_rules(doc, source_ids, polity_ids))
+    if doc.kind == "influence":
+        issues.extend(_influence_rules(doc, source_ids, tradition_ids))
     return issues
 
 
@@ -573,15 +604,16 @@ def _source_dataset_rules(doc: LoadedDocument) -> list[Issue]:
 
 
 def _span_rules(doc: LoadedDocument) -> list[Issue]:
-    earliest = doc.document.get("earliest")
-    latest = doc.document.get("latest")
+    if doc.kind == "tradition":
+        earliest = doc.document.get("earliest_attested")
+        latest = doc.document.get("latest")
+        label = "earliest_attested must be <= latest (negative years are BCE; -1 is 1 BCE)"
+    else:
+        earliest = doc.document.get("earliest")
+        latest = doc.document.get("latest")
+        label = "earliest must be <= latest (negative years are BCE; -1 is 1 BCE)"
     if _is_int(earliest) and _is_int(latest) and earliest > latest:
-        return [
-            Issue(
-                doc.path,
-                "earliest must be <= latest (negative years are BCE; -1 is 1 BCE)",
-            )
-        ]
+        return [Issue(doc.path, label)]
     return []
 
 
@@ -614,6 +646,8 @@ def _unknown_sources(
 
 
 def _estimate_rules(doc: LoadedDocument) -> list[Issue]:
+    if doc.kind in {"tradition", "influence"}:
+        return []
     if doc.document.get("confidence") != "estimate":
         return []
     if doc.kind == "layer":
@@ -669,7 +703,212 @@ def _alternative_rules(doc: LoadedDocument, source_ids: set[str]) -> list[Issue]
     return issues
 
 
+
+def _tradition_rules(
+    doc: LoadedDocument, source_ids: set[str], polity_ids: set[str]
+) -> list[Issue]:
+    issues: list[Issue] = []
+    data = doc.document
+    issues.extend(_account_source_rules(doc.path, "own_origin_account", data.get("own_origin_account"), source_ids))
+    issues.extend(_account_source_rules(doc.path, "outside_account", data.get("outside_account"), source_ids))
+    self_name = data.get("self_name")
+    if isinstance(self_name, dict):
+        issues.extend(
+            _unknown_source_slug(
+                doc.path,
+                self_name.get("source"),
+                source_ids,
+                "self_name must cite a source id that resolves in sources/",
+            )
+        )
+    founding = data.get("traditional_founding")
+    if isinstance(founding, dict):
+        issues.extend(
+            _unknown_sources(
+                doc.path,
+                founding.get("sources"),
+                source_ids,
+                "traditional_founding must cite at least one source id that resolves in sources/",
+                "traditional_founding cites source ids that are not in sources/",
+            )
+        )
+    if data.get("earliest_attested_confidence") == "estimate":
+        low = data.get("earliest_attested_low")
+        high = data.get("earliest_attested_high")
+        if not _is_int(low) or not _is_int(high):
+            issues.append(
+                Issue(
+                    doc.path,
+                    "earliest_attested_confidence estimate requires earliest_attested_low and earliest_attested_high",
+                )
+            )
+        elif low > high:
+            issues.append(
+                Issue(doc.path, "earliest_attested_confidence estimate requires earliest_attested_low <= earliest_attested_high")
+            )
+        else:
+            attested = data.get("earliest_attested")
+            if _is_int(attested) and (attested < low or attested > high):
+                issues.append(
+                    Issue(
+                        doc.path,
+                        "earliest_attested must lie inside earliest_attested_low and earliest_attested_high",
+                    )
+                )
+    concepts = data.get("key_concepts")
+    if isinstance(concepts, list):
+        for index, concept in enumerate(concepts):
+            if not isinstance(concept, dict):
+                continue
+            issues.extend(
+                _unknown_source_slug(
+                    doc.path,
+                    concept.get("source"),
+                    source_ids,
+                    f"key_concepts {index} must cite a source id that resolves in sources/",
+                )
+            )
+    punishment = data.get("afterlife_punishment")
+    if isinstance(punishment, dict) and punishment.get("value") != "not-coded":
+        issues.extend(
+            _unknown_source_slug(
+                doc.path,
+                punishment.get("source"),
+                source_ids,
+                "afterlife_punishment must cite a source id that resolves in sources/",
+            )
+        )
+    backing = data.get("state_backing")
+    if isinstance(backing, list):
+        for index, item in enumerate(backing):
+            if not isinstance(item, dict):
+                continue
+            polity = item.get("polity")
+            if isinstance(polity, str) and polity not in polity_ids:
+                issues.append(
+                    Issue(
+                        doc.path,
+                        f"state_backing {index} polity {polity!r} does not resolve to a polity",
+                    )
+                )
+            issues.extend(
+                _unknown_sources(
+                    doc.path,
+                    item.get("sources"),
+                    source_ids,
+                    f"state_backing {index} must cite at least one source id that resolves in sources/",
+                    f"state_backing {index} cites source ids that are not in sources/",
+                )
+            )
+            earliest = item.get("earliest")
+            latest = item.get("latest")
+            if _is_int(earliest) and _is_int(latest) and earliest > latest:
+                issues.append(
+                    Issue(
+                        doc.path,
+                        f"state_backing {index} earliest must be <= latest (negative years are BCE; -1 is 1 BCE)",
+                    )
+                )
+    polity_id = data.get("polity_id")
+    if isinstance(polity_id, str) and polity_id not in polity_ids:
+        issues.append(Issue(doc.path, f"polity_id {polity_id!r} does not resolve to a polity"))
+    return issues
+
+
+def _influence_rules(
+    doc: LoadedDocument, source_ids: set[str], tradition_ids: set[str]
+) -> list[Issue]:
+    issues: list[Issue] = []
+    data = doc.document
+    own_id = data.get("id")
+    left = data.get("from")
+    right = data.get("to")
+    link_type = data.get("link_type")
+    for field in ("from", "to"):
+        value = data.get(field)
+        if not isinstance(value, str):
+            continue
+        if value not in tradition_ids:
+            issues.append(
+                Issue(doc.path, f"{field} {value!r} does not resolve to a tradition")
+            )
+        if isinstance(own_id, str) and value == own_id:
+            issues.append(Issue(doc.path, f"{field} must not point at the influence itself"))
+    if isinstance(left, str) and isinstance(right, str) and left == right:
+        issues.append(Issue(doc.path, "from and to must name two different traditions"))
+    if link_type in UNDIRECTED_INFLUENCE and isinstance(left, str) and isinstance(right, str) and left > right:
+        issues.append(
+            Issue(
+                doc.path,
+                "shared-root and parallel-only edges must list from and to in alphabetical order (no direction)",
+            )
+        )
+    confidence = data.get("confidence")
+    if link_type == "documented-borrowing" and confidence not in {"attested", "scholarly-consensus"}:
+        issues.append(
+            Issue(
+                doc.path,
+                "documented-borrowing requires confidence attested or scholarly-consensus",
+            )
+        )
+    if link_type == "contested-influence" and confidence != "contested":
+        issues.append(Issue(doc.path, "contested-influence requires confidence contested"))
+    if link_type in UNDIRECTED_INFLUENCE and confidence not in {"reconstructed", "estimate"}:
+        issues.append(
+            Issue(
+                doc.path,
+                "shared-root and parallel-only require confidence reconstructed or estimate",
+            )
+        )
+    alternatives = data.get("alternatives") if isinstance(data.get("alternatives"), list) else []
+    counter_cases = data.get("counter_cases") if isinstance(data.get("counter_cases"), list) else []
+    if link_type == "contested-influence" and not alternatives and not counter_cases:
+        issues.append(
+            Issue(
+                doc.path,
+                "contested-influence requires at least one alternative or counter-case",
+            )
+        )
+    for index, case in enumerate(counter_cases):
+        if not isinstance(case, dict):
+            continue
+        issues.extend(
+            _unknown_sources(
+                doc.path,
+                case.get("sources"),
+                source_ids,
+                f"counter_cases {index} must cite at least one source id that resolves in sources/",
+                f"counter_cases {index} cites source ids that are not in sources/",
+            )
+        )
+    return issues
+
+
+def _account_source_rules(path: str, field: str, account: object, source_ids: set[str]) -> list[Issue]:
+    if not isinstance(account, dict):
+        return []
+    return _unknown_sources(
+        path,
+        account.get("sources"),
+        source_ids,
+        f"{field} must cite at least one source id that resolves in sources/",
+        f"{field} cites source ids that are not in sources/",
+    )
+
+
+def _unknown_source_slug(
+    path: str, source: object, source_ids: set[str], message: str
+) -> list[Issue]:
+    if not isinstance(source, str) or source not in source_ids:
+        listed = repr(source)
+        if not isinstance(source, str):
+            return [Issue(path, message)]
+        return [Issue(path, f"{message}: {listed}")]
+    return []
+
+
 def _polity_ref(doc: LoadedDocument, polity_ids: set[str]) -> list[Issue]:
+
     polity = doc.document.get("polity")
     if isinstance(polity, str) and polity not in polity_ids:
         return [Issue(doc.path, f"polity {polity!r} does not resolve to a polity")]

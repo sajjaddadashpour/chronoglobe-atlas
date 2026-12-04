@@ -1,12 +1,12 @@
 # Chronoglobe Atlas
 
-The open, sourced data behind [chronoglobe.si](https://chronoglobe.si): polities, rulers, capitals, borders and layers (population, GDP, climate, governance) through time. It's built so people and agents can keep making it more accurate.
+The open, sourced data behind [chronoglobe.si](https://chronoglobe.si): polities, rulers, capitals, borders, layers (population, GDP, climate, governance), and an ideas layer (traditions and sourced influence edges) through time. It's built so people and agents can keep making it more accurate.
 
 **Status: v0 data layer.** Schemas, a validator, and a few illustrations under `examples/`. Those illustrations are not historical claims. Outside submissions are not open yet (`CONTRIBUTING.md`).
 
 ## The rules
 - Every fact cites at least one entry in `sources/`.
-- Every date has an earliest and a latest bound. Negative years are BCE.
+- Every date has an earliest and a latest bound. Negative years are BCE. A tradition uses `earliest_attested` (kept separate from any `traditional_founding`) and an optional `latest`.
 - Every fact carries one label: `attested`, `scholarly-consensus`, `estimate`, `reconstructed`, `contested`, or `legendary`.
 - Estimates come with a low value, a high value and a method. Disagreements are kept and shown, not hidden.
 - Every fact has a permanent ID and a versioned link (`docs/CITING.md`), and every release gets a DOI.
@@ -21,10 +21,11 @@ rulers/      rulers and successions
 capitals/    capitals by date
 borders/     gpl/ = inherited historical-basemaps shapes (GPL-3.0); ccby/ = freshly drawn (CC-BY-4.0)
 layers/      population, GDP, climate, governance values with ranges and methods
+ideas/       traditions (religions, schools, text traditions, patterns) and ideas/edges/ (typed influence)
 examples/    illustrations of the schemas, marked example: true, not historical claims
 schema/      JSON Schemas (draft 2020-12)
 verify/      validator, tests, and the bundle builder
-docs/        citing
+docs/        citing; ideas-layer notes
 ```
 
 ## Check locally

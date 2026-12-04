@@ -1,0 +1,13 @@
+id: fixture-influence-shared
+from: fixture-tradition-a
+to: fixture-tradition-b
+link_type: shared-root
+earliest: 10
+latest: 50
+sources:
+  - src-fixture-book
+confidence: reconstructed
+counter_cases:
+  - text: Fixture counter-case.
+    sources:
+      - src-fixture-reading-a
