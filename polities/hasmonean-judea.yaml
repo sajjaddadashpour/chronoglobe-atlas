@@ -1,0 +1,21 @@
+id: hasmonean-judea
+name: Hasmonean state (Judea)
+kind: state
+earliest: -142
+latest: -37
+sources:
+- wp-en-hasmonean-dynasty
+- britannica-hasmonean-dynasty
+confidence: contested
+alternatives:
+- value: -143
+  note: 'Britannica: 143 (or 142) BCE, Simon succeeds Jonathan.'
+  sources:
+  - britannica-hasmonean-dynasty
+- value: -141
+  note: 'Wikipedia lead: dynasty established c. 141 BCE; assembly resolution of 141 BCE (1 Macc 14:41).'
+  sources:
+  - wp-en-hasmonean-dynasty
+successors:
+- herodian-judea
+note: 'Judea under the Hasmonean dynasty. Start is contested: Simon assumed leadership as high priest and ethnarch in 142 BCE (wp-en-hasmonean-dynasty); Britannica says 143 (or 142) BCE; Wikipedia''s lead gives c. 141 BCE for the dynasty (assembly resolution, 1 Macc 14:41). A start of 140 BCE was proposed in the brief for this record. In the opened sources it appears only in the Wikipedia page''s short description (''Dynasty of Judea (140-37 BC)'') and category tag (''140s BC establishments''); the body text gives 141 and Britannica 143/142, so 140 is not entered as a value or alternative. Independence is itself a matter of degree: semi-autonomous within the Seleucid empire c. 141-c. 116 BCE; ''newly independent Hasmonean kingdom'' by 110 BCE (wp-en-hasmonean-dynasty); Roman client state from 63 BCE. End: 37 BCE (Herod displaces the last Hasmonean ruler, Antigonus II Mattathias) [scholarly-consensus; wp-en-hasmonean-dynasty, wp-en-herodian-kingdom; Britannica: Antigonus deposed and executed under Mark Antony]. Predecessors: seleucid (existing id, -312 to -63; the Seleucid bound 63 BCE overlaps this record) and yehud. Successor: herodian-judea.'

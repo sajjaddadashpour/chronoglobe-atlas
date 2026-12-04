@@ -1,0 +1,16 @@
+id: mithraism-roman-west
+tradition: mithraism
+place:
+  region: 'Roman Empire: the city of Rome and its port Ostia, and the Rhine-Danube frontier; stronger in the Latin-speaking West than the Greek East'
+  confidence: scholarly-consensus
+earliest: 75
+latest: 400
+polity_id: roman-empire
+evidence_type: archaeology
+sources:
+- beck-2002-eir-mithraism
+- chalupa-2016-mithraic-origins
+confidence: estimate
+external_atlas_cards:
+- x.relig.mithras-christianity
+note: Start 75 CE is the lower end of Chalupa's earliest-evidence range (75-125 CE). End 400 CE is the close of the 4th century, used as a bound because Beck dates the Huwarti mithraeum (Syria) to the final decades of the fourth century CE and calls this the religion's final years; Beck cites no later evidence. No bound is a founding or extinction date. The Greek-speaking East is a separate phase that is not yet written (Beck gives no dates for it beyond the Doliche relief of the second or third century and the Huwarti mithraeum).

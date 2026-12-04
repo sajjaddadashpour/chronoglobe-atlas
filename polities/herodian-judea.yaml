@@ -1,0 +1,11 @@
+id: herodian-judea
+name: Herodian kingdom of Judea (Kingdom of the Jews)
+kind: state
+earliest: -37
+latest: -4
+sources:
+- wp-en-herodian-kingdom
+confidence: scholarly-consensus
+successors:
+- roman-iudaea
+note: 'Roman client kingdom ruled by Herod the Great. Start: 37 BCE (Herod takes Jerusalem and ends Hasmonean rule) [scholarly-consensus; wp-en-herodian-kingdom]. Other reading (bound not contested): Herod was designated King of the Jews by the Roman Senate in 40 BCE (wp-en-herodian-kingdom) and held the title from then. End: 4 BCE (Herod''s death; kingdom divided into tetrarchies) [scholarly-consensus; wp-en-herodian-kingdom]. Later Herodian rule is not modelled in this record: Archelaus as ethnarch of Judea, Samaria and Idumea until deposed in 6 CE (wp-en-herodian-kingdom); Agrippa I titled King of the Jews 41-44 CE and Agrippa II 48-93/100 CE (infobox of wp-en-judaea-roman-province). Client state of the Roman Republic and then the Roman Empire; sits inside roman-empire only from 27 BCE. Predecessor: hasmonean-judea. Successor: roman-iudaea (via the tetrarchy). Secondary source only; Millar 1993 and Rocca 2015 are cited on the page and were not opened.'

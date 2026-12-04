@@ -1,0 +1,33 @@
+id: arda-wiraz-namag-sasanian-core-contested
+tradition: arda-wiraz-namag
+place:
+  region: Iran (Sasanian empire)
+  confidence: estimate
+earliest: 224
+latest: 651
+polity_id: sasanian
+state_backing:
+- polity: sasanian
+  earliest: 224
+  latest: 651
+  kind: official
+  sources:
+  - vahman-1986-arda-wiraz-namag
+  confidence: contested
+  note: 'Vahman: Zoroastrianism was still a state religion at the time of composition, and in the early Sasanian period, as a state religion, it developed its eschatological system. The bounds are the sasanian polity''s own bounds, used because Vahman gives no narrower date than ''the later period of the Sasanian era''.'
+sources:
+- vahman-1986-arda-wiraz-namag
+- eir-arda-wiraz
+- eir-pahlavi-literature
+confidence: contested
+alternatives:
+- value: 'No Sasanian-era phase of the text itself: the scene is set after the Achaemenids and the final redaction belongs to the early Islamic period (Gignoux 1986).'
+  sources:
+  - eir-arda-wiraz
+- value: An ancient nucleus, similar in theme to the 3rd-century priest Kirdir's vision, underlies the text (Cereti 2009; Gignoux notes the Kirdir parallel).
+  sources:
+  - eir-pahlavi-literature
+  - eir-arda-wiraz
+external_atlas_cards:
+- x.relig.hell-punishment-climate
+note: A hypothesis phase, kept side by side with the 9th-10th century redaction phase, not merged with it. Its span is the whole Sasanian polity span because no source opened narrows it.

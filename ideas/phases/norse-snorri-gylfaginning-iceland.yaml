@@ -1,0 +1,15 @@
+id: norse-snorri-gylfaginning-iceland
+tradition: norse-snorri-gylfaginning
+place:
+  region: Iceland (the writer's country); the subject is Scandinavian myth
+  confidence: scholarly-consensus
+earliest: 1201
+latest: 1241
+polity_id: icelandic-commonwealth
+sources:
+- brodeur-1916-prose-edda
+- britannica-iceland-history
+confidence: estimate
+external_atlas_cards:
+- x.relig.hell-punishment-climate
+note: 'Bounds follow the tradition''s composed range: 1201 (early 13th century, Wikipedia) to 1241 (Snorri killed, Brodeur). They bracket when the text was written and are not a single composition year; the Icelandic Commonwealth (c. 930-1262) was the polity in which he wrote.'

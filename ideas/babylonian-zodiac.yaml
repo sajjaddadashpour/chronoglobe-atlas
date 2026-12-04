@@ -1,0 +1,26 @@
+id: babylonian-zodiac
+kind: school
+name: The twelve-sign zodiac of Mesopotamian astronomy
+earliest_attested: -334
+earliest_attested_confidence: estimate
+earliest_attested_low: -334
+earliest_attested_high: -301
+evidence_type: manuscript
+own_origin_account:
+  text: The abstract names no founding account of the tradition's own; it reconstructs a development from the earlier MUL.APIN list of 18 (or 17) constellations.
+  cite: Kurtik 2021, abstract
+  sources:
+  - kurtik-2021-zodiac-origin
+outside_account:
+  text: 'Kurtik (abstract): the 12-sign system arose from MUL.APIN''s 18 (or 17) constellations, the schematic 12-month year of 30 days each, and a uniform zodiac of twelve 30-degree parts; the 18-constellation system stayed in use until the end of cuneiform civilisation, in parallel with the 12-sign system that Greek astronomers borrowed from the Babylonians; the 12-sign system is used in the text BRM 4.20, dated approximately to the last third of the fourth century BCE.'
+  sources:
+  - kurtik-2021-zodiac-origin
+  confidence: reconstructed
+afterlife_punishment:
+  value: not-coded
+external_atlas_cards:
+- x.relig.twelve-shared-lunar
+sources:
+- kurtik-2021-zodiac-origin
+confidence: reconstructed
+note: Source read at abstract level only. earliest_attested -334 to -301 is the 'last third of the fourth century BCE' (the 4th century BCE runs -400 to -301; the last third is taken as -334 to -301, a computation made here, not stated by Kurtik) for BRM 4.20. An earlier fifth-century text (WA 77824, 15 constellations divided into 12 parts) appears in an excerpt of the article but not in the abstract and is not used. No phase is written (no place or end date in the abstract).

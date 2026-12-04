@@ -1,0 +1,30 @@
+id: twelve-month-year
+kind: pattern
+name: A year divided into twelve months (calendar pattern)
+earliest_attested: -425
+earliest_attested_confidence: estimate
+earliest_attested_low: -454
+earliest_attested_high: -425
+evidence_type: later-account
+own_origin_account:
+  text: Herodotus reports that the Egyptians (so his informants said) were the first to reckon by years and made the year of twelve divisions of the seasons, discovered from the stars; they reckon thirty days to each of twelve months and add five days a year; the Greeks add an intercalary month every other year.
+  cite: Herodotus, Histories 2.4 (Godley)
+  sources:
+  - godley-1920-herodotus-histories
+  confidence: traditional
+outside_account:
+  text: 'Kurtik (abstract): the schematic Mesopotamian year of 12 months of 30 days was one of the circumstances behind the 12-constellation zodiac.'
+  sources:
+  - kurtik-2021-zodiac-origin
+  confidence: reconstructed
+afterlife_punishment:
+  value: not-coded
+external_atlas_cards:
+- x.relig.twelve-pattern
+- x.relig.twelve-shared-lunar
+sources:
+- godley-1920-herodotus-histories
+- kurtik-2021-zodiac-origin
+- wp-en-herodotus
+confidence: estimate
+note: 'A pattern node, not a community. earliest_attested is the date of the earliest account opened for this record, Herodotus''s Histories: Herodotus lived c. 484-c. 425 BCE and travelled in Egypt probably after 454 BCE (wp-en-herodotus), so the Egyptian report was written between about 454 and 425 BCE; -425 is the upper bound used. Twelve-month calendars are certainly older; no source opened dates the earliest. No phase is written because no source opened gives place-and-phase bounds for the pattern.'

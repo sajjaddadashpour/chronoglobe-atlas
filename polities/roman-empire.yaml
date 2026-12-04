@@ -1,0 +1,22 @@
+id: roman-empire
+name: 'Roman Empire (umbrella: Principate and later empire, undivided and Western)'
+kind: empire
+earliest: -27
+latest: 476
+sources:
+- wp-en-roman-empire
+confidence: contested
+alternatives:
+- value: 395
+  note: End of the unified empire (final division).
+  sources:
+  - wp-en-roman-empire
+- value: 480
+  note: Western end in the 476/480 reading.
+  sources:
+  - wp-en-roman-empire
+- value: 1453
+  note: End if the Eastern Roman (Byzantine) state is counted as the same empire.
+  sources:
+  - wp-en-roman-empire
+note: 'Umbrella id for the single Roman state from the Augustan settlement to the end of the Western line. Start: 27 BCE (Senate grants Octavian imperium and the title Augustus) [scholarly-consensus; wp-en-roman-empire]. End: contested by convention. This record uses 476 CE (end of the Western empire). Other readings: 395 CE (end of the unified empire, the final division) [wp-en-roman-empire]; 480 CE (Western end in some counts, the infobox gives 476/480) [wp-en-roman-empire]; 1453 CE if the Eastern empire is counted as the same state [wp-en-roman-empire]. Relation to existing ids (live site chronoglobe data/polities.json, not yet in this repo): predecessor eu-roman-republic (-509 to -27, ends where this starts); eu-western-roman-empire (286-476) is a part of this umbrella and shares its end bound; eu-byzantine (395-1453) is the continuation of the Eastern half and overlaps this umbrella from 395 to 476. This repo has no parent or succession field for polities, so the relation is recorded here in the note only. Secondary source only so far; a scholarly source (for example a Cambridge Ancient History volume) is still to be opened. Years in infobox as published; the Wikipedia revision was not pinned.'

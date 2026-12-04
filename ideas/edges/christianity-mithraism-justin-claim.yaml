@@ -1,0 +1,27 @@
+id: christianity-mithraism-justin-claim
+from: christianity
+to: mithraism
+link_type: contested-influence
+earliest: 150
+latest: 160
+sources:
+- justin-first-apology-anf-1885
+- britannica-justin-martyr
+- earlychristianwritings-justin
+confidence: contested
+counter_cases:
+- text: 'Justin''s claim is narrow and polemical: he says only that ''bread and a cup of water are placed with certain incantations'' in the initiation rites and that wicked devils imitated the Eucharist. Beck, reconstructing the cult from material remains, describes a cult meal on banqueting couches; Justin''s sentence is the only ancient statement of imitation in the sources opened.'
+  sources:
+  - justin-first-apology-anf-1885
+  - beck-2002-eir-mithraism
+- text: Beck notes Plutarch's report that Cilician pirates defeated in the mid-60s BCE practised secret initiations of Mithras; Beck calls it possible but not certain that these were a prototype of the Roman mysteries. If so, Mithraic initiation would not be later than Christianity; Beck also cites Francis 1975 against.
+  sources:
+  - beck-2002-eir-mithraism
+- text: 'Dating cannot settle the direction: Chalupa puts the earliest Mithraic evidence at 75-125 CE and calls it negligible until the second half of the 2nd century, while Justin writes about 150-160 CE.'
+  sources:
+  - chalupa-2016-mithraic-origins
+  - britannica-justin-martyr
+  - earlychristianwritings-justin
+external_atlas_cards:
+- x.relig.christianity-to-mithras
+note: 'Direction is the ancient hostile claim: Christianity (the Eucharist) imitated by Mithraism, as asserted by a Christian apologist. earliest-latest 150-160 CE is the span in which Justin made the claim (Britannica about 150; Grant about 156; the Early Christian Writings list 150-160), not a span of proven contact. The modern claim that Mithraism influenced Christianity has no edge here because no source opened asserts it with evidence; Hijmans 2003 and Clauss 2000 ch. 14 were not opened.'

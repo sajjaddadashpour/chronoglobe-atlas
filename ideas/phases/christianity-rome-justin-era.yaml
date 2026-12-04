@@ -1,0 +1,17 @@
+id: christianity-rome-justin-era
+tradition: christianity
+place:
+  region: Rome
+  confidence: scholarly-consensus
+earliest: 150
+latest: 165
+polity_id: roman-empire
+evidence_type: contemporary-account
+sources:
+- britannica-justin-martyr
+- earlychristianwritings-justin
+- justin-first-apology-anf-1885
+confidence: estimate
+external_atlas_cards:
+- x.relig.mithras-christianity
+note: 'The Christian community in Rome as seen through Justin. Start 150 CE: Britannica dates the First Apology about 150; Grant (via Early Christian Writings) argues about 156; that site lists Justin at 150-160. End 165 CE: Britannica gives Justin''s death in Rome about 165. Justin spent ''a considerable time in Rome'' (Britannica). The bounds are those of Justin''s documented activity, not of the Roman church, which is older.'

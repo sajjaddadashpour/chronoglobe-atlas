@@ -1,0 +1,39 @@
+id: norse-snorri-gylfaginning
+kind: text-tradition
+name: Norse mythology as told in Snorri Sturluson's Gylfaginning (Prose Edda)
+earliest_attested: 1300
+earliest_attested_confidence: scholarly-consensus
+evidence_type: manuscript
+own_origin_account:
+  text: The source gives no founding account of a religion. Gylfaginning is a Christian-era retelling, cast as a dialogue between the legendary Swedish king Gylfi and the triune Odin.
+  cite: Brodeur 1916, Introduction and Gylfaginning
+  sources:
+  - brodeur-1916-prose-edda
+outside_account:
+  text: 'Brodeur (1916): the Prose Edda is undoubtedly by Snorri (married 1199, killed 1241), preserved in three primary manuscripts (Codex Upsaliensis about 1300, Codex Regius early fourteenth century, Codex Wormianus fourteenth century); Snorri, though a Christian, tells the old pagan tales. How old the beliefs he records are is not established by this record.'
+  sources:
+  - brodeur-1916-prose-edda
+  confidence: scholarly-consensus
+key_concepts:
+- term: Nástrand
+  lang: non
+  gloss: 'Brodeur''s spelling: a hall of serpent-backs with doors to the north where oath-breakers and murderers wade rivers of venom'
+  source: brodeur-1916-prose-edda
+afterlife_punishment:
+  value: none
+  text: 'Hel, cast into Niflheim, receives men dead of sickness or old age; her hall is called Sleet-Cold. This is cold but not a punishment for sin. Punishment is on Nastrand: rivers of venom for oath-breakers and murderers (non-thermal), and ''it is worst in Hvergelmir''. Value none means no hot or cold punishment is coded.'
+  source: brodeur-1916-prose-edda
+external_atlas_cards:
+- x.relig.hell-punishment-climate
+sources:
+- brodeur-1916-prose-edda
+confidence: scholarly-consensus
+note: earliest_attested 1300 is Brodeur's 'about 1300' for Codex Upsaliensis (he says it is 'perhaps a direct copy of Snorri's own text'), the earliest manuscript he names, not the date of composition. Snorri is a Christian-era writer; the pre-Christian date of these beliefs is not established here. 1916 scholarship.
+composed:
+  earliest: 1201
+  latest: 1241
+  confidence: estimate
+  sources:
+  - brodeur-1916-prose-edda
+  - wp-en-prose-edda
+  note: 'Wikipedia (rev. 1367985894): the Prose Edda was ''written in Iceland during the early 13th century''; read here as 1201 onward. 1241 is the year Snorri was killed (Brodeur 1916), the latest he could have written it; Brodeur calls the work ''undoubtedly by Snorri''. A date of c. 1220 was proposed in the brief: the opened sources only carry it as a Wikipedia category tag (''1220s books''), not in any sentence, so it is not entered. Uppsala Edda: Wikipedia notes debate whether Codex Upsaliensis is an early draft by Snorri or a later abridgement.'

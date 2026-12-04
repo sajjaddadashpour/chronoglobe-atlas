@@ -1,0 +1,22 @@
+id: babylonian-zodiac-twelve-month-year-shared-root
+from: babylonian-zodiac
+to: twelve-month-year
+link_type: shared-root
+earliest: -334
+latest: -301
+sources:
+- kurtik-2021-zodiac-origin
+- godley-1920-herodotus-histories
+confidence: reconstructed
+counter_cases:
+- text: 'Kurtik: the 18-constellation system of MUL.APIN stayed in use in parallel to the end of cuneiform civilisation, so twelve is not the only division the Mesopotamian sources show.'
+  sources:
+  - kurtik-2021-zodiac-origin
+- text: Not every twelve is a calendar twelve. The Twelver Shi'i count of twelve Imams is a count of successors that settled gradually, with traditions on the definitive number frequent only from Kulayni (d. 940-41) onwards (Amir-Moezzi); the source does not derive it from a calendar. This counters treating all twelves as one root, not the zodiac-calendar link itself.
+  sources:
+  - eir-islam-in-iran-vii-mahdi
+external_atlas_cards:
+- x.relig.twelve-shared-lunar
+- x.relig.twelve-independent
+- x.relig.twelve-borrowing
+note: Undirected (alphabetical) and kept as shared-root, not documented-borrowing. The Mesopotamian schematic 12 x 30-day year is Kurtik's stated circumstance behind the 12-sign zodiac; Herodotus 2.4 separately reports an Egyptian year of twelve 30-day months plus five days. No source opened links the Egyptian and Mesopotamian years to each other. earliest-latest is the dated attestation of the 12-sign system (BRM 4.20), not the span of the claimed root, which is older and undated in the abstract.

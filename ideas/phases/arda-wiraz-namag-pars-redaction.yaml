@@ -1,0 +1,15 @@
+id: arda-wiraz-namag-pars-redaction
+tradition: arda-wiraz-namag
+place:
+  region: Iran, perhaps Pars (Fars) for the introductory chapter (Vahman)
+  confidence: estimate
+earliest: 801
+latest: 1000
+sources:
+- eir-arda-wiraz
+- eir-pahlavi-literature
+- vahman-1986-arda-wiraz-namag
+confidence: scholarly-consensus
+external_atlas_cards:
+- x.relig.hell-punishment-climate
+note: 'The definitive Middle Persian text: 9th-10th centuries CE (Gignoux: ''assumed its definitive form in the 9th-10th centuries''; Cereti: Pahlavi books compiled in the 9th and 10th centuries; Vahman: probably 9th or 10th century, supported by NPers-like verb endings and syntax). 801-1000 are the inclusive year bounds of those two centuries. Pars as the place is Vahman''s inference only (''apparently written in Pars''), hence the place label estimate. The Zoroastrian community was by then under Islamic rule; no polity id is given because none exists in this repo for the Pars of that date.'
