@@ -1,0 +1,14 @@
+id: babylonian-zodiac-mesopotamia
+tradition: babylonian-zodiac
+place:
+  region: Mesopotamia (cuneiform astronomy; Kurtik's title places the origin 'in ancient Mesopotamia')
+  confidence: reconstructed
+earliest: -334
+latest_unknown: true
+evidence_type: manuscript
+sources:
+- kurtik-2021-zodiac-origin
+confidence: estimate
+external_atlas_cards:
+- x.relig.twelve-shared-lunar
+note: 'Start -334 is the low end of the ''last third of the fourth century BCE'' attestation of the 12-sign system in BRM 4.20 (a range computed here from Kurtik''s phrase, see the tradition note); it is the earliest attestation, not the start of the system. The end is unknown: the abstract says only that the older 18-constellation system stayed in use to the end of cuneiform civilisation and that Greek astronomers borrowed the 12-sign system; it gives no end date for the 12-sign system in Mesopotamia. Abstract only.'

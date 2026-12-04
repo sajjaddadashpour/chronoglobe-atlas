@@ -1,0 +1,10 @@
+id: roman-iudaea
+name: Roman province of Iudaea (Judaea)
+kind: other
+earliest: 6
+latest: 135
+sources:
+- wp-en-judaea-roman-province
+confidence: scholarly-consensus
+parent: roman-empire
+note: 'Roman province. Start: 6 CE (Augustus appoints Quirinius to exercise direct Roman rule after an appeal against Herod Archelaus, who was dismissed in 6 CE; Caesarea Maritima was the seat of the Roman procurators) [scholarly-consensus; wp-en-judaea-roman-province, wp-en-herodian-kingdom]. End: 135 CE as the end of the name Iudaea (renamed Syria Palaestina by Hadrian after the Bar Kokhba revolt; infobox 135 AD) [scholarly-consensus; wp-en-judaea-roman-province]. The page does not pin the year of the renaming itself, so 135 is the end of the revolt and the renaming is dated ''after the revolt''. Province of roman-iudaea lies inside roman-empire. Predecessor: herodian-judea. Successor: Syria Palaestina (no id yet). Secondary source only; Schaefer 2003, Smallwood 1976 and Schwartz 2006 are cited on the page and were not opened.'

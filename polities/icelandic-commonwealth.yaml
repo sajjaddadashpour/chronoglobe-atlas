@@ -1,0 +1,10 @@
+id: icelandic-commonwealth
+name: Icelandic Commonwealth (Free State)
+kind: state
+earliest: 930
+latest: 1262
+sources:
+- britannica-iceland-history
+- wp-en-icelandic-commonwealth
+confidence: scholarly-consensus
+note: 'Chieftain-led polity without a single executive, with a national assembly (Althing). Start: c. 930 CE (Althing established by the end of the settlement period; the date rests on Islendingabok, written about 1130) [scholarly-consensus; britannica-iceland-history, wp-en-icelandic-commonwealth]. End: 1262 CE (pledge of fealty to the king of Norway) [scholarly-consensus; wp-en-icelandic-commonwealth]. Other reading (bound not contested): Britannica dates the oaths of allegiance to 1262-64, so the end can be read as 1264. Christianity adopted by the Althing in 999 or 1000 (britannica-iceland-history). No geometry. Successor: the Kingdom of Norway (no id in this repo).'

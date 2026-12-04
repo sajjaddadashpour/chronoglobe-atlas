@@ -1,0 +1,48 @@
+id: arda-wiraz-namag
+kind: text-tradition
+name: Ardā Wīrāz Nāmag (Book of Ardā Wīrāz), a Zoroastrian vision of heaven and hell
+earliest_attested: 1249
+earliest_attested_confidence: attested
+evidence_type: manuscript
+own_origin_account:
+  text: 'The text''s own prologue: Zartosht made the religion current and it stayed pure for 300 years; Alexander then invaded and destroyed the empire, bringing doubt about the rites; Wiraz was chosen, drank mang, and journeyed in spirit through heaven and hell to learn whether the ceremonies reached the gods.'
+  cite: Arda Viraf ch. 1 (Haug-West transcription on avesta.org); also Gignoux in Encyclopaedia Iranica
+  sources:
+  - haug-west-1872-arda-viraf
+  - eir-arda-wiraz
+  confidence: traditional
+outside_account:
+  text: 'The text underwent successive redactions and took its definitive Middle Persian form in the 9th-10th centuries CE (Gignoux; Cereti; Vahman). Whether its core is Sasanian is contested: Vahman holds it was written in the later Sasanian period with an introduction added after the Arab conquest; Gignoux sets its scene after the fall of the Achaemenids and its final redaction in the early Islamic period; Cereti thinks the original nucleus is ancient.'
+  sources:
+  - eir-arda-wiraz
+  - eir-pahlavi-literature
+  - vahman-1986-arda-wiraz-namag
+  confidence: contested
+key_concepts:
+- term: ardā
+  lang: Middle Persian
+  gloss: '''the just'', i.e. ''the justified, the blessed'' (Gignoux), the epithet of Wiraz'
+  source: eir-arda-wiraz
+afterlife_punishment:
+  value: both
+  text: 'Ch. 55 section 1 (Haug-West transcription): the wicked suffer ''driving snow, and severe cold, and the heat of brisk-burning fire, and foul stench, and stone and ashes, hail and rain''. Vahman notes that no one is actually thrown into fire; the fire produces harmful heat.'
+  source: haug-west-1872-arda-viraf
+external_atlas_cards:
+- x.relig.hell-punishment-climate
+sources:
+- haug-west-1872-arda-viraf
+- vahman-1986-arda-wiraz-namag
+- eir-arda-wiraz
+- eir-pahlavi-literature
+confidence: contested
+alternatives:
+- value: Late Sasanian composition, with the introductory chapter added after the Arab conquest, probably in Pars in the 9th-10th century (Vahman 1986).
+  sources:
+  - vahman-1986-arda-wiraz-namag
+- value: Ancient nucleus reworked through many revisions, with a definitive form in the 9th-10th century (Cereti 2009).
+  sources:
+  - eir-pahlavi-literature
+- value: Scene set after the fall of the Achaemenid empire; definitive redaction 9th-10th century, with the final redaction reflecting the early Islamic period (Gignoux 1986).
+  sources:
+  - eir-arda-wiraz
+note: 'earliest_attested 1249 CE is the date (A.Y. 618) of a manuscript by Rustam son of Mehraban that, per Vahman, the scribe of the 1397 copy H6 used; Vahman does not say whether that manuscript survives. K20 is undated but carries colophons copied from other manuscripts dated 1321, 1351 and 1331 CE. This is manuscript evidence only; the text''s date of composition is the contested question above and is not entered as a date here. Earlier summary ''dark, cold and foul'' is corrected: the text has both snow and fire. Vendidad 1.3 (winter in Airyana Vaejah) is a homeland, not an afterlife punishment, and is not coded.'

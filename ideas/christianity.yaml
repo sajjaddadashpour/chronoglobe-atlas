@@ -1,0 +1,32 @@
+id: christianity
+kind: religion
+name: Christianity
+earliest_attested: 50
+earliest_attested_confidence: estimate
+earliest_attested_low: 49
+earliest_attested_high: 51
+evidence_type: contemporary-account
+own_origin_account:
+  text: 'As reported by Justin (about 150-160 CE): the apostles, in the memoirs composed by them which are called Gospels, delivered that Jesus took bread and, having given thanks, said ''This do ye in remembrance of Me, this is My body'', and likewise the cup. This is the account of the Eucharist''s origin only; no fuller own account of Christian origins was opened for this record.'
+  cite: Justin, First Apology 66 (ANF translation)
+  sources:
+  - justin-first-apology-anf-1885
+  confidence: traditional
+outside_account:
+  text: 1 Thessalonians, usually dated about 49-51 CE, is widely agreed to be the earliest extant Christian text. The era to the Council of Nicaea (325) saw Christianity spread from the Levant across the Roman Empire. Both statements are from secondary summaries; no scholarly monograph was opened.
+  sources:
+  - wp-en-first-epistle-to-the-thessalonians
+  - wp-en-early-christianity
+  confidence: scholarly-consensus
+afterlife_punishment:
+  value: not-coded
+external_atlas_cards:
+- x.relig.mithras-christianity
+- x.relig.hell-punishment-climate
+sources:
+- justin-first-apology-anf-1885
+- wp-en-first-epistle-to-the-thessalonians
+- wp-en-early-christianity
+- britannica-justin-martyr
+confidence: estimate
+note: earliest_attested is the date of the earliest extant Christian text (1 Thessalonians, 49-51 CE), not a founding date; no founding date is entered because none was read in a source opened for this record. Only the Rome phase c. 150-165 is written so far.

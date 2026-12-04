@@ -1,0 +1,12 @@
+id: yehud
+name: Yehud (Persian province of Judah)
+kind: state
+earliest: -539
+latest: -332
+sources:
+- wp-en-yehud-persian-province
+confidence: scholarly-consensus
+parent: achaemenid
+successors:
+- hasmonean-judea
+note: 'Autonomous province of the Achaemenid Empire (Aramaic Yehud Medinata). Start: 539 BCE (Persian conquest of Babylon; the province absorbed the Babylonian province of Yehud) [scholarly-consensus; wp-en-yehud-persian-province]. End: c. 332 BCE (infobox ''c. 332 BCE''; the page says the province lasted just over two centuries before being incorporated into the Hellenistic empires) [scholarly-consensus; wp-en-yehud-persian-province]. Part of the Second Temple period; the live-site id judah (-722 to -587) is the earlier kingdom and is not this polity. Parent: achaemenid (existing id, -550 to -330; this province ends c. 332, two years before the empire''s own end bound). Successor link to hasmonean-judea is by territory only: Hellenistic rule (Ptolemaic, Seleucid) lies between them and is not modelled here. Secondary source only; the page lists Grabbe 2004, Lipschits and Oeming 2006 and Vanderkam 2022 as further reading, which were not opened.'

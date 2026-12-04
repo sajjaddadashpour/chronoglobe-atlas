@@ -1,0 +1,45 @@
+id: mithraism
+kind: religion
+name: Mithraism (the Roman mysteries of Mithras)
+self_name:
+  text: the mysteries of Mithras (alternatively, the mysteries of the Persians)
+  source: beck-2002-eir-mithraism
+earliest_attested: 75
+earliest_attested_confidence: estimate
+earliest_attested_low: 75
+earliest_attested_high: 125
+evidence_type: archaeology
+own_origin_account:
+  text: 'Per Beck: the Roman Mithraists were convinced their cult was founded by Zoroaster, who ''dedicated to Mithras, the creator and father of all, a cave in the mountains bordering Persia''. No sacred texts or literary works of the cult survive.'
+  cite: Reported by Beck 2002, who cites Porphyry, On the Cave of the Nymphs 6 (Porphyry itself not opened)
+  sources:
+  - beck-2002-eir-mithraism
+  confidence: traditional
+outside_account:
+  text: 'No consensus on whether Mithraism came from Iranian Mithra worship (continuity) or was re-invented in the Roman West; in the last three decades the balance of opinion has shifted toward re-invention (Beck). Chalupa: the earliest evidence is from 75-125 CE but is relatively negligible until the second half of the 2nd century; its geographic spread does not identify a place of origin.'
+  sources:
+  - beck-2002-eir-mithraism
+  - chalupa-2016-mithraic-origins
+  confidence: contested
+afterlife_punishment:
+  value: not-coded
+external_atlas_cards:
+- x.relig.mithras-christianity
+sources:
+- beck-2002-eir-mithraism
+- chalupa-2016-mithraic-origins
+confidence: contested
+alternatives:
+- value: 'Continuity: Mithras worship passed from Iran to the Roman Empire in some institutional form (the Cumontian tradition, as summarised by Beck).'
+  sources:
+  - beck-2002-eir-mithraism
+- value: 'Strong re-invention: cult originated in late-first-century CE Rome, described entirely in Roman terms (M. Clauss 2000 pp. 3-8, 21-2, as reported by Beck; Clauss''s book itself not opened).'
+  sources:
+  - beck-2002-eir-mithraism
+- value: 'Weak re-invention: founded by persons familiar with Iranian religion on its western margins in the first century CE, for example from eastern Anatolia or Commagene (Merkelbach 1984; Beck 1998; Jakobs 1999, as reported by Beck).'
+  sources:
+  - beck-2002-eir-mithraism
+open_questions:
+- Where and by whom the Roman cult began is unresolved (Chalupa 2016 abstract).
+- The pre-75 CE evidence Beck cites (Plutarch on Cilician pirates' rites, Commagene's royal cult) is not counted here as Roman Mithraism; Beck calls the link possible but not certain.
+note: 'Evidence type archaeology: Beck says the cult is reconstructed from material remains because no ancient literary works about it survive; Chalupa''s abstract also weighs inscriptions and literary passages. earliest_attested 75 is the lower end of Chalupa''s 75-125 CE range, not a founding date.'
