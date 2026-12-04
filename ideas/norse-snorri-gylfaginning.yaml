@@ -29,3 +29,11 @@ sources:
 - brodeur-1916-prose-edda
 confidence: scholarly-consensus
 note: earliest_attested 1300 is Brodeur's 'about 1300' for Codex Upsaliensis (he says it is 'perhaps a direct copy of Snorri's own text'), the earliest manuscript he names, not the date of composition. Snorri is a Christian-era writer; the pre-Christian date of these beliefs is not established here. 1916 scholarship.
+composed:
+  earliest: 1201
+  latest: 1241
+  confidence: estimate
+  sources:
+  - brodeur-1916-prose-edda
+  - wp-en-prose-edda
+  note: 'Wikipedia (rev. 1367985894): the Prose Edda was ''written in Iceland during the early 13th century''; read here as 1201 onward. 1241 is the year Snorri was killed (Brodeur 1916), the latest he could have written it; Brodeur calls the work ''undoubtedly by Snorri''. A date of c. 1220 was proposed in the brief: the opened sources only carry it as a Wikipedia category tag (''1220s books''), not in any sentence, so it is not entered. Uppsala Edda: Wikipedia notes debate whether Codex Upsaliensis is an early draft by Snorri or a later abridgement.'

@@ -3,7 +3,7 @@ tradition: norse-snorri-gylfaginning
 place:
   region: Iceland (the writer's country); the subject is Scandinavian myth
   confidence: scholarly-consensus
-earliest: 1199
+earliest: 1201
 latest: 1241
 polity_id: icelandic-commonwealth
 sources:
@@ -12,4 +12,4 @@ sources:
 confidence: estimate
 external_atlas_cards:
 - x.relig.hell-punishment-climate
-note: The bounds 1199 (Snorri's marriage) and 1241 (his killing) are the years of Snorri's adult career that Brodeur gives; they bracket when he could have written the text and are NOT a composition date, which no source opened pins. The Icelandic Commonwealth (c. 930-1262) was the polity in which he wrote.
+note: 'Bounds follow the tradition''s composed range: 1201 (early 13th century, Wikipedia) to 1241 (Snorri killed, Brodeur). They bracket when the text was written and are not a single composition year; the Icelandic Commonwealth (c. 930-1262) was the polity in which he wrote.'
