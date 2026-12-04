@@ -722,6 +722,102 @@ def test_phase_before_tradition_first_attested_allowed_with_reason(tmp_path: Pat
     assert report.issues == [], _text(report)
 
 
+def test_phase_before_attested_after_composed_passes(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        earliest=1249,
+        extra=(
+            "composed:\n"
+            "  earliest: 224\n"
+            "  latest: 1000\n"
+            "  confidence: contested\n"
+            "  sources:\n"
+            "    - src-fixture\n"
+        ),
+    )
+    _phase(tmp_path, earliest=801, latest=1000)
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_phase_before_composed_is_rejected(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        earliest=1249,
+        extra=(
+            "composed:\n"
+            "  earliest: 224\n"
+            "  latest: 1000\n"
+            "  confidence: contested\n"
+            "  sources:\n"
+            "    - src-fixture\n"
+        ),
+    )
+    _phase(tmp_path, earliest=100, latest=200)
+    report = validate_root(tmp_path)
+    assert any(
+        "composed earliest" in issue.message and "224" in issue.message
+        for issue in report.issues
+    )
+
+
+def test_phase_before_composed_allowed_with_reason(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        earliest=1249,
+        extra=(
+            "composed:\n"
+            "  earliest: 224\n"
+            "  latest: 1000\n"
+            "  confidence: contested\n"
+            "  sources:\n"
+            "    - src-fixture\n"
+        ),
+    )
+    _phase(
+        tmp_path,
+        earliest=100,
+        latest=200,
+        extra="date_exception_reason: sourced exception for a genuinely odd case\n",
+    )
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_composed_earliest_after_latest_is_rejected(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        earliest=1249,
+        extra=(
+            "composed:\n"
+            "  earliest: 1000\n"
+            "  latest: 224\n"
+            "  confidence: contested\n"
+            "  sources:\n"
+            "    - src-fixture\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("composed.earliest must be <= composed.latest" in issue.message for issue in report.issues)
+
+
+def test_composed_sources_must_resolve(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        earliest=1249,
+        extra=(
+            "composed:\n"
+            "  earliest: 224\n"
+            "  latest: 1000\n"
+            "  confidence: contested\n"
+            "  sources:\n"
+            "    - src-missing\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("composed cites source ids that are not in sources/" in issue.message for issue in report.issues)
+
+
 def test_phase_before_polity_start_is_rejected(tmp_path: Path):
     _tradition(tmp_path, earliest=-1000)
     _write(

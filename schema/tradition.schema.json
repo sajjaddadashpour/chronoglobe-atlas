@@ -282,6 +282,48 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "composed": {
+      "description": "Optional date range in which the tradition's text or doctrine was composed, as opposed to earliest_attested, the oldest surviving evidence. Each bound is a year; BCE is negative. When present, phase date checks use composed.earliest instead of the first-attested bound. date_exception_reason remains for genuinely odd cases.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "earliest",
+        "latest",
+        "confidence",
+        "sources"
+      ],
+      "properties": {
+        "earliest": {
+          "type": "integer"
+        },
+        "latest": {
+          "type": "integer"
+        },
+        "confidence": {
+          "enum": [
+            "attested",
+            "scholarly-consensus",
+            "estimate",
+            "reconstructed",
+            "contested",
+            "legendary"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+          }
+        },
+        "alternatives": {
+          "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/alternatives"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
     }
   },
   "if": {

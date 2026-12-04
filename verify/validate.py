@@ -10,8 +10,10 @@ Rules enforced here, on top of JSON Schema:
 - Every fact has an earliest year and a latest year. A tradition identity uses
   earliest_attested for the tradition as a whole (kept separate from
   traditional_founding). Each dated place-and-phase record under ideas/phases/
-  has its own earliest and latest and is not frozen in the century of
-  earliest_attested. Negative years are BCE. earliest must be less than or
+  has its own earliest and either a latest year or latest_unknown, and is
+  not frozen in the century of earliest_attested. A tradition may also
+  carry an optional composed date range (earliest, latest, confidence,
+  sources). Negative years are BCE. earliest must be less than or
   equal to latest.
 - Exactly one confidence label: attested, scholarly-consensus, estimate,
   reconstructed, contested, legendary. The label traditional is allowed only
@@ -33,8 +35,11 @@ Rules enforced here, on top of JSON Schema:
   is forbidden when counter_cases is not empty.
 - A phase's tradition field must resolve to a tradition identity. A phase
   state_backing polity, and polity_id, must resolve to a polity. Phase dates
-  must fall inside the tradition's first-attested bound and, when polity_id
-  is set, inside that polity's dates, unless date_exception_reason is given.
+  must fall on or after the tradition's composed.earliest when that field
+  is present, otherwise on or after the first-attested bound, and, when
+  polity_id is set, inside that polity's dates, unless date_exception_reason
+  is given. composed.earliest must be <= composed.latest, and its sources
+  must resolve.
   When latest_unknown is true, only earliest is checked against those bounds;
   the unknown end is not treated as an infinite or invented year.
 - Optional polity parent and successors ids must resolve to a polity and must
@@ -818,6 +823,43 @@ def _tradition_rules(
                 "afterlife_punishment must cite a source id that resolves in sources/",
             )
         )
+    issues.extend(_composed_rules(doc, source_ids))
+    return issues
+
+
+def _composed_rules(doc: LoadedDocument, source_ids: set[str]) -> list[Issue]:
+    """Check an optional tradition composed range: earliest <= latest, sources resolve."""
+    composed = doc.document.get("composed")
+    if not isinstance(composed, dict):
+        return []
+    issues: list[Issue] = []
+    earliest = composed.get("earliest")
+    latest = composed.get("latest")
+    if _is_int(earliest) and _is_int(latest) and earliest > latest:
+        issues.append(Issue(doc.path, "composed.earliest must be <= composed.latest"))
+    issues.extend(
+        _unknown_sources(
+            doc.path,
+            composed.get("sources"),
+            source_ids,
+            "composed must cite at least one source id that resolves in sources/",
+            "composed cites source ids that are not in sources/",
+        )
+    )
+    alternatives = composed.get("alternatives")
+    if isinstance(alternatives, list):
+        for index, alternative in enumerate(alternatives):
+            if not isinstance(alternative, dict):
+                continue
+            issues.extend(
+                _unknown_sources(
+                    doc.path,
+                    alternative.get("sources"),
+                    source_ids,
+                    f"composed alternative {index} must cite at least one source id that resolves in sources/",
+                    f"composed alternative {index} cites source ids that are not in sources/",
+                )
+            )
     return issues
 
 
@@ -857,8 +899,10 @@ def _phase_date_rules(
     tradition_by_id: dict[str, dict],
     polity_by_id: dict[str, dict],
 ) -> list[Issue]:
-    """A phase's span must sit inside its tradition's first-attested bound and,
-    when polity_id is set, inside that polity's dates, unless a reason is given.
+    """A phase's span must sit on or after the tradition's composed.earliest
+    when that field is present, otherwise on or after the first-attested bound,
+    and, when polity_id is set, inside that polity's dates, unless a reason
+    is given.
 
     When latest_unknown is true, only earliest is checked. The unknown end is
     not treated as an infinite year and is not checked against an end bound.
@@ -876,9 +920,15 @@ def _phase_date_rules(
     tradition_id = data.get("tradition")
     tradition = tradition_by_id.get(tradition_id) if isinstance(tradition_id, str) else None
     if tradition is not None:
-        start = tradition.get("earliest_attested_low")
-        if not _is_int(start):
-            start = tradition.get("earliest_attested")
+        composed = tradition.get("composed")
+        start = composed.get("earliest") if isinstance(composed, dict) else None
+        if _is_int(start):
+            bound_label = "composed earliest"
+        else:
+            start = tradition.get("earliest_attested_low")
+            if not _is_int(start):
+                start = tradition.get("earliest_attested")
+            bound_label = "first attested"
         if _is_int(start):
             if earliest < start or (_is_int(latest) and latest < start):
                 if not has_reason:
@@ -887,7 +937,7 @@ def _phase_date_rules(
                             doc.path,
                             (
                                 f"phase dates fall before tradition {tradition_id!r} "
-                                f"first attested {start} (set date_exception_reason to keep this)"
+                                f"{bound_label} {start} (set date_exception_reason to keep this)"
                             ),
                         )
                     )
