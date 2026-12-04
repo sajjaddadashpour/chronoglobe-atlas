@@ -226,7 +226,18 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
         relative = f"sources{suffix}"
         return [(relative, _record(doc, version, example, license_name, None, "source", "sources", example))]
 
-    starts = century_starts(doc.document.get("earliest"), doc.document.get("latest"))
+    # Tradition identities are not map pins. They are listed once, not sliced
+    # by the century of earliest_attested. Phases carry the date ranges.
+    if doc.kind == "tradition":
+        relative = f"ideas/traditions{suffix}"
+        return [
+            (
+                relative,
+                _record(doc, version, example, license_name, None, "tradition", "ideas", example),
+            )
+        ]
+
+    starts = century_starts(*_span_years(doc))
     placements: list[tuple[str, dict]] = []
     for start in starts:
         filename = f"c{start}{suffix}"
@@ -241,7 +252,13 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
             relative = f"layers/{layer}/{filename}"
             kind = "layer"
         else:
-            folder = {"polity": "polities", "ruler": "rulers", "capital": "capitals"}[doc.kind]
+            folder = {
+                "polity": "polities",
+                "ruler": "rulers",
+                "capital": "capitals",
+                "phase": "ideas/phases",
+                "influence": "ideas/edges",
+            }[doc.kind]
             relative = f"{folder}/{filename}"
             layer = folder
             kind = doc.kind
@@ -249,6 +266,21 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
             (relative, _record(doc, version, example, license_name, start, kind, layer, example))
         )
     return placements
+
+
+
+def _span_years(doc: LoadedDocument) -> tuple[object, object]:
+    """Return the inclusive year bounds used to place a record in century files.
+
+    Phase records and influence edges use their own earliest and latest.
+    A tradition identity is not century-sliced; see _placements.
+    When a phase has latest_unknown, only the century of earliest is used;
+    the unknown end is not projected into later centuries and is not invented.
+    """
+    if doc.kind == "phase" and doc.document.get("latest_unknown") is True:
+        earliest = doc.document.get("earliest")
+        return earliest, earliest
+    return doc.document.get("earliest"), doc.document.get("latest")
 
 
 def _record(

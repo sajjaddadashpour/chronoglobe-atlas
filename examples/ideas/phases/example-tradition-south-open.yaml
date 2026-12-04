@@ -1,0 +1,12 @@
+id: example-tradition-south-open
+tradition: example-tradition-south
+place:
+  region: Examplemere (illustration only)
+  confidence: legendary
+earliest: 9000
+latest_unknown: true
+sources:
+  - src-example-gazetteer
+confidence: attested
+example: true
+note: "Illustration only. Not a historical claim. End of this phase is not known; latest is not invented."

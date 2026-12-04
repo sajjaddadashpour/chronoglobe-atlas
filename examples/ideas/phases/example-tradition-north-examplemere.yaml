@@ -1,0 +1,22 @@
+id: example-tradition-north-examplemere
+tradition: example-tradition-north
+place:
+  region: Examplemere (illustration only)
+  confidence: legendary
+earliest: 9000
+latest: 9000
+polity_id: examplemere
+evidence_type: later-account
+state_backing:
+  - polity: examplemere
+    earliest: 9000
+    latest: 9000
+    kind: official
+    sources:
+      - src-example-gazetteer
+    confidence: legendary
+sources:
+  - src-example-gazetteer
+confidence: legendary
+example: true
+note: "Illustration only. Not a historical claim. One place-and-phase of example-tradition-north."

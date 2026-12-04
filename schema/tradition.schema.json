@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronoglobe.si/schema/v0/tradition.schema.json",
+  "title": "Tradition",
+  "description": "The identity of a religion, school of thought, text tradition, or recurring pattern. Dated place-and-phase records live under ideas/phases/ and share this id in their tradition field. earliest_attested is the earliest dated evidence of the tradition as a whole and is never merged with traditional_founding.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "name",
+    "earliest_attested",
+    "earliest_attested_confidence",
+    "evidence_type",
+    "own_origin_account",
+    "outside_account",
+    "afterlife_punishment",
+    "sources",
+    "confidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "kind": {
+      "enum": [
+        "religion",
+        "school",
+        "text-tradition",
+        "pattern"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "self_name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "source"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lang": {
+          "type": "string",
+          "minLength": 1
+        },
+        "script": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+        }
+      }
+    },
+    "earliest_attested": {
+      "description": "Integer year of the earliest dated evidence. Negative years are BCE. Kept separate from traditional_founding.",
+      "type": "integer"
+    },
+    "earliest_attested_confidence": {
+      "enum": [
+        "attested",
+        "scholarly-consensus",
+        "estimate",
+        "reconstructed",
+        "contested",
+        "legendary"
+      ]
+    },
+    "earliest_attested_low": {
+      "description": "Required, with earliest_attested_high, when earliest_attested_confidence is estimate.",
+      "type": "integer"
+    },
+    "earliest_attested_high": {
+      "type": "integer"
+    },
+    "evidence_type": {
+      "enum": [
+        "inscription",
+        "manuscript",
+        "archaeology",
+        "contemporary-account",
+        "later-account"
+      ],
+      "description": "What the earliest attested date rests on. Omit is not allowed on a tradition identity; there is no placeholder value."
+    },
+    "traditional_founding": {
+      "description": "The date the tradition itself gives. Confidence must be traditional, and the year is never merged with earliest_attested.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "year",
+        "confidence",
+        "sources"
+      ],
+      "properties": {
+        "year": {
+          "type": "integer"
+        },
+        "confidence": {
+          "const": "traditional"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "own_origin_account": {
+      "description": "The tradition's own story of its origin. If a confidence label is set, it must be traditional.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "sources"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cite": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+          }
+        },
+        "confidence": {
+          "const": "traditional"
+        }
+      }
+    },
+    "outside_account": {
+      "description": "The outside scholarly account, kept separate from own_origin_account. Rival readings go in alternatives.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "sources",
+        "confidence"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+          }
+        },
+        "confidence": {
+          "enum": [
+            "attested",
+            "scholarly-consensus",
+            "estimate",
+            "reconstructed",
+            "contested",
+            "legendary"
+          ]
+        }
+      }
+    },
+    "key_concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "term",
+          "gloss",
+          "source"
+        ],
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lang": {
+            "type": "string",
+            "minLength": 1
+          },
+          "script": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gloss": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+          }
+        }
+      }
+    },
+    "afterlife_punishment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "enum": [
+            "hot",
+            "cold",
+            "both",
+            "none",
+            "not-coded"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+      }
+    },
+    "confidence": {
+      "description": "Exactly one label for the record as a whole. traditional is not allowed here; it is only for traditional_founding and own_origin_account.",
+      "enum": [
+        "attested",
+        "scholarly-consensus",
+        "estimate",
+        "reconstructed",
+        "contested",
+        "legendary"
+      ]
+    },
+    "alternatives": {
+      "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/alternatives"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "example": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    },
+    "external_atlas_cards": {
+      "description": "Consequence-atlas card ids (for example x.relig.*). These point outside this repository and are not resolved here.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "composed": {
+      "description": "Optional date range in which the tradition's text or doctrine was composed, as opposed to earliest_attested, the oldest surviving evidence. Each bound is a year; BCE is negative. When present, phase date checks use composed.earliest instead of the first-attested bound. date_exception_reason remains for genuinely odd cases.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "earliest",
+        "latest",
+        "confidence",
+        "sources"
+      ],
+      "properties": {
+        "earliest": {
+          "type": "integer"
+        },
+        "latest": {
+          "type": "integer"
+        },
+        "confidence": {
+          "enum": [
+            "attested",
+            "scholarly-consensus",
+            "estimate",
+            "reconstructed",
+            "contested",
+            "legendary"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+          }
+        },
+        "alternatives": {
+          "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/alternatives"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "afterlife_punishment": {
+        "properties": {
+          "value": {
+            "not": {
+              "const": "not-coded"
+            }
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+    },
+    "required": [
+      "afterlife_punishment"
+    ]
+  },
+  "then": {
+    "properties": {
+      "afterlife_punishment": {
+        "required": [
+          "value",
+          "text",
+          "source"
+        ]
+      }
+    }
+  }
+}

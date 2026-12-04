@@ -2,7 +2,7 @@ id: fixture-polity
 name: Fixture Polity
 kind: other
 earliest: -450
-latest: -440
+latest: 50
 sources:
   - src-fixture-book
 confidence: attested

@@ -1,0 +1,20 @@
+id: fixture-tradition-b
+kind: school
+name: Fixture Tradition B
+earliest_attested: 10
+earliest_attested_confidence: attested
+evidence_type: manuscript
+own_origin_account:
+  text: Fixture own origin B.
+  sources:
+    - src-fixture-book
+outside_account:
+  text: Fixture outside account B.
+  sources:
+    - src-fixture-book
+  confidence: attested
+afterlife_punishment:
+  value: not-coded
+sources:
+  - src-fixture-book
+confidence: attested

@@ -1,0 +1,13 @@
+id: example-tradition-south-examplemere
+tradition: example-tradition-south
+place:
+  region: Examplemere (illustration only)
+  coordinates: [0, 0]
+  confidence: legendary
+earliest: 9000
+latest: 9001
+sources:
+  - src-example-gazetteer
+confidence: attested
+example: true
+note: "Illustration only. Not a historical claim."

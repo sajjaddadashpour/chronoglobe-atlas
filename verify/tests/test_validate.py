@@ -29,6 +29,13 @@ EXAMPLE_IDS = {
     "examplemere-gdp",
     "examplemere-climate",
     "examplemere-governance",
+    "example-tradition-north",
+    "example-tradition-south",
+    "example-tradition-north-examplemere",
+    "example-tradition-north-examplehaven",
+    "example-tradition-south-examplemere",
+    "example-tradition-south-open",
+    "example-influence-north-south",
 }
 
 BAD = {
@@ -121,7 +128,13 @@ def test_examples_are_marked_and_not_historical_dates():
         assert "not a historical claim" in doc.document["note"].casefold()
         if doc.kind == "source":
             continue
+        if doc.kind == "tradition":
+            assert doc.document["earliest_attested"] >= 9000
+            continue
         assert doc.document["earliest"] >= 9000
+        if doc.kind == "phase" and doc.document.get("latest_unknown") is True:
+            assert "latest" not in doc.document
+            continue
         assert doc.document["latest"] >= 9000
 
 
@@ -150,6 +163,16 @@ def test_good_fixtures_pass():
     assert polity.document["earliest"] < 0
     ccby = next(doc for doc in report.documents if doc.document["id"] == "fixture-border-ccby")
     assert ccby.resolved_geometry["type"] == "Polygon"
+    assert kinds["ideas/fixture-tradition-a.yaml"] == "tradition"
+    assert kinds["ideas/phases/fixture-tradition-a-phase.yaml"] == "phase"
+    assert kinds["ideas/edges/fixture-influence-shared.yaml"] == "influence"
+    shared = next(doc for doc in report.documents if doc.document["id"] == "fixture-influence-shared")
+    assert shared.document["link_type"] == "shared-root"
+    assert shared.document["from"] < shared.document["to"]
+    phase = next(doc for doc in report.documents if doc.document["id"] == "fixture-tradition-a-phase")
+    assert phase.document["tradition"] == "fixture-tradition-a"
+    assert phase.document["earliest"] == -50
+    assert phase.document["latest"] == 50
 
 
 @pytest.mark.parametrize("name", sorted(BAD))
@@ -382,6 +405,579 @@ def test_cli_rejects_the_no_trap(capsys: pytest.CaptureFixture[str]):
     assert captured.out == ""
 
 
+
+def _tradition(
+    root: Path,
+    stem: str = "fixture-tradition-a",
+    *,
+    kind: str = "religion",
+    earliest: int = 10,
+    confidence: str = "attested",
+    extra: str = "",
+) -> None:
+    _source(root)
+    _write(
+        root,
+        f"ideas/{stem}.yaml",
+        (
+            f"id: {stem}\nkind: {kind}\nname: Fixture {stem}\n"
+            f"earliest_attested: {earliest}\n"
+            "earliest_attested_confidence: attested\n"
+            "evidence_type: manuscript\n"
+            "own_origin_account:\n  text: Fixture origin.\n  sources:\n    - src-fixture\n"
+            "outside_account:\n  text: Fixture outside.\n  sources:\n    - src-fixture\n"
+            "  confidence: attested\n"
+            "afterlife_punishment:\n  value: not-coded\n"
+            "sources:\n  - src-fixture\n"
+            f"confidence: {confidence}\n"
+            f"{extra}"
+        ),
+    )
+
+
+def _phase(
+    root: Path,
+    stem: str = "fixture-tradition-a-phase",
+    *,
+    tradition: str = "fixture-tradition-a",
+    earliest: int = 10,
+    latest: int = 20,
+    extra: str = "",
+) -> None:
+    _write(
+        root,
+        f"ideas/phases/{stem}.yaml",
+        (
+            f"id: {stem}\ntradition: {tradition}\n"
+            "place:\n  region: Fixture region\n  confidence: attested\n"
+            f"earliest: {earliest}\nlatest: {latest}\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            f"{extra}"
+        ),
+    )
+
+
+def _two_traditions(root: Path) -> None:
+    _tradition(root, "fixture-tradition-a")
+    _tradition(root, "fixture-tradition-b")
+
+
+EMPTY_COUNTER_CASES = (
+    "counter_cases: []\n"
+    "counter_cases_search:\n"
+    '  when: "2026-12-03"\n'
+    '  where: "Fixture search, not a real catalogue"\n'
+)
+
+
+def test_phase_span_reversed_fails(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, earliest=20, latest=10)
+    report = validate_root(tmp_path)
+    assert any("earliest must be <= latest" in issue.message for issue in report.issues)
+
+
+def test_tradition_estimate_range_required(tmp_path: Path):
+    _tradition(tmp_path)
+    text = (tmp_path / "ideas/fixture-tradition-a.yaml").read_text(encoding="utf-8")
+    (tmp_path / "ideas/fixture-tradition-a.yaml").write_text(
+        text.replace("earliest_attested_confidence: attested\n", "earliest_attested_confidence: estimate\n"),
+        encoding="utf-8",
+    )
+    report = validate_root(tmp_path)
+    assert any("earliest_attested_low and earliest_attested_high" in issue.message for issue in report.issues)
+
+
+def test_phase_state_backing_must_resolve(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(
+        tmp_path,
+        extra=(
+            "state_backing:\n  - polity: missing-polity\n    earliest: 10\n    latest: 20\n"
+            "    kind: official\n    sources:\n      - src-fixture\n    confidence: attested\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("missing-polity" in issue.message and "does not resolve to a polity" in issue.message for issue in report.issues)
+
+
+def test_phase_tradition_must_resolve(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, tradition="missing-tradition")
+    report = validate_root(tmp_path)
+    assert any("missing-tradition" in issue.message and "does not resolve to a tradition" in issue.message for issue in report.issues)
+
+
+def test_phase_polity_id_must_resolve(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, extra="polity_id: missing-polity\n")
+    report = validate_root(tmp_path)
+    assert any("missing-polity" in issue.message and "does not resolve to a polity" in issue.message for issue in report.issues)
+
+
+def test_tradition_nested_source_must_resolve(tmp_path: Path):
+    _tradition(tmp_path)
+    text = (tmp_path / "ideas/fixture-tradition-a.yaml").read_text(encoding="utf-8")
+    (tmp_path / "ideas/fixture-tradition-a.yaml").write_text(
+        text.replace(
+            "afterlife_punishment:\n  value: not-coded\n",
+            "afterlife_punishment:\n  value: hot\n  text: fire\n  source: src-missing\n",
+        ),
+        encoding="utf-8",
+    )
+    report = validate_root(tmp_path)
+    assert any("src-missing" in issue.message and "afterlife_punishment" in issue.message for issue in report.issues)
+
+
+def test_traditional_is_rejected_as_record_confidence(tmp_path: Path):
+    _tradition(tmp_path, confidence="traditional")
+    report = validate_root(tmp_path)
+    text = _text(report)
+    assert report.issues
+    assert "traditional" in text
+
+
+def test_influence_from_must_resolve(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: missing-tradition\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            + EMPTY_COUNTER_CASES
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("missing-tradition" in issue.message and "does not resolve to a tradition" in issue.message for issue in report.issues)
+
+
+def test_documented_borrowing_rejects_low_confidence(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: contested\n"
+            "counter_cases:\n  - text: maybe not\n    sources:\n      - src-fixture\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("documented-borrowing requires confidence attested or scholarly-consensus" in issue.message for issue in report.issues)
+
+
+def test_contested_influence_needs_a_rival(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: contested-influence\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: contested\n"
+            + EMPTY_COUNTER_CASES
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("at least one alternative or counter-case" in issue.message for issue in report.issues)
+
+
+def test_undirected_influence_must_be_alphabetical(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-b\nto: fixture-tradition-a\n"
+            "link_type: shared-root\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: reconstructed\n"
+            + EMPTY_COUNTER_CASES
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("alphabetical order" in issue.message for issue in report.issues)
+
+
+def test_counter_case_source_must_resolve(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: shared-root\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: reconstructed\n"
+            "counter_cases:\n  - text: maybe not\n    sources:\n      - src-missing\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("src-missing" in issue.message and "counter_cases 0" in issue.message for issue in report.issues)
+
+
+def test_empty_counter_cases_need_a_search_note(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\ncounter_cases: []\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("counter_cases_search" in issue.message and "when and where" in issue.message for issue in report.issues)
+
+
+def test_empty_counter_cases_with_search_note_pass(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            + EMPTY_COUNTER_CASES
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_empty_counter_cases_search_needs_when_and_where(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            "counter_cases: []\ncounter_cases_search:\n  when: sometime\n  where: Fixture catalogue\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("ISO date" in issue.message for issue in report.issues)
+
+
+def test_counter_cases_search_when_must_be_a_real_date(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            "counter_cases: []\ncounter_cases_search:\n  when: \"2026-13-40\"\n  where: Fixture catalogue\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("ISO date" in issue.message or "2026-13-40" in issue.message for issue in report.issues)
+
+
+def test_counter_cases_search_forbidden_when_list_is_not_empty(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: documented-borrowing\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+            "counter_cases:\n  - text: maybe not\n    sources:\n      - src-fixture\n"
+            "counter_cases_search:\n  when: \"2026-12-03\"\n  where: Fixture catalogue\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("only allowed when counter_cases is empty" in issue.message for issue in report.issues)
+
+
+def test_unverified_evidence_type_is_rejected(tmp_path: Path):
+    _tradition(tmp_path)
+    text = (tmp_path / "ideas/fixture-tradition-a.yaml").read_text(encoding="utf-8")
+    (tmp_path / "ideas/fixture-tradition-a.yaml").write_text(
+        text.replace("evidence_type: manuscript\n", "evidence_type: unverified\n"),
+        encoding="utf-8",
+    )
+    report = validate_root(tmp_path)
+    assert any("unverified" in issue.message for issue in report.issues)
+
+
+def test_phase_before_tradition_first_attested_is_rejected(tmp_path: Path):
+    _tradition(tmp_path, earliest=75)
+    _phase(tmp_path, earliest=-500, latest=10)
+    report = validate_root(tmp_path)
+    assert any("before tradition" in issue.message and "first attested" in issue.message for issue in report.issues)
+
+
+def test_phase_before_tradition_first_attested_allowed_with_reason(tmp_path: Path):
+    _tradition(tmp_path, earliest=75)
+    _phase(tmp_path, earliest=-500, latest=10, extra="date_exception_reason: composition is earlier than the first surviving manuscript\n")
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_phase_before_attested_after_composed_passes(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        earliest=1249,
+        extra=(
+            "composed:\n"
+            "  earliest: 224\n"
+            "  latest: 1000\n"
+            "  confidence: contested\n"
+            "  sources:\n"
+            "    - src-fixture\n"
+        ),
+    )
+    _phase(tmp_path, earliest=801, latest=1000)
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_phase_before_composed_is_rejected(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        earliest=1249,
+        extra=(
+            "composed:\n"
+            "  earliest: 224\n"
+            "  latest: 1000\n"
+            "  confidence: contested\n"
+            "  sources:\n"
+            "    - src-fixture\n"
+        ),
+    )
+    _phase(tmp_path, earliest=100, latest=200)
+    report = validate_root(tmp_path)
+    assert any(
+        "composed earliest" in issue.message and "224" in issue.message
+        for issue in report.issues
+    )
+
+
+def test_phase_before_composed_allowed_with_reason(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        earliest=1249,
+        extra=(
+            "composed:\n"
+            "  earliest: 224\n"
+            "  latest: 1000\n"
+            "  confidence: contested\n"
+            "  sources:\n"
+            "    - src-fixture\n"
+        ),
+    )
+    _phase(
+        tmp_path,
+        earliest=100,
+        latest=200,
+        extra="date_exception_reason: sourced exception for a genuinely odd case\n",
+    )
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_composed_earliest_after_latest_is_rejected(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        earliest=1249,
+        extra=(
+            "composed:\n"
+            "  earliest: 1000\n"
+            "  latest: 224\n"
+            "  confidence: contested\n"
+            "  sources:\n"
+            "    - src-fixture\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("composed.earliest must be <= composed.latest" in issue.message for issue in report.issues)
+
+
+def test_composed_sources_must_resolve(tmp_path: Path):
+    _tradition(
+        tmp_path,
+        earliest=1249,
+        extra=(
+            "composed:\n"
+            "  earliest: 224\n"
+            "  latest: 1000\n"
+            "  confidence: contested\n"
+            "  sources:\n"
+            "    - src-missing\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("composed cites source ids that are not in sources/" in issue.message for issue in report.issues)
+
+
+def test_phase_before_polity_start_is_rejected(tmp_path: Path):
+    _tradition(tmp_path, earliest=-1000)
+    _write(
+        tmp_path,
+        "polities/roman-empire.yaml",
+        (
+            "id: roman-empire\nname: Fixture Roman Empire\n"
+            "earliest: -27\nlatest: 476\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+        ),
+    )
+    _phase(tmp_path, earliest=-900, latest=-800, extra="polity_id: roman-empire\n")
+    report = validate_root(tmp_path)
+    assert any("outside polity 'roman-empire'" in issue.message for issue in report.issues)
+
+
+def test_phase_past_polity_end_is_rejected(tmp_path: Path):
+    _tradition(tmp_path, earliest=1)
+    _write(
+        tmp_path,
+        "polities/icelandic-commonwealth.yaml",
+        (
+            "id: icelandic-commonwealth\nname: Fixture Icelandic Commonwealth\n"
+            "earliest: 930\nlatest: 1262\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+        ),
+    )
+    _phase(tmp_path, earliest=1, latest=5000, extra="polity_id: icelandic-commonwealth\n")
+    report = validate_root(tmp_path)
+    assert any("outside polity 'icelandic-commonwealth'" in issue.message for issue in report.issues)
+
+
+def test_open_ended_phase_latest_unknown_is_accepted(tmp_path: Path):
+    _tradition(tmp_path, earliest=10)
+    _write(
+        tmp_path,
+        "ideas/phases/fixture-tradition-a-phase.yaml",
+        (
+            "id: fixture-tradition-a-phase\ntradition: fixture-tradition-a\n"
+            "place:\n  region: Fixture region\n  confidence: attested\n"
+            "earliest: 10\nlatest_unknown: true\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_open_ended_phase_cannot_also_set_latest(tmp_path: Path):
+    _tradition(tmp_path, earliest=10)
+    _write(
+        tmp_path,
+        "ideas/phases/fixture-tradition-a-phase.yaml",
+        (
+            "id: fixture-tradition-a-phase\ntradition: fixture-tradition-a\n"
+            "place:\n  region: Fixture region\n  confidence: attested\n"
+            "earliest: 10\nlatest: 20\nlatest_unknown: true\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert report.issues
+    text = _text(report)
+    assert "latest_unknown" in text or "latest" in text
+
+
+def test_open_ended_phase_start_still_checked_against_polity(tmp_path: Path):
+    _tradition(tmp_path, earliest=-1000)
+    _write(
+        tmp_path,
+        "polities/roman-empire.yaml",
+        (
+            "id: roman-empire\nname: Fixture Roman Empire\n"
+            "earliest: -27\nlatest: 476\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+        ),
+    )
+    _write(
+        tmp_path,
+        "ideas/phases/fixture-tradition-a-phase.yaml",
+        (
+            "id: fixture-tradition-a-phase\ntradition: fixture-tradition-a\n"
+            "place:\n  region: Fixture region\n  confidence: attested\n"
+            "earliest: -900\nlatest_unknown: true\n"
+            "polity_id: roman-empire\n"
+            "sources:\n  - src-fixture\nconfidence: attested\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert any("outside polity 'roman-empire'" in issue.message for issue in report.issues)
+
+
+def test_influence_alternatives_use_value_not_text(tmp_path: Path):
+    _two_traditions(tmp_path)
+    _write(
+        tmp_path,
+        "ideas/edges/fixture-edge.yaml",
+        (
+            "id: fixture-edge\nfrom: fixture-tradition-a\nto: fixture-tradition-b\n"
+            "link_type: contested-influence\nearliest: 10\nlatest: 20\n"
+            "sources:\n  - src-fixture\nconfidence: contested\n"
+            "alternatives:\n  - text: old field name\n    sources:\n      - src-fixture\n"
+            "counter_cases: []\n"
+            "counter_cases_search:\n  when: \"2026-12-03\"\n  where: Fixture catalogue\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert report.issues
+    assert "text" in _text(report) or "additional" in _text(report).lower() or "value" in _text(report)
+
+
+def test_polity_parent_and_successors_must_resolve(tmp_path: Path):
+    _polity(tmp_path)
+    _write(
+        tmp_path,
+        "polities/fixture-child.yaml",
+        (
+            "id: fixture-child\nname: Fixture Child\nearliest: 1\nlatest: 1\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+            "parent: missing-parent\nsuccessors:\n  - missing-successor\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    text = _text(report)
+    assert "parent 'missing-parent' does not resolve to a polity" in text
+    assert "successors 0 'missing-successor' does not resolve to a polity" in text
+
+
+def test_polity_parent_and_successors_cannot_be_self(tmp_path: Path):
+    _source(tmp_path)
+    _write(
+        tmp_path,
+        "polities/fixture-polity.yaml",
+        (
+            "id: fixture-polity\nname: Fixture Polity\nearliest: 1\nlatest: 1\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+            "parent: fixture-polity\nsuccessors:\n  - fixture-polity\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    text = _text(report)
+    assert "parent must not point at the polity itself" in text
+    assert "successors 0 must not point at the polity itself" in text
+
+
+def test_polity_parent_and_successors_resolve_when_present(tmp_path: Path):
+    _polity(tmp_path)
+    _write(
+        tmp_path,
+        "polities/fixture-child.yaml",
+        (
+            "id: fixture-child\nname: Fixture Child\nearliest: 1\nlatest: 1\n"
+            "sources:\n  - src-fixture\nconfidence: legendary\n"
+            "parent: fixture-polity\n"
+        ),
+    )
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
 def test_century_starts_use_mathematical_floor():
     assert century_starts(-150, -150) == [-200]
     assert century_starts(-100, -1) == [-100]
@@ -426,6 +1022,27 @@ def test_bundle_of_the_repository_keeps_examples_apart(tmp_path: Path):
     border = json.loads((output / "borders/ccby/c9000.examples.json").read_text(encoding="utf-8"))
     assert border["license"] == "CC-BY-4.0"
     assert border["records"][0]["document"]["geometry"]["type"] == "Polygon"
+    identities = json.loads((output / "ideas/traditions.examples.json").read_text(encoding="utf-8"))
+    assert {record["id"] for record in identities["records"]} == {
+        "example-tradition-north",
+        "example-tradition-south",
+    }
+    c9000 = json.loads((output / "ideas/phases/c9000.examples.json").read_text(encoding="utf-8"))
+    assert {record["id"] for record in c9000["records"]} == {
+        "example-tradition-north-examplemere",
+        "example-tradition-south-examplemere",
+        "example-tradition-south-open",
+    }
+    c9100 = json.loads((output / "ideas/phases/c9100.examples.json").read_text(encoding="utf-8"))
+    assert {record["id"] for record in c9100["records"]} == {
+        "example-tradition-north-examplehaven",
+    }
+    c9200 = json.loads((output / "ideas/phases/c9200.examples.json").read_text(encoding="utf-8"))
+    assert {record["id"] for record in c9200["records"]} == {"example-tradition-north-examplehaven"}
+    for century in ("c9100", "c9200"):
+        body = json.loads((output / f"ideas/phases/{century}.examples.json").read_text(encoding="utf-8"))
+        assert "example-tradition-south-open" not in {record["id"] for record in body["records"]}
+    assert not (output / "ideas/c9000.examples.json").exists()
 
 
 def test_good_fixture_bundle_splits_centuries_and_licenses(tmp_path: Path):
@@ -444,6 +1061,13 @@ def test_good_fixture_bundle_splits_centuries_and_licenses(tmp_path: Path):
     assert ccby["license"] == "CC-BY-4.0"
     assert gpl["path"].startswith("borders/gpl/")
     assert ccby["path"].startswith("borders/ccby/")
+    phase_bundles = [item for item in manifest["bundles"] if item["layer"] == "ideas/phases"]
+    assert {item["century_start"] for item in phase_bundles} == {-100, 0}
+    identities = json.loads(bundle.files["ideas/traditions.json"])
+    assert {record["id"] for record in identities["records"]} == {
+        "fixture-tradition-a",
+        "fixture-tradition-b",
+    }
     ccby_body = json.loads(bundle.files[ccby["path"]])
     assert ccby_body["records"][0]["document"]["geometry"]["type"] == "Polygon"
     assert "examplemere" not in {item["id"] for item in manifest["facts"]}

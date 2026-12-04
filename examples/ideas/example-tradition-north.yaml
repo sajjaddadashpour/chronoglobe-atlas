@@ -1,0 +1,49 @@
+id: example-tradition-north
+kind: religion
+name: Example North Tradition
+self_name:
+  text: North example name
+  lang: zxx
+  source: src-example-gazetteer
+earliest_attested: 9000
+earliest_attested_confidence: estimate
+earliest_attested_low: 9000
+earliest_attested_high: 9001
+evidence_type: later-account
+traditional_founding:
+  year: 9000
+  confidence: traditional
+  sources:
+    - src-example-gazetteer
+own_origin_account:
+  text: "Illustration of a tradition's own origin account."
+  cite: "Example gazetteer (not a real work)"
+  sources:
+    - src-example-gazetteer
+  confidence: traditional
+outside_account:
+  text: "Illustration of an outside scholarly account."
+  sources:
+    - src-example-reading-a
+  confidence: contested
+key_concepts:
+  - term: example-term
+    lang: zxx
+    gloss: "Illustration only"
+    source: src-example-gazetteer
+afterlife_punishment:
+  value: both
+  text: "Illustration of a mixed afterlife punishment code."
+  source: src-example-gazetteer
+external_atlas_cards:
+  - x.example.not-a-real-card
+sources:
+  - src-example-gazetteer
+  - src-example-reading-a
+confidence: contested
+alternatives:
+  - value: other reading
+    sources:
+      - src-example-reading-b
+example: true
+note: "Illustration only. Not a historical claim."

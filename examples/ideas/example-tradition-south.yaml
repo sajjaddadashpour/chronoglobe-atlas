@@ -1,0 +1,22 @@
+id: example-tradition-south
+kind: pattern
+name: Example South Pattern
+earliest_attested: 9000
+earliest_attested_confidence: attested
+evidence_type: later-account
+own_origin_account:
+  text: "Illustration of a pattern node that is not a community."
+  sources:
+    - src-example-gazetteer
+outside_account:
+  text: "Illustration of an outside account of a pattern."
+  sources:
+    - src-example-gazetteer
+  confidence: attested
+afterlife_punishment:
+  value: not-coded
+sources:
+  - src-example-gazetteer
+confidence: attested
+example: true
+note: "Illustration only. Not a historical claim."
