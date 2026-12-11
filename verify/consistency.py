@@ -20,7 +20,7 @@ so a conflict that involves one of them is reported as possible, never as a cont
 
 An ongoing record has an open end, never a 2026 end. v0 has no ``ongoing`` field yet (schema v0.2
 proposal 4 adds it), and today ``latest`` holds 2026, the year of the data pass. So a record counts as
-ongoing if it has ``ongoing: true`` or its note says "Ongoing."; its end is then treated as open.
+ongoing if it has ``ongoing: true`` or its note says "Ongoing." or "Ongoing:"; its end is then treated as open.
 
 Years use historical numbering: there is no year 0, and -1 (1 BCE) is followed by 1 (1 CE). Lengths
 of time are counted that way, so -1 to 1 is one year apart, not two.
