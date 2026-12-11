@@ -61,11 +61,13 @@ def test_planted_contradiction_start_after_end(tmp_path):
     assert [f.outcome for f in found] == ["contradiction"]
 
 
-def test_successor_before_predecessor_is_contradiction(tmp_path):
+def test_successor_before_predecessor_needs_label_not_contradiction(tmp_path):
+    # A successor can be older than what it absorbs (Muscovy and Kazan), so this is never a contradiction.
     polity(tmp_path, "early", 100, 200, "successors:\n- later\n")
     polity(tmp_path, "later", 50, 300)
     [f] = by_check(consistency.check(tmp_path), "successor-before-predecessor")
-    assert f.outcome == "contradiction"
+    assert f.outcome == "label-needed"
+    assert "relation label" in f.message
 
 
 def test_overlap_needs_label_and_one_year_handover_does_not(tmp_path):
@@ -111,3 +113,68 @@ def test_examples_are_ignored(tmp_path):
 def test_repository_has_no_new_contradictions():
     root = Path(__file__).resolve().parents[2]
     assert consistency.main(["--root", str(root)]) == 0
+
+
+def test_soft_start_after_end_is_reported_as_possible(tmp_path):
+    polity(tmp_path, "p", 100, 200)
+    ruler(tmp_path, "p", "r", 160, 150, confidence="legendary")
+    [f] = by_check(consistency.check(tmp_path), "start-after-end")
+    assert f.outcome == "possible"
+
+
+def test_missing_bound_is_listed_not_dropped(tmp_path):
+    polity(tmp_path, "p", 100, 200)
+    ruler(tmp_path, "p", "r", 150, "null")
+    write(tmp_path, "polities/q.yaml", "id: q\nname: q\nearliest: 100\nconfidence: attested\n")
+    found = by_check(consistency.check(tmp_path), "not-checked")
+    assert sorted(f.id for f in found) == ["q", "r"]
+    assert all(f.outcome == "skipped" for f in found)
+
+
+def test_ongoing_polity_has_an_open_end(tmp_path):
+    polity(tmp_path, "p", 1979, 2026, 'note: "End: present. Ongoing. latest is 2026, the year of this data pass."\n')
+    ruler(tmp_path, "p", "r", 2020, 2030)
+    write(tmp_path, "capitals/p/c.yaml", "id: c\npolity: p\nplace: x\nearliest: 1979\nlatest: 2040\nconfidence: attested\n")
+    assert consistency.check(tmp_path) == []
+
+
+def test_ongoing_field_is_read(tmp_path):
+    polity(tmp_path, "p", 1979, 2026, "ongoing: true\n")
+    ruler(tmp_path, "p", "r", 2027, 2031)
+    assert consistency.check(tmp_path) == []
+
+
+def test_ongoing_ruler_under_ended_polity_is_flagged(tmp_path):
+    polity(tmp_path, "p", 100, 200)
+    ruler(tmp_path, "p", "r", 150, 2026, extra='note: "Ongoing."\n')
+    [f] = consistency.check(tmp_path)
+    assert f.check == "ruler-outside-polity" and f.outcome == "label-needed"
+    assert "end ongoing" in f.message
+
+
+def test_years_between_has_no_year_zero():
+    assert consistency.years_between(-1, 1) == 1
+    assert consistency.years_between(-5, 1) == 5
+    assert consistency.years_between(10, 12) == 2
+    assert consistency.years_between(1, -1) == -1
+
+
+def test_overlap_across_the_era_boundary_counts_without_year_zero(tmp_path):
+    polity(tmp_path, "p", -100, 100)
+    # -2..1 and -1..3 share -1..1, which is one year apart in historical numbering: not flagged
+    ruler(tmp_path, "p", "a", -2, 1)
+    ruler(tmp_path, "p", "b", -1, 3)
+    assert by_check(consistency.check(tmp_path), "reign-overlap") == []
+    # -5..2 and -2..4 share -2..2, three years apart: flagged as at least 3
+    ruler(tmp_path, "p", "c", -5, 2, title="Queen")
+    ruler(tmp_path, "p", "d", -2, 4, title="Queen")
+    [f] = by_check(consistency.check(tmp_path), "reign-overlap")
+    assert "at least 3 years" in f.message
+
+
+def test_overlap_with_soft_record_is_possible(tmp_path):
+    polity(tmp_path, "p", 100, 300)
+    ruler(tmp_path, "p", "a", 120, 160)
+    ruler(tmp_path, "p", "b", 130, 170, confidence="estimate")
+    [f] = by_check(consistency.check(tmp_path), "reign-overlap")
+    assert f.outcome == "possible"
