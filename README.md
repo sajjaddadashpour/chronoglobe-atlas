@@ -34,7 +34,7 @@ python3 -m pip install -r requirements.txt -r requirements-dev.txt
 make validate
 make test
 ```
-`make validate` runs `python3 -m verify`. `make bundle` writes small per-layer, per-century JSON files and `dist/manifest.json` after a clean check. Those files are generated; do not commit `dist/`. Agents should read `llms.txt`.
+`make validate` runs `python3 -m verify`. `make consistency` checks that records agree with each other, with dates read as intervals: it writes `consistency-report.md` (contradictions, possible conflicts, records that need a label, and every record whose sources give more than one reading) and fails only on a contradiction that is not in `verify/consistency-baseline.json`. It reports consistency, never accuracy. See `docs/CONSISTENCY.md`. `make bundle` writes small per-layer, per-century JSON files and `dist/manifest.json` after a clean check. Those files are generated; do not commit `dist/`. Agents should read `llms.txt`.
 
 ## License
 Code is under MIT (`LICENSE`). Data is under CC-BY-4.0 (`LICENSE-DATA`), except `borders/gpl/`, which stays GPL-3.0 (`borders/gpl/LICENSE`).

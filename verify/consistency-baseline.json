@@ -1,0 +1,4 @@
+{
+  "note": "Contradictions known when the checker was added. Each is reported but does not fail the run; any contradiction not listed here fails it. Fix a record to remove its line; never add a line to make a run pass without a reviewed reason.",
+  "contradictions": []
+}
