@@ -21,6 +21,11 @@ jobs:
         run: make validate
       - name: Test
         run: make test
+      - name: Consistency (fails only on a new contradiction)
+        run: make consistency
+      - name: Consistency report in the run summary
+        if: always()
+        run: test -f consistency-report.md && cat consistency-report.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Bundle
         run: make bundle
       - uses: actions/upload-artifact@v4
@@ -28,3 +33,9 @@ jobs:
           name: chronoglobe-bundles
           path: dist/
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consistency-report
+          path: consistency-report.md
+          if-no-files-found: ignore
