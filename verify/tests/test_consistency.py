@@ -178,3 +178,12 @@ def test_overlap_with_soft_record_is_possible(tmp_path):
     ruler(tmp_path, "p", "b", 130, 170, confidence="estimate")
     [f] = by_check(consistency.check(tmp_path), "reign-overlap")
     assert f.outcome == "possible"
+
+
+def test_korea_style_ongoing_note_is_read(tmp_path):
+    # the Korea pass writes "Ongoing:" with a colon; the Iran pass writes "Ongoing."
+    polity(tmp_path, "p", 1948, 2026, 'note: "Start: 15 Aug 1948. Ongoing: latest 2026 is the year of this pass."\n')
+    ruler(tmp_path, "p", "r", 2028, 2030)
+    assert consistency.check(tmp_path) == []
+    assert consistency.is_ongoing({"note": "Tenure: 2011 - present. Ongoing: 2026 is the year of this pass."})
+    assert not consistency.is_ongoing({"note": "The war was ongoing until 1953."})

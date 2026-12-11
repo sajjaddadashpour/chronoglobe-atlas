@@ -71,6 +71,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -174,12 +175,16 @@ def years_between(a: int, b: int) -> int:
     return gap
 
 
+ONGOING_NOTE = re.compile(r"\bOngoing[.:]")
+
+
 def is_ongoing(data: dict) -> bool:
-    """v0 stand-in until the v0.2 ``ongoing`` field: the field itself, or "Ongoing." in the note."""
+    """v0 stand-in until the v0.2 ``ongoing`` field: the field itself, or "Ongoing." or "Ongoing:"
+    in the note (the Iran pass writes the first, the Korea pass the second)."""
     if data.get("ongoing") is True:
         return True
     note = data.get("note")
-    return isinstance(note, str) and "Ongoing." in note
+    return isinstance(note, str) and ONGOING_NOTE.search(note) is not None
 
 
 def span_of(data: dict) -> Span | None:

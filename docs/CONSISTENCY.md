@@ -20,7 +20,7 @@ that involves one is reported as possible, never as a contradiction.
 **Ongoing records have an open end.** Today `latest` holds 2026, the year of the data pass, for the
 Islamic Republic, both Koreas and their current leaders and capitals. That is not an end date, so the
 checker reads a record as ongoing if it has `ongoing: true` (schema v0.2 proposal 4) or its note says
-"Ongoing.", and treats its end as open. A ruler starting in 2027 under an ongoing polity is fine.
+"Ongoing." or "Ongoing:" (the Iran and Korea passes write it differently), and treats its end as open. A ruler starting in 2027 under an ongoing polity is fine.
 
 **Year numbering is historical.** There is no year 0: -1 is 1 BCE and the next year is 1 CE. Lengths
 of time are counted that way, so -1 to 1 is one year apart (astronomical numbering would say two).
