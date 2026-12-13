@@ -6,6 +6,21 @@ Every fact in the atlas still needs a source, a confidence label, and a date ran
 
 Recommendations are **yes** (put it in v0.2), **no**, or **defer** (not needed for South Asia 1700–1947; come back later). They are grouped into what we should lock before the South Asia pass, and what can wait.
 
+## Sajjad's marks (2026-12-13)
+
+Sajjad marked the sheet on 13 December 2026, in the History channel, replying "All as suggested" to this list of suggested marks:
+
+- **Yes:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12.
+- **Defer (decide later):** 13, 14.
+- **No:** none.
+
+Two of those suggestions differ from the recommendations written below on 16 November, and his marks follow the suggestions:
+
+- **4, open-ended spans:** marked yes now, not deferred, because reviewers ran into the stand-in 2026 end this week.
+- **12, consulted-source gate:** marked yes, starting with new records, so the roughly 171 Iran rulers that rest only on Wikipedia are not failed at once.
+
+These marks say what v0.2 should hold. They do not change the schema, the validator or any data file; that is separate work.
+
 ## Must have before South Asia
 
 These are the places where v0 already failed us on Iran, and where eighteenth- and nineteenth-century South Asia will fail in the same way, only more often: overlapping claims, nominal Mughal sovereignty, peshwas and residents, and princely states under British paramountcy.
@@ -100,22 +115,22 @@ These matter, but they are not what will block a careful 1700–1947 South Asia 
 
 ## Summary
 
-| No. | Proposal | Recommendation | When |
-|----:|----------|----------------|------|
-| 1 | Separate start and end bounds | yes | before South Asia |
-| 2 | Labels per bound | yes | before South Asia |
-| 3 | Clarify `low`/`high` on date estimates | yes | before South Asia |
-| 4 | Open-ended spans | defer | later |
-| 5 | Unknown bounds | yes | before South Asia |
-| 6 | Alternatives on more labels | yes | before South Asia |
-| 7 | Names and identifiers | yes | before South Asia |
-| 8 | Polity succession | yes | before South Asia |
-| 9 | Categorical governance | yes | before South Asia |
-| 10 | Ruler and capital roles | yes | before South Asia |
-| 11 | Partial control | yes | before South Asia |
-| 12 | Source fields and a consulted-source gate | yes | before South Asia |
-| 13 | Open questions as data | defer | later |
-| 14 | Relative or synchronism dating | defer | later |
+| No. | Proposal | Recommendation | When | Sajjad's mark |
+|----:|----------|----------------|------|---------------|
+| 1 | Separate start and end bounds | yes | before South Asia | yes |
+| 2 | Labels per bound | yes | before South Asia | yes |
+| 3 | Clarify `low`/`high` on date estimates | yes | before South Asia | yes |
+| 4 | Open-ended spans | defer | later | yes |
+| 5 | Unknown bounds | yes | before South Asia | yes |
+| 6 | Alternatives on more labels | yes | before South Asia | yes |
+| 7 | Names and identifiers | yes | before South Asia | yes |
+| 8 | Polity succession | yes | before South Asia | yes |
+| 9 | Categorical governance | yes | before South Asia | yes |
+| 10 | Ruler and capital roles | yes | before South Asia | yes |
+| 11 | Partial control | yes | before South Asia | yes |
+| 12 | Source fields and a consulted-source gate | yes | before South Asia | yes |
+| 13 | Open questions as data | defer | later | defer |
+| 14 | Relative or synchronism dating | defer | later | defer |
 
 No proposal is recommended as a no. If v0.2 needs to be cut down, the ones I would not drop before South Asia are **1, 2, 6, 10, 11 and 12**. Those are the ones that stop us inventing tidy dates, hiding disagreement, or drawing the successor states as if they were modern countries.
 
