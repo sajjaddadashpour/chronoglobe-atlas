@@ -8,16 +8,16 @@ Recommendations are **yes** (put it in v0.2), **no**, or **defer** (not needed f
 
 ## Sajjad's marks (2026-12-13)
 
-Sajjad marked the sheet on 13 December 2026, in the History channel, replying "All as suggested" to this list of suggested marks:
+Sajjad marked the sheet on 13 December 2026, in the History channel, replying "All as suggested" to the suggested marks:
 
 - **Yes:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12.
 - **Defer (decide later):** 13, 14.
 - **No:** none.
 
-Two of those suggestions differ from the recommendations written below on 16 November, and his marks follow the suggestions:
+Two of the suggestions he accepted read differently from the recommendations written below on 16 November:
 
-- **4, open-ended spans:** marked yes now, not deferred, because reviewers ran into the stand-in 2026 end this week.
-- **12, consulted-source gate:** marked yes, starting with new records, so the roughly 171 Iran rulers that rest only on Wikipedia are not failed at once.
+- **4, open-ended spans:** marked yes now, not deferred. The suggestion called it a close call, leaning yes because reviewers ran into the stand-in 2026 end in the week of 13 December 2026.
+- **12, source fields and a consulted-source gate:** yes, as recommended, with the gate applied to new records first.
 
 These marks say what v0.2 should hold. They do not change the schema, the validator or any data file; that is separate work.
 
