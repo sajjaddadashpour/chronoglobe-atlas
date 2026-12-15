@@ -1,0 +1,13 @@
+id: gwalior
+name: Gwalior State
+kind: state
+earliest: 1726
+latest: 1948
+sources:
+- ig1908-vol12
+- goi-1950-white-paper-indian-states
+confidence: estimate
+low: 1726
+high: 1948
+method: "low and high are the outer year bounds of the span (earliest start, latest end), read in the cited sources; per-bound readings are in note."
+note: "Sindhia (Shinde) house. Start: 1726 [estimate; ig1908-vol12 p. 421]. The Gazetteer names Ranoji Sindhia as founder of the Gwalior house: in 1726 the Peshwa authorized him, with Malhar Rao Holkar and the Ponwar, to collect chauth and sardeshmukhi in Malwa, and he fixed his head-quarters at Ujjain. Dating the state from that grant is a convention, so the start is an estimate. Under the 1782 Treaty of Salbai the British recognized Sindhia 'as an independent chief and not as a vassal of the Peshwa' (p. 422). The seat moved to Lashkar, beside Gwalior fort, where Daulat Rao Sindhia pitched his camp in 1810 (Gwalior City entry, p. 437ff). End: 1948 [attested; goi-1950-white-paper-indian-states pp. 50-51]. A conference of Central India rulers in Delhi on 20-22 April 1948 agreed to form the United State of Gwalior, Indore and Malwa (Madhya Bharat), with the ruler of Gwalior as its first Rajpramukh. The Union's inauguration date was not read in this pass. Old dataset began 1761; no consulted source gives that year as a start (1761 is Panipat, after which Mahadji Sindhia succeeded). Record label estimate is the weaker of the start (estimate) and end (attested). Capitals and rulers are not in this pass. Evidence: scholarly-or-primary (a 1908 official reference and a 1950 official report)."

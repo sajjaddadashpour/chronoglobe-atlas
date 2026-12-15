@@ -1,0 +1,13 @@
+id: indore
+name: Indore State
+kind: state
+earliest: 1728
+latest: 1948
+sources:
+- ig1908-vol13
+- goi-1950-white-paper-indian-states
+confidence: estimate
+low: 1728
+high: 1948
+method: "low and high are the outer year bounds of the span (earliest start, latest end), read in the cited sources; per-bound readings are in note."
+note: "Holkar house. Start: 1728 [estimate; ig1908-vol13 p. 335]. The Gazetteer has Malhar Rao Holkar, founder of the house, enter the Peshwa's service in 1724 and receive a grant of 12 districts in Malwa in 1728, raised to 82 in 1731. Maheshwar remained the practical capital until 1818; Indore, acquired in 1733, became the real administrative capital only after the Treaty of Mandasor. Dating the state from the 1728 grant is a convention, so the start is an estimate. End: 1948 [attested; goi-1950-white-paper-indian-states pp. 50-51]. The Delhi conference of 20-22 April 1948 agreed to form Madhya Bharat, with the ruler of Indore as senior Up-Rajpramukh. The Union's inauguration date was not read in this pass. Record label estimate is the weaker of the start (estimate) and end (attested). Capitals and rulers are not in this pass. Evidence: scholarly-or-primary (a 1908 official reference and a 1950 official report)."
