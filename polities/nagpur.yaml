@@ -1,0 +1,29 @@
+id: nagpur
+name: Nagpur State (Bhonsla Rajas)
+kind: state
+earliest: 1739
+latest: 1854
+sources:
+- ig1908-vol18
+- ig1908-vol04
+confidence: contested
+alternatives:
+- value: "start 1739-1743: Raghuji Bhonsla called in after Chand Sultan's death (1739); real power passed to the Marathas after his second intervention (1743)"
+  low: 1739
+  high: 1743
+  sources:
+  - ig1908-vol18
+  note: "Nagpur District, History, p. 306. Reading labelled estimate: no founding act; the state is often dated from 1739."
+- value: "end 1853: Raghuji III died without heirs and his territories were declared to have lapsed"
+  low: 1853
+  high: 1853
+  sources:
+  - ig1908-vol18
+  note: Nagpur District, History, p. 308.
+- value: "end 1854: 'Nagpur lapsed in 1854, on the death of its Raja without heirs'"
+  low: 1854
+  high: 1854
+  sources:
+  - ig1908-vol04
+  note: "vol. 4, p. 13; also p. 29 (districts 'which had lapsed on the death of the Raja of Nagpur in 1854')."
+note: "Bhonsla Rajas of Nagpur. Start: 1739 to 1743 [estimate; ig1908-vol18 p. 306]. Raghuji Bhonsla, who governed Berar for the Peshwa, was called into a Gond succession dispute after Chand Sultan's death in 1739 and restored Chand Sultan's sons; in 1743 he intervened again, and the Gond Raja Burhan Shah kept only the outward insignia while 'all real power passed to the Marathas'. There is no founding act, so the start is an estimate between the two interventions. End: 1853 or 1854 [contested; ig1908-vol18 p. 308, ig1908-vol04 pp. 13, 29]. Raghuji III died without heirs in 1853; the District article says his territories 'were then declared to have lapsed', while the Gazetteer's own administrative volume dates the lapse to 1854. Both readings are kept. Nagpur was run by a Commissioner until the Central Provinces were formed in 1861. Between 1818 and 1830 the territories were administered by the British Resident during Raghuji III's minority (p. 308); the polity is not split there. Record label contested is the weaker of the start (estimate) and end (contested). Evidence: scholarly-or-primary (a 1908-1909 official reference)."
