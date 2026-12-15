@@ -61,6 +61,6 @@ Six capital records, all from the same Gazetteer volumes (plus the White Paper f
 | `gwalior-capital-lashkar` | 1810-1948 | attested |
 | `indore-capital-maheshwar` | 1728-1818 | estimate (Maheshwar held before 1731, no year given) |
 | `indore-capital-indore` | 1818-1948 | attested |
-| `nagpur-capital-nagpur` | 1743-1853 | estimate (no year for the move) |
+| `nagpur-capital-nagpur` | 1739-1854 | estimate (no year for the move; bounds follow the polity) |
 
 Left out for want of a year: Patan and then Baroda town as Gaikwar capitals, and Jaswant Rao Holkar's head-quarters at Rampura and Bhanpura (mentioned in the Maheshwar note).
