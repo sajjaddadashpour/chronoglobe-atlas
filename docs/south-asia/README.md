@@ -9,11 +9,11 @@ First South Asian polities in the atlas: Baroda, Gwalior, Indore and Nagpur. Pol
 | `baroda` | 1721-1949 | estimate | `ig1908-vol07`, `goi-1950-white-paper-indian-states` |
 | `gwalior` | 1726-1948 | estimate | `ig1908-vol12`, `goi-1950-white-paper-indian-states` |
 | `indore` | 1728-1948 | estimate | `ig1908-vol13`, `goi-1950-white-paper-indian-states` |
-| `nagpur` | 1743-1853 | attested | `ig1908-vol18` |
+| `nagpur` | 1739-1854 | contested | `ig1908-vol18`, `ig1908-vol04` |
 
 ## Sources, and how they were read
 
-Both sources are free and rights-clear. Each was read as full OCR text from the Internet Archive scan, not from a snippet or a summary. Where one scan's OCR was garbled (the Digital Library of India copy of vol. 7 drops letters in the Baroda history), a cleaner scan of the same edition was used, and the source record names that scan.
+Both sources are free and rights-clear. Page numbers are the printed pages, checked against the Digital South Asia Library's page index for the Gazetteer (its search returns volume and page for each passage). Each was read as full OCR text from the Internet Archive scan, not from a snippet or a summary. Where one scan's OCR was garbled (the Digital Library of India copy of vol. 7 drops letters in the Baroda history), a cleaner scan of the same edition was used, and the source record names that scan.
 
 - **The Imperial Gazetteer of India, new edition (Oxford: Clarendon Press, 1908-1909).** Public domain. One source record per volume (`ig1908-volNN`), because each volume is a separate book with its own pages. Tier `reference`. It is a British official work: good for 1900s administration and for the dates the Government of India accepted, but not independent testimony for 18th-century Maratha events. A later scholarly history (Gordon 1993, Ramusack 2003) should be cross-checked when one can be read without a paid licence.
 - **White Paper on Indian States (Government of India, Ministry of States, 1950).** Tier `primary (official statement)`. Used only for end dates: the ministry that ran the integration reporting when agreements were signed and handovers made.
@@ -32,7 +32,7 @@ The same as the Iran and Korea passes (`docs/iran/README.md`, `docs/korea/README
 Old data: `sajjaddadashpour/chronoglobe` `data/polities.json` at main `823d77e`.
 
 - `in-gwalior` began in 1761. The Gazetteer dates the Gwalior house from Ranoji Sindhia's 1726 Malwa grant, and gives 1761 only as Panipat, after which Mahadji succeeded. `gwalior` now starts in 1726.
-- `in-baroda` (1721-1949), `in-indore` (1728-1948) and `in-nagpur` (1743-1853) keep their spans, which now carry sources.
+- `in-baroda` (1721-1949) and `in-indore` (1728-1948) keep their spans, which now carry sources. `in-nagpur` (1743-1853) widens to 1739-1854: the start lies between Raghuji Bhonsla's two interventions (1739, 1743), and the Gazetteer dates the lapse to 1853 in the Nagpur District article and to 1854 in vol. 4.
 - The old records had a single capital for the whole span (Baroda 1721-1949, Gwalior 1761-1948, Indore 1728-1948). The Gazetteer gives moves for all three: Songarh until 1766 and then Patan for the Gaikwars (the later move to Baroda town is still to be dated from a source); Ujjain, then Lashkar from 1810 for Sindhia; Maheshwar until 1818, then Indore for Holkar. These go into the capitals batch, with dates only where a source gives them.
 
 ## Old chronoglobe id to atlas id
@@ -47,7 +47,7 @@ Old data: `sajjaddadashpour/chronoglobe` `data/polities.json` at main `823d77e`.
 ## Open questions
 
 - The inauguration date of Madhya Bharat was not read; the end year 1948 rests on the April 1948 agreement.
-- The date of the formal annexation of Nagpur was not read in a second source. The Gazetteer puts Raghuji III's death and the lapse in 1853.
+- The Gazetteer gives 1853 (vol. 18, Nagpur District) and 1854 (vol. 4) for the lapse of Nagpur; a later scholarly history should settle which is the formal date.
 - Nagpur under the British Resident (1818-1830) is not split out.
 
 ## Batch 2: capitals of the Maratha successor states
