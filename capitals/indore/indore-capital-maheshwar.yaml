@@ -1,0 +1,12 @@
+id: indore-capital-maheshwar
+polity: indore
+place: Maheshwar
+earliest: 1728
+latest: 1818
+sources:
+- ig1908-vol13
+confidence: estimate
+low: 1728
+high: 1818
+method: "low is the polity's start (Malhar Rao held Maheshwar before the 1731 enlargement of his Malwa grant; no separate year is given); high is 1818, the Treaty of Mandasor, after which Indore became the capital."
+note: "Gazetteer, Indore State (p. 335): Maheshwar 'practically remained the capital of the Holkar dominions until 1818'. The same volume (Indore City, p. 349) says Jaswant Rao Holkar always made Rampura and Bhanpura his administrative head-quarters; no years are given for that, so it is kept here and not as a separate record. Evidence: scholarly-or-primary."

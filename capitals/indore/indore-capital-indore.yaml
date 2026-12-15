@@ -1,0 +1,10 @@
+id: indore-capital-indore
+polity: indore
+place: Indore
+earliest: 1818
+latest: 1948
+sources:
+- ig1908-vol13
+- goi-1950-white-paper-indian-states
+confidence: attested
+note: "Gazetteer: Indore, acquired in 1733, became the real administrative capital only after the Treaty of Mandasor (Indore State, p. 335), which Holkar signed in January 1818 (p. 337); 'it was not till after the Treaty of Mandasor (1818) that Indore became the capital of the State in fact as well as in name' (Indore City, p. 349). End is the polity's end (goi-1950-white-paper-indian-states pp. 50-51). Evidence: scholarly-or-primary."

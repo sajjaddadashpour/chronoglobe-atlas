@@ -1,0 +1,12 @@
+id: nagpur-capital-nagpur
+polity: nagpur
+place: Nagpur
+earliest: 1743
+latest: 1853
+sources:
+- ig1908-vol18
+confidence: estimate
+low: 1743
+high: 1853
+method: "low and high are the polity's bounds; the Gazetteer says Nagpur became the Bhonsla head-quarters without giving a year."
+note: "Gazetteer, Nagpur City entry (p. 316f): founded early in the 18th century by the Gond Raja Bakht Buland, it 'subsequently became the head-quarters of the Bhonsla Rajas'. The District history (pp. 306-308) has Nagpur sacked and burnt in 1765 and the British Resident at the Nagpur court from 1799. Evidence: scholarly-or-primary."

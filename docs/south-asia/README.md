@@ -49,3 +49,18 @@ Old data: `sajjaddadashpour/chronoglobe` `data/polities.json` at main `823d77e`.
 - The inauguration date of Madhya Bharat was not read; the end year 1948 rests on the April 1948 agreement.
 - The date of the formal annexation of Nagpur was not read in a second source. The Gazetteer puts Raghuji III's death and the lapse in 1853.
 - Nagpur under the British Resident (1818-1830) is not split out.
+
+## Batch 2: capitals of the Maratha successor states
+
+Six capital records, all from the same Gazetteer volumes (plus the White Paper for end years). Ids follow `<polity>-capital-<place>`.
+
+| id | span | label |
+|---|---|---|
+| `baroda-capital-songarh` | 1721-1766 | contested (the Gazetteer gives both 1766 and "shortly after" 1761 for the move to Patan) |
+| `gwalior-capital-ujjain` | 1726-1810 | estimate (no year for the move to Ujjain) |
+| `gwalior-capital-lashkar` | 1810-1948 | attested |
+| `indore-capital-maheshwar` | 1728-1818 | estimate (Maheshwar held before 1731, no year given) |
+| `indore-capital-indore` | 1818-1948 | attested |
+| `nagpur-capital-nagpur` | 1743-1853 | estimate (no year for the move) |
+
+Left out for want of a year: Patan and then Baroda town as Gaikwar capitals, and Jaswant Rao Holkar's head-quarters at Rampura and Bhanpura (mentioned in the Maheshwar note).
