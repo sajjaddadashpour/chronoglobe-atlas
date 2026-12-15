@@ -1,0 +1,12 @@
+id: gwalior-capital-ujjain
+polity: gwalior
+place: Ujjain
+earliest: 1726
+latest: 1810
+sources:
+- ig1908-vol12
+confidence: estimate
+low: 1726
+high: 1810
+method: "low is the polity's start (the 1726 Malwa grant, after which Ranoji fixed his head-quarters at Ujjain; the Gazetteer gives no separate year for the move); high is 1810, when Daulat Rao Sindhia's camp was pitched at Lashkar."
+note: "Gazetteer: Ranoji Sindhia 'fixed his head-quarters at the ancient city of Ujjain, which ultimately became the capital of the Sindhia dominions' (Gwalior State, p. 421); Ujjain is 'the former capital' in the 1901 census figures (p. 427). Under the 1782 Treaty of Salbai Sindhia was to withdraw to Ujjain (p. 422). Evidence: scholarly-or-primary."

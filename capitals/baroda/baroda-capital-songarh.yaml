@@ -1,0 +1,22 @@
+id: baroda-capital-songarh
+polity: baroda
+place: Songarh
+earliest: 1721
+latest: 1766
+sources:
+- ig1908-vol07
+confidence: contested
+alternatives:
+- value: "end 1766: Songarh 'continued to be their head-quarters till 1766'"
+  low: 1766
+  high: 1766
+  sources:
+  - ig1908-vol07
+  note: Baroda State, History, p. 32.
+- value: "end shortly after Panipat (1761): Damaji 'transferred his capital from Songarh to Patan'"
+  low: 1761
+  high: 1766
+  sources:
+  - ig1908-vol07
+  note: "Baroda State, History, p. 34. No exact year given."
+note: "Pilaji Gaikwar moved to Songarh after internal dissensions and raided Gujarat from there; the Gazetteer calls it the cradle of the Gaikwar house (p. 32). The same article gives two end readings, kept as alternatives. The later moves (to Patan, then to Baroda town) are not recorded here because no year for them was read. Evidence: scholarly-or-primary."
