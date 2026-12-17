@@ -3,8 +3,11 @@ name: Humban-nikaš II (Ummanigaš)
 title: king at Madaktu (Assyrian appointee)
 polity: elam
 earliest: -653
-latest: -539
+latest: -648
 sources:
 - eir-elam-i
-confidence: attested
-note: "Reign as given: from 653 BCE. Start 653 BCE; end unknown. End year unknown; latest is the polity end bound (539 BCE), not a reign date. Installed by Ashurbanipal after 653; end not dated in source. Evidence: scholarly-or-primary."
+confidence: estimate
+low: -653
+high: -648
+method: "Vallat gives no reign years. Bounds from the article's sequence: installed at Madaktu after the battle of the Ulaï (653 BCE); his throne was then taken by Tammaritu, who was driven out by Indabigaš, whom Humban-haltaš III killed in 648 BCE. So the reign falls inside 653 to 648 BCE."
+note: "Reign as given: no years in the source; installed after the battle of the Ulaï, 653 BCE. Start 653 BCE; end before 648 BCE. Gardening check 2026-12-17: the earlier end of 539 BCE was the polity end bound, not a reign date, and the label attested sat above what the source gives; both corrected from Vallat's sequence. Evidence: scholarly-or-primary."
