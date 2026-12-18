@@ -229,6 +229,50 @@ def cross_check(documents: list[LoadedDocument]) -> list[Issue]:
             )
         )
     issues.extend(_border_keys(documents))
+    issues.extend(_phase_next_rules(documents, source_ids))
+    return issues
+
+
+def _phase_next_rules(documents: list[LoadedDocument], source_ids: set[str]) -> list[Issue]:
+    """Optional next links on a phase: each must name another phase, cite
+    sources, keep earliest <= latest, and not end before this phase begins."""
+    phase_ids = _ids_of(documents, "phase")
+    issues: list[Issue] = []
+    for doc in documents:
+        if doc.kind != "phase":
+            continue
+        links = doc.document.get("next")
+        if not isinstance(links, list):
+            continue
+        own_id = doc.document.get("id")
+        own_earliest = doc.document.get("earliest")
+        for index, link in enumerate(links):
+            if not isinstance(link, dict):
+                continue
+            label = f"next {index}"
+            target = link.get("phase")
+            if isinstance(target, str):
+                if target == own_id:
+                    issues.append(Issue(doc.path, f"{label} must not point at the phase itself"))
+                elif target not in phase_ids:
+                    issues.append(Issue(doc.path, f"{label} {target!r} does not resolve to a phase"))
+            issues.extend(
+                _unknown_sources(
+                    doc.path,
+                    link.get("sources"),
+                    source_ids,
+                    f"{label} must cite at least one source id that resolves in sources/",
+                    f"{label} cites source ids that are not in sources/",
+                )
+            )
+            earliest = link.get("earliest")
+            latest = link.get("latest")
+            if _is_int(earliest) and _is_int(latest) and earliest > latest:
+                issues.append(Issue(doc.path, f"{label} earliest must be <= latest"))
+            if _is_int(latest) and _is_int(own_earliest) and latest < own_earliest:
+                issues.append(
+                    Issue(doc.path, f"{label} change ends before this phase begins ({own_earliest})")
+                )
     return issues
 
 

@@ -1123,3 +1123,57 @@ def _fresh_border(root: Path, ring: str, *, geometry: bool = True) -> None:
             "fresh_source: src-fixture-sketch\n" + geometry_block
         ),
     )
+
+
+def _next_link(target: str = "fixture-tradition-a-later", earliest: int = 18, latest: int = 22, source: str = "src-fixture") -> str:
+    return (
+        f"next:\n  - phase: {target}\n    change: replaced\n    earliest: {earliest}\n    latest: {latest}\n"
+        f"    sources:\n      - {source}\n    confidence: estimate\n"
+    )
+
+
+def test_phase_next_link_is_accepted(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, extra=_next_link())
+    _phase(tmp_path, "fixture-tradition-a-later", earliest=20, latest=30)
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_phase_next_must_resolve(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, extra=_next_link(target="missing-phase"))
+    report = validate_root(tmp_path)
+    assert any("'missing-phase' does not resolve to a phase" in issue.message for issue in report.issues)
+
+
+def test_phase_next_not_self(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, extra=_next_link(target="fixture-tradition-a-phase"))
+    report = validate_root(tmp_path)
+    assert any("must not point at the phase itself" in issue.message for issue in report.issues)
+
+
+def test_phase_next_sources_must_resolve(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, extra=_next_link(source="src-missing"))
+    _phase(tmp_path, "fixture-tradition-a-later", earliest=20, latest=30)
+    report = validate_root(tmp_path)
+    assert any("next 0 cites source ids" in issue.message for issue in report.issues)
+
+
+def test_phase_next_span_and_order(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, extra=_next_link(earliest=9, latest=5))
+    _phase(tmp_path, "fixture-tradition-a-later", earliest=20, latest=30)
+    messages = _text(validate_root(tmp_path))
+    assert "next 0 earliest must be <= latest" in messages
+    assert "change ends before this phase begins" in messages
+
+
+def test_phase_next_change_kind_is_closed(tmp_path: Path):
+    _tradition(tmp_path)
+    _phase(tmp_path, extra=_next_link().replace("change: replaced", "change: vanished"))
+    _phase(tmp_path, "fixture-tradition-a-later", earliest=20, latest=30)
+    report = validate_root(tmp_path)
+    assert report.issues, "an unknown change kind should fail the schema"
