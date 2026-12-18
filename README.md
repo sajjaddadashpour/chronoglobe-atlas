@@ -11,6 +11,7 @@ The open, sourced data behind [chronoglobe.si](https://chronoglobe.si): polities
 - Estimates come with a low value, a high value and a method. Disagreements are kept and shown, not hidden.
 - Every fact has a permanent ID and a versioned link (`docs/CITING.md`), and every release gets a DOI.
 - `historical-basemaps-gpl` borders live only under `borders/gpl/`. Borders under `borders/ccby/` are freshly drawn and do not derive from GPL shapes.
+- A contact under `contacts/` (a trade route, migration, diaspora, embassy or pilgrimage) links two different places, each with its own label and optional `polity_id`, and has its own dates, sources and label. A contact's years must overlap any polity it names.
 - Hand-edited YAML must quote `yes`, `no`, `on`, `off`, `y`, and `n`. Unquoted, YAML 1.1 would turn them into booleans.
 
 ## Layout
@@ -22,6 +23,7 @@ capitals/    capitals by date
 borders/     gpl/ = inherited historical-basemaps shapes (GPL-3.0); ccby/ = freshly drawn (CC-BY-4.0)
 layers/      population, GDP, climate, governance values with ranges and methods
 ideas/       tradition identities; ideas/phases/ (dated place-and-phase records); ideas/edges/ (typed influence)
+contacts/    dated trade routes, migrations, diasporas, embassies and pilgrimages between two places
 examples/    illustrations of the schemas, marked example: true, not historical claims
 schema/      JSON Schemas (draft 2020-12)
 verify/      validator, tests, and the bundle builder

@@ -1123,3 +1123,76 @@ def _fresh_border(root: Path, ring: str, *, geometry: bool = True) -> None:
             "fresh_source: src-fixture-sketch\n" + geometry_block
         ),
     )
+
+
+def _contact(root: Path, body: str, name: str = "fixture-contact") -> None:
+    _write(root, f"contacts/{name}.yaml", f"id: {name}\n" + body)
+
+
+CONTACT_BODY = (
+    "kind: trade-route\n"
+    "from:\n  region: Fixture Coast\n  polity_id: fixture-polity\n  confidence: legendary\n"
+    "to:\n  coordinates: [10.0, 20.0]\n  confidence: legendary\n"
+    "earliest: 1\nlatest: 1\n"
+    "sources:\n  - src-fixture\nconfidence: legendary\n"
+    'note: "Fixture. Not a historical claim."\n'
+)
+
+
+def test_contact_is_accepted(tmp_path: Path):
+    _polity(tmp_path)
+    _contact(tmp_path, CONTACT_BODY)
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+    assert {doc.path: doc.kind for doc in report.documents}["contacts/fixture-contact.yaml"] == "contact"
+
+
+def test_contact_latest_unknown_is_accepted_and_goes_in_one_century(tmp_path: Path):
+    _polity(tmp_path)
+    _contact(tmp_path, CONTACT_BODY.replace("latest: 1\n", "latest_unknown: true\n"))
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+    bundle = build_bundle(tmp_path)
+    assert [path for path in bundle.files if path.startswith("contacts/")] == ["contacts/c0.json"]
+
+
+def test_contact_needs_latest_or_latest_unknown(tmp_path: Path):
+    _polity(tmp_path)
+    _contact(tmp_path, CONTACT_BODY.replace("latest: 1\n", ""))
+    assert "'latest' is a required property" in _text(validate_root(tmp_path))
+    _contact(tmp_path, CONTACT_BODY.replace("latest: 1\n", "latest: 1\nlatest_unknown: true\n"))
+    assert "latest_unknown cannot be set together with latest" in _text(validate_root(tmp_path))
+
+
+def test_contact_kind_is_closed(tmp_path: Path):
+    _polity(tmp_path)
+    _contact(tmp_path, CONTACT_BODY.replace("kind: trade-route", "kind: influence"))
+    assert "is not one of" in _text(validate_root(tmp_path))
+
+
+def test_contact_polity_must_resolve_and_overlap(tmp_path: Path):
+    _polity(tmp_path, earliest=1, latest=1)
+    _contact(tmp_path, CONTACT_BODY.replace("polity_id: fixture-polity", "polity_id: nowhere-polity"))
+    assert "from polity_id 'nowhere-polity' does not resolve" in _text(validate_root(tmp_path))
+    _contact(tmp_path, CONTACT_BODY.replace("earliest: 1\nlatest: 1", "earliest: 5\nlatest: 9"))
+    assert "does not overlap the contact's years" in _text(validate_root(tmp_path))
+
+
+def test_contact_ends_must_differ_and_be_on_the_globe(tmp_path: Path):
+    _polity(tmp_path)
+    same = CONTACT_BODY.replace(
+        "to:\n  coordinates: [10.0, 20.0]\n",
+        "to:\n  region: Fixture Coast\n  polity_id: fixture-polity\n",
+    )
+    _contact(tmp_path, same)
+    assert "from and to must be different places" in _text(validate_root(tmp_path))
+    _contact(tmp_path, CONTACT_BODY.replace("[10.0, 20.0]", "[200.0, 20.0]"))
+    assert "to longitude must be between -180 and 180" in _text(validate_root(tmp_path))
+
+
+def test_contact_sources_must_resolve(tmp_path: Path):
+    _polity(tmp_path)
+    _contact(tmp_path, CONTACT_BODY.replace("  - src-fixture\n", "  - src-missing\n"))
+    assert "contact 'fixture-contact' cites source ids that are not in sources/" in _text(
+        validate_root(tmp_path)
+    )

@@ -258,6 +258,7 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
                 "capital": "capitals",
                 "phase": "ideas/phases",
                 "influence": "ideas/edges",
+                "contact": "contacts",
             }[doc.kind]
             relative = f"{folder}/{filename}"
             layer = folder
@@ -272,12 +273,12 @@ def _placements(doc: LoadedDocument, version: str) -> list[tuple[str, dict]]:
 def _span_years(doc: LoadedDocument) -> tuple[object, object]:
     """Return the inclusive year bounds used to place a record in century files.
 
-    Phase records and influence edges use their own earliest and latest.
+    Phase records, influence edges and contacts use their own earliest and latest.
     A tradition identity is not century-sliced; see _placements.
-    When a phase has latest_unknown, only the century of earliest is used;
+    When a phase or contact has latest_unknown, only the century of earliest is used;
     the unknown end is not projected into later centuries and is not invented.
     """
-    if doc.kind == "phase" and doc.document.get("latest_unknown") is True:
+    if doc.kind in {"phase", "contact"} and doc.document.get("latest_unknown") is True:
         earliest = doc.document.get("earliest")
         return earliest, earliest
     return doc.document.get("earliest"), doc.document.get("latest")
