@@ -1,0 +1,25 @@
+id: korean-banchinyeong-sajok
+tradition: korean-chinyeong-rite
+place:
+  region: Joseon (Korean peninsula), some scholar-official families
+  confidence: scholarly-consensus
+earliest: 1545
+latest_unknown: true
+polity_id: joseon
+evidence_type: later-account
+sources:
+- ekc-e0058431-chinyeong
+- ekc-e0079684-banchinyeong
+- ekc-e0063911-honin
+- ekc-e0011832-namgwi-yeoga
+confidence: contested
+alternatives:
+- value: "Begun among some scholar-officials from the sixteenth century and spread to ordinary people around the eighteenth century (E0063911, an estimate)."
+  sources:
+  - ekc-e0063911-honin
+- value: "Devised in Myeongjong's reign; it did not spread widely because the bride's-home residence made it hard to carry out, and by the eighteenth century it gave way to the same-day-meeting wedding (E0058431, E0079684, E0011832)."
+  sources:
+  - ekc-e0058431-chinyeong
+  - ekc-e0079684-banchinyeong
+  - ekc-e0011832-namgwi-yeoga
+note: "Half-chinyeong: wedding at the bride's home, then the bride visits the groom's parents the next day or third day (명일현구고례). Start 1545 is the low bound of Myeongjong's reign (1545-1567), when E0058431 says it was devised. E0079684 says earlier studies were wrong to name 서경덕 and 조식 as its originators. The end is not known, and how far it spread is contested."
