@@ -1,0 +1,33 @@
+id: islam-among-iranians
+kind: religion
+name: "Islam among Iranians: the conversion of the people of Persia and the eastern Iranian lands"
+earliest_attested: 651
+earliest_attested_confidence: estimate
+earliest_attested_low: 651
+earliest_attested_high: 750
+evidence_type: later-account
+own_origin_account:
+  text: "No account by Iranian converts of how they or their families came to Islam was opened. The sources read here rely on later Arabic and Persian histories and geographies (among them Ṭabarī, Balāḏorī, Naršaḵī, Moqaddasī and Bīrūnī) and on Sufi texts; none of those was opened."
+  cite: "List of primary sources in Encyclopaedia Iranica, CONVERSION ii"
+  sources:
+  - eir-conversion-ii-iranians-to-islam
+  confidence: traditional
+outside_account:
+  text: "Conversion was gradual. After the Arab conquest of the Sasanian empire (most urban centres by 651, but not the Caspian provinces or Transoxania), conversion among Persians was limited until the end of the Umayyad period in 750. Some soldiers converted after defeat, and landholding nobles converted partly to keep their standing; coercion was rare. By about 950, when Muslim regional dynasties ruled the east, 80 percent or more of Iranians may have been Muslim, an estimate based on Bulliet's study of conversions in biographical dictionaries, which mainly reflects full, formal conversion in towns. Rural areas and some regions differed: Fārs kept a large Zoroastrian population, with mass conversions there in the late tenth century, and some Zoroastrians left for India, the forebears of the Parsis."
+  sources:
+  - eir-conversion-ii-iranians-to-islam
+  - eir-iran-ii-2-islamic-period
+  - eir-iran-ix-2-1-advent-of-islam
+  confidence: scholarly-consensus
+afterlife_punishment:
+  value: not-coded
+sources:
+- eir-conversion-ii-iranians-to-islam
+- eir-iran-ii-2-islamic-period
+- eir-iran-ix-2-1-advent-of-islam
+confidence: estimate
+open_questions:
+- "Bulliet's curve (Conversion to Islam in the Medieval Period, 1979) was not opened; the 80 percent figure is known here only as reported by Daniel and Algar. Daniel says it holds for full, formal conversions in towns and calls all such observations tentative."
+- "Yarshater says Islam was dominant in Persia by the ninth century; Daniel and Algar give about 950 for 80 percent or more. These may measure different things (dominance versus share of the population)."
+- "What counted as conversion is itself unclear (Daniel); nominal and full adherence are not separated in these records."
+note: "A religion node scoped to Iranians, for the belief-persistence pilot (Iran and Korea, 500-1900). It records Islam's spread among Iranians as a process, not as the conquest. earliest_attested is the conquest of most urban centres (651), used only as the low bound for checks; the sources give no dated first conversion. That bound is a political date and must not be read as the start of conversion. Islam as a whole is not described here."

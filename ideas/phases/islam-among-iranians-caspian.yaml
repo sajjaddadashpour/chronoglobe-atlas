@@ -1,0 +1,13 @@
+id: islam-among-iranians-caspian
+tradition: islam-among-iranians
+place:
+  region: Deylam and the Caspian provinces
+  confidence: scholarly-consensus
+earliest: 864
+latest_unknown: true
+evidence_type: later-account
+sources:
+- eir-conversion-ii-iranians-to-islam
+- eir-iran-ii-2-islamic-period
+confidence: estimate
+note: "Yarshater: the Caspian provinces were not under Arab rule by 651. Daniel: from 864 onward several ʿAlids, including Ḥasan b. Zayd, were active in Deylam and the Caspian provinces, where conversion came late. Start 864 is the dated event in the source, not a measured start of conversion. Only Daniel gives the date."

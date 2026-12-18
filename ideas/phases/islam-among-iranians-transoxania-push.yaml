@@ -1,0 +1,14 @@
+id: islam-among-iranians-transoxania-push
+tradition: islam-among-iranians
+place:
+  region: Transoxania
+  confidence: scholarly-consensus
+earliest: 706
+latest: 728
+polity_id: umayyad
+evidence_type: later-account
+sources:
+- eir-conversion-ii-iranians-to-islam
+- eir-iran-ix-2-1-advent-of-islam
+confidence: scholarly-consensus
+note: "Daniel: no systematic effort at widespread conversion among Persians appears before the conquest of Transoxania (about 706-712), and later Umayyad officials, notably Ašras b. ʿAbd-Allāh in 728, encouraged the conversion of the Transoxanians. Algar: the campaign of Qoṭayba b. Moslem in Transoxania was the main exception to the rarity of coerced conversion. The span runs from the start of the conquest to Ašras's governorship, the dated events in the sources; it is not the span of conversion in the region."
