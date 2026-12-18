@@ -9,6 +9,7 @@ The open, sourced data behind [chronoglobe.si](https://chronoglobe.si): polities
 - Every date has an earliest and a latest bound. Negative years are BCE. A tradition identity uses `earliest_attested` (kept separate from any `traditional_founding`). Each place-and-phase record under `ideas/phases/` has its own `earliest` and either a `latest` year or `latest_unknown: true` when the end is not known.
 - Every fact carries one label: `attested`, `scholarly-consensus`, `estimate`, `reconstructed`, `contested`, or `legendary`.
 - Estimates come with a low value, a high value and a method. Disagreements are kept and shown, not hidden.
+- A layer value may carry an optional place key: `coordinates` as `[lon, lat]`, plus `grid_cell_degrees` when the value comes from a gridded dataset and the point is the cell's centre.
 - Every fact has a permanent ID and a versioned link (`docs/CITING.md`), and every release gets a DOI.
 - `historical-basemaps-gpl` borders live only under `borders/gpl/`. Borders under `borders/ccby/` are freshly drawn and do not derive from GPL shapes.
 - Hand-edited YAML must quote `yes`, `no`, `on`, `off`, `y`, and `n`. Unquoted, YAML 1.1 would turn them into booleans.
