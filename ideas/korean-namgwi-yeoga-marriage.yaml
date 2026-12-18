@@ -1,0 +1,38 @@
+id: korean-namgwi-yeoga-marriage
+kind: pattern
+name: "Groom goes to the bride's home (namgwi yeoga, 男歸女家): wedding and early married life at the bride's family, Korea"
+self_name:
+  text: "남귀여가 (男歸女家)"
+  lang: Korean
+  script: Hangul and Hanja
+  source: ekc-e0011832-namgwi-yeoga
+earliest_attested: 918
+earliest_attested_confidence: estimate
+earliest_attested_low: 918
+earliest_attested_high: 1392
+evidence_type: later-account
+own_origin_account:
+  text: "No origin story told by those who kept the custom was opened. The nearest account in their own terms: in 1554 the Office of the Inspector-General (사헌부) argued against imposing the Chinese rite because in Korea the husband goes to the wife's house (부귀부가, 夫歸婦家), unlike China. This is a statement that the custom is native, not a story of how it began."
+  cite: "사헌부 statement of 1554, as quoted in Encyclopedia of Korean Culture E0063911 (the Sillok entry itself was not opened)"
+  sources:
+  - ekc-e0063911-honin
+  confidence: traditional
+outside_account:
+  text: "The custom is described as practised since the Goryeo period, tied to equal inheritance between sons and daughters and to protected appointment (음서). Its origin is presumed, not shown, to lie in Goguryeo's seook-je (婿屋制), in which the groom lived at the bride's family. Joseon's Neo-Confucian officials pressed for Zhu Xi's chinyeong instead, but ordinary weddings kept the bride's-home pattern into late Joseon, with the families' meeting moved to the wedding day (신속례) from the mid-sixteenth century; in the eighteenth century it began to become usual for the bride to move to the husband's family within one or two years."
+  sources:
+  - ekc-e0011832-namgwi-yeoga
+  - ekc-e0058431-chinyeong
+  - ekc-e0063911-honin
+  confidence: scholarly-consensus
+afterlife_punishment:
+  value: not-coded
+sources:
+- ekc-e0011832-namgwi-yeoga
+- ekc-e0058431-chinyeong
+- ekc-e0079684-banchinyeong
+- ekc-e0063911-honin
+confidence: estimate
+open_questions:
+- "No primary text was opened. The 1554 사헌부 statement and Goryeo-period evidence (for example property-division records, 분재기) should be read at source before any label is raised."
+- "The Goguryeo seook-je origin is a presumption in E0011832; no source opened dates a continuous line from Goguryeo to Goryeo."
+note: "A custom (pattern) node for the belief-persistence pilot (Iran and Korea, 500-1900). earliest_attested is the Goryeo period as a whole (918-1392), because the sources opened say only 'since Goryeo' and give no dated Goryeo evidence; 918 is the low bound used in checks. That bound comes from dynasty dates, so it must not be read as a dated start of the custom. Three of the four sources are by one author (장병인)."

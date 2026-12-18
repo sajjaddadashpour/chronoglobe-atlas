@@ -1,0 +1,14 @@
+id: korean-namgwi-yeoga-short-stay
+tradition: korean-namgwi-yeoga-marriage
+place:
+  region: Joseon (Korean peninsula)
+  confidence: scholarly-consensus
+earliest: 1701
+latest_unknown: true
+polity_id: joseon
+evidence_type: later-account
+sources:
+- ekc-e0058431-chinyeong
+- ekc-e0063911-honin
+confidence: estimate
+note: "The changed form: wedding still at the bride's home, but the bride moves to the husband's family within one or two years, which 'began to become usual' in the eighteenth century (E0058431). Start 1701 is the low bound of that century; the sources give no closer date. E0063911 adds that ritual succession through daughters' sons declined later, without a date. The end is not known; E0063911 says uxorilocal forms weakened greatly in the colonial period and after."

@@ -1,0 +1,15 @@
+id: korean-namgwi-yeoga-same-day-meeting
+tradition: korean-namgwi-yeoga-marriage
+place:
+  region: Joseon (Korean peninsula), first among scholar-officials (사족)
+  confidence: scholarly-consensus
+earliest: 1506
+latest_unknown: true
+polity_id: joseon
+evidence_type: later-account
+sources:
+- ekc-e0011832-namgwi-yeoga
+- ekc-e0079684-banchinyeong
+- ekc-e0058431-chinyeong
+confidence: estimate
+note: "The bride's-home wedding with the families' formal meeting moved from the third day to the wedding day (당일상견례; the resulting form is called 신속례). First held at the wedding of 서경덕's son in Jungjong's reign (1506-1544), spread to the children of 조식 and 이황 under Myeongjong and Seonjo, and was the main form for ordinary weddings after Myeongjong's reign (E0011832, E0079684); it was the dominant form in late Joseon (E0011832). Start 1506 is the low bound of Jungjong's reign. The end is not known: E0058431 says only that under Japanese rule the word chinyeong came to mean this bride's-home wedding."
