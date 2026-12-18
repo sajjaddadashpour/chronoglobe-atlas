@@ -2,12 +2,13 @@ id: sarbadar-kvaja-taj-al-din-ali-cesomi
 name: Ḵᵛāja Tāj-al-Din ʿAli Češomi
 title: leader
 polity: sarbadar
-earliest: 1348
+earliest: 1347
 latest: 1353
 sources:
+- eir-sarbedars
 - wp-en-sarbadars
 confidence: estimate
-low: 1348
+low: 1347
 high: 1353
-method: low and high are the outer year bounds of the reign as dated (approximately) by the cited sources; inner bounds are in note.
-note: "Reign as given: 1348–1353. Start 1348 CE; end 1353 CE. Secondary only. Evidence: secondary-only."
+method: "Outer bounds of the two cited datings. Iranica: took charge of the government on 21 November 1347 (16 Šaʿbān 748) and was assassinated on 18 December 1351 (28 Šawwāl 752). Wikipedia's ruler list: 1348-1353. So the reign falls inside 1347 to 1353."
+note: "Reign as given: Iranica 21 November 1347 to 18 December 1351; Wikipedia list 1348–1353. Gardening check 2026-12-17: the earlier start of 1348 came from Wikipedia alone and sat after Iranica's dated accession, so the start bound was lowered to 1347 and Iranica added; the label stays estimate. The same man may also stand in sarbadar-shams-al-din-ali (Lane-Poole and Zambaur, 748-753), since Wikipedia's list links Tāj-al-Din ʿAli to a page titled Khwaja Shams al-Din ʿAli; merging the two records is left to a person. Evidence: scholarly-or-primary."
