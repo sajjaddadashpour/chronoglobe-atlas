@@ -6,5 +6,8 @@ earliest: -141
 latest: -138
 sources:
 - eir-elymais
-confidence: attested
-note: "Reign as given: c. 140 BCE (defeated by Hyspaosines' generals). Start 141 BCE to 138 BCE; end 141 BCE to 138 BCE. Late cuneiform text; date range estimated from the context (Demetrius II campaign 140 BCE). Evidence: scholarly-or-primary."
+confidence: estimate
+low: -141
+high: -138
+method: "Inferred from context, not a dated record. Iranica says a late cuneiform text reports that the Elymaean leader Pittit was defeated by the generals of Hyspaosines of Characene, and links the Elymaean raids to the time of Demetrius II's campaign (140 BCE), with Hyspaosines independent before 141 BCE. The article gives no exact year, so the range 141 to 138 BCE brackets that context."
+note: "Reign as given: c. 140 BCE (defeated by Hyspaosines' generals). Start 141 BCE to 138 BCE; end 141 BCE to 138 BCE. Late cuneiform text; date range estimated from the context (Demetrius II campaign 140 BCE). Gardening check 2026-12-18: Iranica gives no year for Pittit, only the context of 140 BCE, so the label was lowered from attested to estimate with that range as the bounds. Evidence: scholarly-or-primary."
