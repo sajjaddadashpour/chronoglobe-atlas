@@ -6,5 +6,6 @@ earliest: 1834
 latest: 1848
 sources:
 - wp-en-list-of-monarchs-of-iran
+- wp-en-qajar-iran
 confidence: scholarly-consensus
-note: "Reign as given: 23 October 1834 – 5 September 1848. Start 1834 CE; end 1848 CE. The Wikipedia row cites: Papoli-Yazdi & Dezhamkhooy 2021 p. 20. Evidence: secondary-only."
+note: "Reign as given: 23 October 1834 – 5 September 1848. Start 1834 CE; end 1848 CE. The Wikipedia row cites: Papoli-Yazdi & Dezhamkhooy 2021 p. 20. Gardening check 2026-12-18: Wikipedia's Qajar Iran page agrees (succeeded Fath-Ali Shah in 1834, died 1848), so it was added as a second source. Evidence: secondary-only."
