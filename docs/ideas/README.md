@@ -16,6 +16,10 @@ A phase's dates must fall on or after the tradition's `composed.earliest` when t
 
 A closed phase is bundled across its own `earliest`–`latest` span. An open-ended phase (`latest_unknown: true`) is placed only in the century of `earliest`; later centuries are not projected. Add another dated phase when a later bound is known. Tradition identities themselves are listed once in `ideas/traditions.json` and are not century-sliced.
 
+## Phase changes
+
+A phase may list `next`: the phase or phases that followed it. Each entry names the following `phase` (it must resolve and must not be the phase itself), the kind of `change` (`adopted`, `weakened`, `replaced`, `banned`, `revived`), the change's own `earliest` and `latest`, its own `sources` and one `confidence` label. The change's dates are not the phase's end: a custom can weaken over a century while the old phase is still recorded. A change that ends before its phase begins is refused.
+
 ## Influence types
 
 Each edge must cite at least one source in `sources/`.
