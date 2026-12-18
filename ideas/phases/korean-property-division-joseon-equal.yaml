@@ -1,0 +1,28 @@
+id: korean-property-division-joseon-equal
+tradition: korean-property-division
+place:
+  region: Joseon (Korean peninsula)
+  confidence: scholarly-consensus
+earliest: 1392
+latest: 1700
+polity_id: joseon
+evidence_type: later-account
+state_backing:
+- polity: joseon
+  earliest: 1485
+  latest: 1485
+  kind: official
+  sources:
+  - ekc-e0002296-gyeongguk-daejeon
+  - ekc-e0023874-bongsa
+  - ekc-e0064942-hwahoe-mungi
+  confidence: scholarly-consensus
+  note: "1485: the Gyeongguk daejeon (Eulsa edition) took effect on 1 January 1485 (E0002296). Its rule gives sons and daughters equal shares and the ritual heir one fifth more (E0023874, E0064942; E0048775 says about two tenths more). The span marks only the year the code took effect; the sources opened do not say when the rule stopped being the formal law."
+sources:
+- ekc-e0027164-sangsok
+- ekc-e0064942-hwahoe-mungi
+- ekc-e0023874-bongsa
+- ekc-e0048775-jangja-bongsa
+- ekc-e0002296-gyeongguk-daejeon
+confidence: estimate
+note: "Equal division between sons and daughters in Joseon, with an extra share for the ritual heir. Start 1392 is Joseon's founding date, used because the sources say equal division ran 'from Goryeo to mid-Joseon'; it is not a dated observation. End 1700 stands for 'late seventeenth or early eighteenth century', when E0027164 says eldest-son-centred division became usual; it varied by region and lineage. The dated evidence inside the span is the law of 1485 and a property-division record of 1521 (caption in E0027164, not opened). This phase overlaps the next one from 1545 on purpose: that is the period of change."

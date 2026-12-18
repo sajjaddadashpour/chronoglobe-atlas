@@ -1,0 +1,13 @@
+id: korean-property-division-goryeo-equal
+tradition: korean-property-division
+place:
+  region: Goryeo (Korean peninsula)
+  confidence: scholarly-consensus
+earliest: 918
+latest: 1392
+polity_id: goryeo
+evidence_type: later-account
+sources:
+- ekc-e0027164-sangsok
+confidence: estimate
+note: "Equal division between sons and daughters 'in principle' in Goryeo (E0027164), which also says disputes over unequal division multiplied at the end of Goryeo. Both bounds are Goryeo's dynasty dates, used only because the source says 'Goryeo'. They are not dated observations, so this phase must not be used to measure how long the custom lasted or when it changed. Only one source opened covers Goryeo."
