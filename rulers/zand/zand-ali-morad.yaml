@@ -6,5 +6,6 @@ earliest: 1781
 latest: 1785
 sources:
 - wp-en-list-of-monarchs-of-iran
+- eir-zand-dynasty
 confidence: scholarly-consensus
-note: "Reign as given: 14 March 1781 – 10 January 1785. Start 1781 CE; end 1785 CE. The Wikipedia row cites: Spuler 1977 p. 311. Evidence: secondary-only."
+note: "Reign as given: 14 March 1781 – 10 January 1785. Start 1781 CE; end 1785 CE. The Wikipedia row cites: Spuler 1977 p. 311. Gardening check 2026-12-18: Iranica (Zand dynasty) gives r. 1781-85, Shiraz taken in February 1781 and his death at Murčaḵur in February 1785 (the Wikipedia row has 10 January 1785), so it was added as a second source; the year bounds hold. Evidence: secondary-only."
