@@ -3,8 +3,9 @@ name: Abbas II
 title: shah
 polity: safavid
 earliest: 1642
-latest: 1667
+latest: 1666
 sources:
 - wp-en-list-of-monarchs-of-iran
+- eir-safavid-dynasty
 confidence: scholarly-consensus
-note: "Reign as given: 12 May 1642 – 27 September 1667. Start 1642 CE; end 1667 CE. The Wikipedia row cites: Spuler 1977 p. 310. Evidence: secondary-only."
+note: "Reign as given: 12 May 1642 – 27 September 1667. Start 1642 CE; end 1667 CE. The Wikipedia row cites: Spuler 1977 p. 310. Gardening check 2026-12-19: Iranica (Safavids) gives r. 1642-66, and Wikipedia's own Abbas II article gives his death in 1666 (infobox 26 October 1666; its text also says 25 September 1666), so the end year was moved from 1667 to 1666 and Iranica added. The list row's 1667 looks one year off. Evidence: secondary-only."
