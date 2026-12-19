@@ -2,9 +2,13 @@ id: ilkhanate-anushirwan-khan
 name: Anushirwan Khan
 title: il-khan
 polity: ilkhanate
-earliest: 1344
+earliest: 1343
 latest: 1356
 sources:
 - wp-en-list-of-monarchs-of-iran
-confidence: scholarly-consensus
-note: "Reign as given: 1344–1356. Start 1344 CE; end 1356 CE. Role: rival/puppet khan after 1335. The Wikipedia row cites: Jackson 2023 p. 470. Evidence: secondary-only."
+- wp-en-ilkhanate
+confidence: estimate
+low: 1343
+high: 1356
+method: "Outer bounds of the two cited datings: Wikipedia's Ilkhanate article 1343–1356, the list of monarchs of Iran 1344–1356."
+note: "Reign as given: 1344–1356. Start 1344 CE; end 1356 CE. Role: rival/puppet khan after 1335. The Wikipedia row cites: Jackson 2023 p. 470. Gardening check 2026-12-19: Wikipedia's Ilkhanate article gives 1343–1356 where the list row gives 1344–1356, so the start bound was lowered to 1343, the article added, and the label lowered from scholarly-consensus to estimate because the two sources disagree on the start year. Evidence: secondary-only."

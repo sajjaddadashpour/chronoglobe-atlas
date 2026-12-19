@@ -2,9 +2,13 @@ id: ilkhanate-luqman
 name: Luqman
 title: il-khan
 polity: ilkhanate
-earliest: 1356
+earliest: 1353
 latest: 1388
 sources:
 - wp-en-list-of-monarchs-of-iran
-confidence: scholarly-consensus
-note: "Reign as given: 1356–1388. Start 1356 CE; end 1388 CE. Role: claimant (Khorasan). The Wikipedia row cites: Jackson 2023 p. 183; Roemer 2001 p. 29. Evidence: secondary-only."
+- wp-en-ilkhanate
+confidence: estimate
+low: 1353
+high: 1388
+method: "Outer bounds of the two cited datings: Wikipedia's Ilkhanate article 1353–1388, the list of monarchs of Iran 1356–1388."
+note: "Reign as given: 1356–1388. Start 1356 CE; end 1388 CE. Role: claimant (Khorasan). The Wikipedia row cites: Jackson 2023 p. 183; Roemer 2001 p. 29. Gardening check 2026-12-19: Wikipedia's Ilkhanate article gives 1353–1388 (after his father Togha Temür, whose claim ends in 1353) where the list row gives 1356–1388, so the start bound was lowered to 1353, the article added, and the label lowered from scholarly-consensus to estimate because the two sources disagree on the start year. Evidence: secondary-only."

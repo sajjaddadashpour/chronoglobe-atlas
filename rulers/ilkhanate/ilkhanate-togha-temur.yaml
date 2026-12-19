@@ -6,5 +6,6 @@ earliest: 1337
 latest: 1353
 sources:
 - wp-en-list-of-monarchs-of-iran
+- wp-en-ilkhanate
 confidence: scholarly-consensus
-note: "Reign as given: 1337–1353. Start 1337 CE; end 1353 CE. Role: rival/puppet khan after 1335. Evidence: secondary-only."
+note: "Reign as given: 1337–1353. Start 1337 CE; end 1353 CE. Role: rival/puppet khan after 1335. Gardening check 2026-12-19: Wikipedia's Ilkhanate article gives c. 1338–1353, which fits these bounds, so it was added as a second source. Evidence: secondary-only."
