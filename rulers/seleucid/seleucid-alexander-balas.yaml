@@ -6,5 +6,6 @@ earliest: -152
 latest: -145
 sources:
 - wp-en-list-of-monarchs-of-iran
+- wp-en-seleucid-empire
 confidence: scholarly-consensus
-note: "Reign as given: 152–145 BC. Start 152 BCE; end 145 BCE. The Wikipedia row cites: Venning 2023 p. 119. Evidence: secondary-only."
+note: "Reign as given: 152–145 BC. Start 152 BCE; end 145 BCE. The Wikipedia row cites: Venning 2023 p. 119. Gardening check 2026-12-19: Wikipedia's Seleucid Empire article says he reigned until 145 BC, which agrees with the end, so it was added as a second source. Evidence: secondary-only."

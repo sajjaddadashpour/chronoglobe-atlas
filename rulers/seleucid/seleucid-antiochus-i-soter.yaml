@@ -2,9 +2,11 @@ id: seleucid-antiochus-i-soter
 name: Antiochus I Soter
 title: king
 polity: seleucid
-earliest: -280
+earliest: -281
 latest: -261
 sources:
 - wp-en-list-of-monarchs-of-iran
+- eir-seleucid-empire
+- wp-en-seleucid-empire
 confidence: scholarly-consensus
-note: "Reign as given: September 280 – 261 BC. Start 280 BCE; end 261 BCE. The Wikipedia row cites: Venning 2023 p. 119. Evidence: secondary-only."
+note: "Reign as given: September 280 – 261 BC. Start 280 BCE; end 261 BCE. The Wikipedia row cites: Venning 2023 p. 119. Gardening check 2026-12-19: Iranica (Seleucid Empire) has him reign until 261 after Seleucus I's death in 281, Wikipedia's Seleucid Empire article gives 281–261 BC, and Wikipedia's own Antiochus I article gives September 281 – 2 June 261 BC, so the start year was moved from 280 to 281 BCE and both added. The list row's 280 looks one year off. Evidence: secondary-only."

@@ -6,5 +6,6 @@ earliest: -175
 latest: -164
 sources:
 - wp-en-list-of-monarchs-of-iran
+- wp-en-seleucid-empire
 confidence: scholarly-consensus
-note: "Reign as given: 175 – late 164 BC. Start 175 BCE; end 164 BCE. The Wikipedia row cites: Venning 2023 p. 119. Evidence: secondary-only."
+note: "Reign as given: 175 – late 164 BC. Start 175 BCE; end 164 BCE. The Wikipedia row cites: Venning 2023 p. 119. Gardening check 2026-12-19: Wikipedia's Seleucid Empire article says he died in 164 BC, which agrees with the end, so it was added as a second source. Iranica (Seleucid Empire) gives (170-164); that start of 170 differs from the other sources and was left for a person to look at. Evidence: secondary-only."

@@ -6,5 +6,6 @@ earliest: -162
 latest: -150
 sources:
 - wp-en-list-of-monarchs-of-iran
+- wp-en-seleucid-empire
 confidence: scholarly-consensus
-note: "Reign as given: 162–150 BC. Start 162 BCE; end 150 BCE. The Wikipedia row cites: Venning 2023 p. 119. Evidence: secondary-only."
+note: "Reign as given: 162–150 BC. Start 162 BCE; end 150 BCE. The Wikipedia row cites: Venning 2023 p. 119. Gardening check 2026-12-19: Wikipedia's Seleucid Empire article says he was overthrown in 150 BC by Alexander Balas, which agrees with the end, so it was added as a second source. Evidence: secondary-only."
