@@ -83,8 +83,10 @@ GPL_PROVENANCE = "historical-basemaps-gpl"
 FRESH_PROVENANCE = "fresh-drawn"
 LAYER_NAMES = frozenset({"population", "gdp", "climate", "governance"})
 DATA_SUFFIXES = frozenset({".json", ".yaml", ".yml"})
-TREES = ("sources", "polities", "rulers", "capitals", "borders", "layers", "ideas", "examples")
-FACT_KINDS = frozenset({"polity", "ruler", "capital", "border", "layer", "tradition", "phase", "influence"})
+TREES = ("sources", "polities", "rulers", "capitals", "borders", "layers", "ideas", "contacts", "examples")
+FACT_KINDS = frozenset(
+    {"polity", "ruler", "capital", "border", "layer", "tradition", "phase", "influence", "contact"}
+)
 KIND_BY_DIR = {
     "sources": "source",
     "polities": "polity",
@@ -93,6 +95,7 @@ KIND_BY_DIR = {
     "borders": "border",
     "layers": "layer",
     "ideas": "tradition",
+    "contacts": "contact",
 }
 INFLUENCE_LINK_TYPES = frozenset(
     {"documented-borrowing", "shared-root", "contested-influence", "parallel-only"}
@@ -109,6 +112,7 @@ SCHEMA_FILES = {
     "tradition": "tradition.schema.json",
     "phase": "phase.schema.json",
     "influence": "influence.schema.json",
+    "contact": "contact.schema.json",
 }
 
 
@@ -621,6 +625,8 @@ def _document_rules(
         issues.extend(_phase_rules(doc, source_ids, polity_ids, tradition_ids, tradition_by_id, polity_by_id))
     if doc.kind == "influence":
         issues.extend(_influence_rules(doc, source_ids, tradition_ids))
+    if doc.kind == "contact":
+        issues.extend(_contact_rules(doc, polity_ids, polity_by_id))
     return issues
 
 
@@ -691,7 +697,7 @@ def _unknown_sources(
 
 
 def _estimate_rules(doc: LoadedDocument) -> list[Issue]:
-    if doc.kind in {"tradition", "phase", "influence"}:
+    if doc.kind in {"tradition", "phase", "influence", "contact"}:
         return []
     if doc.document.get("confidence") != "estimate":
         return []
@@ -961,6 +967,62 @@ def _phase_date_rules(
                             ),
                         )
                     )
+    return issues
+
+
+def _contact_rules(
+    doc: LoadedDocument,
+    polity_ids: set[str],
+    polity_by_id: dict[str, dict],
+) -> list[Issue]:
+    """A contact's two ends must differ, any polity_id must resolve, and the
+    contact's years must overlap that polity's years. Coordinates must be on
+    the globe. latest_unknown cannot sit beside latest.
+    """
+    data = doc.document
+    issues: list[Issue] = []
+    if data.get("latest_unknown") is True and "latest" in data:
+        issues.append(Issue(doc.path, "latest_unknown cannot be set together with latest"))
+    earliest = data.get("earliest")
+    latest = None if data.get("latest_unknown") is True else data.get("latest")
+    ends: dict[str, dict] = {}
+    for name in ("from", "to"):
+        end = data.get(name)
+        if not isinstance(end, dict):
+            continue
+        ends[name] = end
+        coordinates = end.get("coordinates")
+        if isinstance(coordinates, list) and len(coordinates) >= 2:
+            lon, lat = coordinates[0], coordinates[1]
+            if _is_number(lon) and not -180 <= lon <= 180:
+                issues.append(Issue(doc.path, f"{name} longitude must be between -180 and 180"))
+            if _is_number(lat) and not -90 <= lat <= 90:
+                issues.append(Issue(doc.path, f"{name} latitude must be between -90 and 90"))
+        polity_id = end.get("polity_id")
+        if not isinstance(polity_id, str):
+            continue
+        if polity_id not in polity_ids:
+            issues.append(Issue(doc.path, f"{name} polity_id {polity_id!r} does not resolve to a polity"))
+            continue
+        polity = polity_by_id.get(polity_id, {})
+        p_earliest = polity.get("earliest")
+        p_latest = polity.get("latest")
+        if _is_int(earliest) and _is_int(p_earliest) and _is_int(p_latest):
+            end_year = latest if _is_int(latest) else earliest
+            if end_year < p_earliest or earliest > p_latest:
+                issues.append(
+                    Issue(
+                        doc.path,
+                        (
+                            f"{name} polity_id {polity_id!r} ({p_earliest} to {p_latest}) "
+                            "does not overlap the contact's years"
+                        ),
+                    )
+                )
+    if len(ends) == 2:
+        same_keys = ("region", "coordinates", "polity_id")
+        if all(ends["from"].get(key) == ends["to"].get(key) for key in same_keys):
+            issues.append(Issue(doc.path, "from and to must be different places"))
     return issues
 
 
