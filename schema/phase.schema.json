@@ -173,6 +173,67 @@
       "type": "string",
       "minLength": 1
     },
+    "next": {
+      "description": "Optional links to the phase or phases that followed this one: which phase, what kind of change, and when the change happened, with its own sources and label. The change's dates are its own; they are not this phase's end.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "phase",
+          "change",
+          "earliest",
+          "latest",
+          "sources",
+          "confidence"
+        ],
+        "properties": {
+          "phase": {
+            "description": "Id of the phase that followed. Must resolve under ideas/phases/ and must not be this phase.",
+            "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+          },
+          "change": {
+            "description": "adopted: the next phase took the practice up (for example a new place or group); weakened: it held on in a reduced form; replaced: another practice took its place; banned: suppressed by an authority; revived: taken up again after a gap.",
+            "enum": [
+              "adopted",
+              "weakened",
+              "replaced",
+              "banned",
+              "revived"
+            ]
+          },
+          "earliest": {
+            "description": "Earliest year of the change. Negative years are BCE.",
+            "type": "integer"
+          },
+          "latest": {
+            "description": "Latest year of the change. Negative years are BCE.",
+            "type": "integer"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "https://chronoglobe.si/schema/v0/common.schema.json#/$defs/slug"
+            }
+          },
+          "confidence": {
+            "enum": [
+                "attested",
+                "scholarly-consensus",
+                "estimate",
+                "reconstructed",
+                "contested",
+                "legendary"
+              ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "external_atlas_cards": {
       "type": "array",
       "items": {
