@@ -1347,6 +1347,23 @@ def _layer_rules(doc: LoadedDocument) -> list[Issue]:
     high = data.get("value_high")
     if _is_number(low) and _is_number(high) and low > high:
         issues.append(Issue(doc.path, "value_low must be <= value_high"))
+    issues.extend(_place_key_rules(doc))
+    return issues
+
+
+def _place_key_rules(doc: LoadedDocument) -> list[Issue]:
+    """Optional place key on a layer value: coordinates [lon, lat] and grid_cell_degrees."""
+    data = doc.document
+    issues: list[Issue] = []
+    coordinates = data.get("coordinates")
+    if coordinates is not None and isinstance(coordinates, list) and len(coordinates) >= 2:
+        lon, lat = coordinates[0], coordinates[1]
+        if _is_number(lon) and not -180 <= lon <= 180:
+            issues.append(Issue(doc.path, "coordinates longitude must be between -180 and 180"))
+        if _is_number(lat) and not -90 <= lat <= 90:
+            issues.append(Issue(doc.path, "coordinates latitude must be between -90 and 90"))
+    if "grid_cell_degrees" in data and coordinates is None:
+        issues.append(Issue(doc.path, "grid_cell_degrees requires coordinates (the cell centre)"))
     return issues
 
 

@@ -1123,3 +1123,42 @@ def _fresh_border(root: Path, ring: str, *, geometry: bool = True) -> None:
             "fresh_source: src-fixture-sketch\n" + geometry_block
         ),
     )
+
+
+def _climate(root: Path, extra: str) -> None:
+    _source(root)
+    _write(
+        root,
+        "layers/climate/fixture-climate-cell.yaml",
+        (
+            "id: fixture-climate-cell\nlayer: climate\nsubject: fixture grid cell\n"
+            "earliest: 500\nlatest: 1899\nvalue_low: 0.1\nvalue_high: 0.2\nunit: degrees C\n"
+            "method: fixture\nsources:\n  - src-fixture\nconfidence: legendary\n" + extra
+        ),
+    )
+
+
+def test_layer_place_key_is_accepted(tmp_path: Path):
+    _climate(tmp_path, "coordinates: [52.5, 32.5]\ngrid_cell_degrees: 5\n")
+    report = validate_root(tmp_path)
+    assert report.issues == [], _text(report)
+
+
+def test_layer_place_key_out_of_range_fails(tmp_path: Path):
+    _climate(tmp_path, "coordinates: [190, 95]\n")
+    report = validate_root(tmp_path)
+    messages = _text(report)
+    assert "longitude must be between -180 and 180" in messages
+    assert "latitude must be between -90 and 90" in messages
+
+
+def test_layer_grid_cell_needs_coordinates(tmp_path: Path):
+    _climate(tmp_path, "grid_cell_degrees: 5\n")
+    report = validate_root(tmp_path)
+    assert any("grid_cell_degrees requires coordinates" in issue.message for issue in report.issues)
+
+
+def test_layer_grid_cell_must_be_positive(tmp_path: Path):
+    _climate(tmp_path, "coordinates: [52.5, 32.5]\ngrid_cell_degrees: 0\n")
+    report = validate_root(tmp_path)
+    assert report.issues, "grid_cell_degrees 0 should fail the schema"
