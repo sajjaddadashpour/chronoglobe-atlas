@@ -1,0 +1,41 @@
+id: korean-property-division
+kind: pattern
+name: "Dividing parents' property among sons and daughters, and the later shift to the eldest son, Korea"
+self_name:
+  text: "분재 (分財)"
+  lang: Korean
+  script: Hangul and Hanja
+  source: ekc-e0027164-sangsok
+earliest_attested: 918
+earliest_attested_confidence: estimate
+earliest_attested_low: 918
+earliest_attested_high: 1392
+evidence_type: later-account
+own_origin_account:
+  text: "No account by those who kept the custom of how it began was opened. The families' own records of division survive: property-division documents (분재기, one dated 1521 is held by Kyujanggak) and agreements among brothers and sisters after a parent's death (화회문기, one dated 1653). Neither document was opened; they are known here only from captions and descriptions in the sources."
+  cite: "Captions in Encyclopedia of Korean Culture E0027164; description in E0064942"
+  sources:
+  - ekc-e0027164-sangsok
+  - ekc-e0064942-hwahoe-mungi
+  confidence: traditional
+outside_account:
+  text: "Property was divided equally between sons and daughters from the Goryeo period to mid-Joseon, and Joseon law protected this. The Gyeongguk daejeon, in force from 1485, gave the child who carried on the ancestral rites one fifth more than the other children. From the mid-sixteenth century, as the half-chinyeong marriage rite spread, property and rites began to centre on the eldest son; this became usual by the late seventeenth or early eighteenth century, varying by region and lineage. Daughters and their children were left out of the rites and given less property in return. The pattern was strengthened under Japanese rule and carried into the 1958 Civil Code; the 1990 revision of the Civil Code gave all children equal shares."
+  sources:
+  - ekc-e0027164-sangsok
+  - ekc-e0023874-bongsa
+  - ekc-e0064942-hwahoe-mungi
+  confidence: scholarly-consensus
+afterlife_punishment:
+  value: not-coded
+sources:
+- ekc-e0027164-sangsok
+- ekc-e0023874-bongsa
+- ekc-e0064942-hwahoe-mungi
+- ekc-e0048775-jangja-bongsa
+- ekc-e0002296-gyeongguk-daejeon
+confidence: estimate
+open_questions:
+- "No primary text was opened. The 1521 property-division record, the 1653 sibling agreement and the Gyeongguk daejeon's own wording should be read at source before any label is raised."
+- "A Goryeo ruling of 1046 put the eldest legitimate son first; E0027164 says scholars disagree whether it applied to ordinary land, and E0048775 treats it as the start of eldest-son ritual succession. How far it limited equal division in Goryeo is open."
+- "Rotating ancestral rites among all sons and daughters (윤회봉사), common until the sixteenth century and still found in mountain areas of Gangwon into the 1970s (E0023874), belong with ancestral rites, a separate topic in the pilot plan."
+note: "A custom (pattern) node for the belief-persistence pilot (Iran and Korea, 500-1900). earliest_attested is the Goryeo period as a whole (918-1392), because the sources opened say only 'from Goryeo' and give no dated Goryeo evidence; 918 is the low bound used in checks. That bound comes from dynasty dates, so it must not be read as a dated start of the custom. Two of the five sources are by 정긍식 and two by 박병호."

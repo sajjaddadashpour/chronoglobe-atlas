@@ -1,0 +1,15 @@
+id: korean-property-division-eldest-son
+tradition: korean-property-division
+place:
+  region: Joseon (Korean peninsula), varying by region and lineage
+  confidence: scholarly-consensus
+earliest: 1545
+latest_unknown: true
+polity_id: joseon
+evidence_type: later-account
+sources:
+- ekc-e0027164-sangsok
+- ekc-e0064942-hwahoe-mungi
+- ekc-e0023874-bongsa
+confidence: scholarly-consensus
+note: "Property and ancestral rites centred on the eldest son, with daughters and their children left out of the rites and given less. E0027164: first signs in the mid-sixteenth century, as the half-chinyeong rite spread, and usual by the late seventeenth or early eighteenth century. E0064942: after mid-Joseon the ritual heir took the ritual share and much more, and the other children's shares shrank. E0023874: in late Joseon the eldest legitimate son alone carried the rites. Start 1545 stands for 'mid-sixteenth century' and is not a dated observation. The end is not known: the pattern was strengthened under Japanese rule and carried into the 1958 Civil Code, and the 1990 revision gave all children equal shares (E0027164), so later phases would sit under other polities."
