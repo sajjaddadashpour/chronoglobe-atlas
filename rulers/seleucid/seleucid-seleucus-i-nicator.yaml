@@ -3,8 +3,10 @@ name: Seleucus I Nicator
 title: king
 polity: seleucid
 earliest: -305
-latest: -280
+latest: -281
 sources:
 - wp-en-list-of-monarchs-of-iran
+- eir-seleucid-empire
+- wp-en-seleucid-empire
 confidence: scholarly-consensus
-note: "Reign as given: 305 – September 280 BC. Start 305 BCE; end 280 BCE. Ruled from 312/311 as satrap-dynast (Iranica era date); royal title 305. The Wikipedia row cites: Venning 2023 p. 118; Venning 2023 p. 119. Evidence: secondary-only."
+note: "Reign as given: 305 – September 280 BC. Start 305 BCE; end 280 BCE. Ruled from 312/311 as satrap-dynast (Iranica era date); royal title 305. The Wikipedia row cites: Venning 2023 p. 118; Venning 2023 p. 119. Gardening check 2026-12-19: Iranica (Seleucid Empire) gives his death in 281, Wikipedia's Seleucid Empire article gives 305–281 BC, and Wikipedia's own Seleucus I article dates his assassination to September 281 BC, so the end year was moved from 280 to 281 BCE and both added. The list row's 280 looks one year off. Evidence: secondary-only."
