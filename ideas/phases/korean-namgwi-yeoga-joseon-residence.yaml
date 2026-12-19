@@ -1,0 +1,15 @@
+id: korean-namgwi-yeoga-joseon-residence
+tradition: korean-namgwi-yeoga-marriage
+place:
+  region: Joseon (Korean peninsula)
+  confidence: scholarly-consensus
+earliest: 1392
+latest: 1800
+polity_id: joseon
+evidence_type: later-account
+sources:
+- ekc-e0011832-namgwi-yeoga
+- ekc-e0058431-chinyeong
+- ekc-e0063911-honin
+confidence: estimate
+note: "Married life at the bride's family, the usual Korean pattern into early Joseon (E0079684) and, by inference from property-division records and ritual succession by daughters' sons, still frequent into mid-Joseon (E0063911). Start 1392 is Joseon's founding, used because the pattern carried over from Goryeo, not a dated change. End 1800 is the outer bound of the eighteenth century, in which it began to become usual for the bride to move to the husband's family within one or two years (E0058431); the change is dated only to the century, so this phase overlaps korean-namgwi-yeoga-short-stay by design."

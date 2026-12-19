@@ -1,0 +1,15 @@
+id: korean-namgwi-yeoga-goryeo
+tradition: korean-namgwi-yeoga-marriage
+place:
+  region: Goryeo (Korean peninsula)
+  confidence: scholarly-consensus
+earliest: 918
+latest: 1392
+polity_id: goryeo
+evidence_type: later-account
+sources:
+- ekc-e0058431-chinyeong
+- ekc-e0063911-honin
+- ekc-e0011832-namgwi-yeoga
+confidence: estimate
+note: "Both bounds are Goryeo's dynasty dates, used only because the sources say the custom held 'since Goryeo' (E0058431) and that Goryeo kept the earlier marriage system (E0063911). They are not dated observations of the custom, so this phase must not be used to measure how long the custom lasted or when it changed."

@@ -1,0 +1,24 @@
+id: korean-chinyeong-joseon-court
+tradition: korean-chinyeong-rite
+place:
+  region: Joseon royal house and court
+  confidence: scholarly-consensus
+earliest: 1435
+latest_unknown: true
+polity_id: joseon
+evidence_type: later-account
+state_backing:
+- polity: joseon
+  earliest: 1435
+  latest: 1549
+  kind: official
+  sources:
+  - ekc-e0063911-honin
+  confidence: scholarly-consensus
+  note: "1435: the Board of Rites draws up wedding rules for the royal house, officials and commoners; 1549: the Minister of Rites asks that all ranks use chinyeong. The span marks the dated proposals in E0063911, not the full period of official backing."
+sources:
+- ekc-e0063911-honin
+- ekc-e0011832-namgwi-yeoga
+- ekc-e0058431-chinyeong
+confidence: estimate
+note: "Chinyeong as practised by the royal house and pressed by the court. E0011832 says it was barely carried out except in the royal house; E0063911 says King Jungjong used it when he married Queen Munjeong (no year given). Start 1435 is the earliest dated evidence opened. The end is not known."

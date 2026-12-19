@@ -1,0 +1,43 @@
+id: korean-chinyeong-rite
+kind: pattern
+name: "Chinyeong (親迎) in Joseon Korea: the groom brings the bride to his family's home for the wedding, after Zhu Xi's Family Rituals"
+self_name:
+  text: "친영 (親迎)"
+  lang: Korean
+  script: Hangul and Hanja
+  source: ekc-e0058431-chinyeong
+earliest_attested: 1435
+earliest_attested_confidence: scholarly-consensus
+evidence_type: later-account
+own_origin_account:
+  text: "The rite's own account places it among the six wedding rites (六禮) of the classical ritual books, said to have been set in the Spring and Autumn period (Yili and Liji); Zhu Xi's Family Rituals (Song) cut the six rites to four and kept chinyeong."
+  cite: "Yili, Liji and Zhu Xi's Family Rituals, as summarised in Encyclopedia of Korean Culture E0058431 (the classical texts were not opened)"
+  sources:
+  - ekc-e0058431-chinyeong
+  confidence: traditional
+outside_account:
+  text: "Joseon's founders took up Neo-Confucianism and held chinyeong to be the correct wedding. In 1435 the Board of Rites drew up wedding rules for the royal house, officials and commoners, and in 1549 the Minister of Rites asked that all ranks use chinyeong. Because people resisted, it was barely carried out outside the royal house. Two compromises followed: half-chinyeong (반친영) from the mid-sixteenth century and chinyeong at a temporary lodging (가관친영) from Injo's reign. Whether the half form ever reached ordinary people is disputed (see alternatives)."
+  sources:
+  - ekc-e0058431-chinyeong
+  - ekc-e0011832-namgwi-yeoga
+  - ekc-e0063911-honin
+  confidence: contested
+afterlife_punishment:
+  value: not-coded
+sources:
+- ekc-e0058431-chinyeong
+- ekc-e0011832-namgwi-yeoga
+- ekc-e0079684-banchinyeong
+- ekc-e0063911-honin
+confidence: contested
+alternatives:
+- value: "Half-chinyeong spread to ordinary people around the eighteenth century (an estimate by the author of E0063911)."
+  sources:
+  - ekc-e0063911-honin
+- value: "Neither chinyeong nor its variants ever settled among ordinary people; by the eighteenth century the bride's-home wedding with a same-day meeting (신속례) was the accepted form and the chinyeong effort was given up (E0011832, E0058431)."
+  sources:
+  - ekc-e0011832-namgwi-yeoga
+  - ekc-e0058431-chinyeong
+open_questions:
+- "The 1435 and 1549 dates come from E0063911, which does not give the Sillok entries; read them at source."
+note: "earliest_attested is 1435, the earliest dated Korean evidence in the sources opened (the Board of Rites' wedding rules); Joseon advocacy is older but undated in those sources. The rite itself is Chinese and much older; this node covers its history in Korea only."

@@ -1,0 +1,14 @@
+id: korean-gagwan-chinyeong-hoseo
+tradition: korean-chinyeong-rite
+place:
+  region: Hoseo (Chungcheong region), scholar families (호서사림)
+  confidence: scholarly-consensus
+earliest: 1623
+latest: 1708
+polity_id: joseon
+evidence_type: later-account
+sources:
+- ekc-e0058431-chinyeong
+- ekc-e0011832-namgwi-yeoga
+confidence: estimate
+note: "Chinyeong at a temporary lodging (가관친영): tried from Injo's reign for some fifty years, centred on the Hoseo scholar families, then given up (E0058431); E0011832 says it appeared around Injo's reign and was not properly carried out. Start 1623 is the low bound of Injo's reign (1623-1649). End 1708 is computed here as the latest reading of 'fifty-some years' (under 60) from the end of Injo's reign; the earliest reading would be about 1673."
